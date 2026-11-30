@@ -532,32 +532,16 @@
     return lines.join('\n');
   }
 
-  function buildOrderFormatCsv() {
-    const rows = ['Composition,Quantity,Unit,Remarks'];
-
-    for (let i = 0; i < 4; i += 1) {
-      rows.push(',,,');
-    }
-
-    return rows.join('\r\n') + '\r\n';
-  }
-
   function downloadOrderFormatCsv() {
-    const csvContent = buildOrderFormatCsv();
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Raj-Agencies-Order-Format.csv';
+    link.href = 'downloads/Raj-Agencies-Order-Format.xlsx';
+    link.download = 'Raj-Agencies-Order-Format.xlsx';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    window.setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 1000);
     showOrderBanner(
       'info',
-      'Order format downloaded (Raj-Agencies-Order-Format.csv). Fill it in Excel or Google Sheets and attach it manually in WhatsApp.'
+      'Order format downloaded (Raj-Agencies-Order-Format.xlsx). Fill it in Excel or Google Sheets and attach it manually in WhatsApp.'
     );
   }
 
