@@ -4334,3 +4334,474 @@ html.fx .range-panel:not(.is-visible) .category-chip {
     transition: none;
   }
 }
+/* ============================================================
+   RAJ LOGO INTRO: BEGIN
+   Clean, stable and elegant sequential brand introduction
+   ============================================================ */
+
+#raj-intro {
+  --intro-duration: 1400ms;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+  isolation: isolate;
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 43%,
+      #ffffff 0%,
+      #fbfdff 38%,
+      #eff8fd 76%,
+      #e5f3fa 100%
+    );
+
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transition:
+    opacity var(--intro-duration)
+    cubic-bezier(0.22, 0.61, 0.36, 1),
+    visibility 0s linear var(--intro-duration);
+}
+
+#raj-intro::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 43%,
+      rgba(14, 184, 212, 0.08),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 16% 20%,
+      rgba(20, 100, 214, 0.045),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 84% 82%,
+      rgba(13, 148, 136, 0.045),
+      transparent 38%
+    );
+}
+
+.raj-intro__ambient {
+  position: absolute;
+  width: min(72vw, 440px);
+  aspect-ratio: 1;
+
+  border: 1px solid rgba(20, 100, 214, 0.065);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.raj-intro__content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: min(100%, 600px);
+  text-align: center;
+}
+
+/* LOGO - SLIGHTLY REDUCED SIZE */
+
+.raj-intro__emblem {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: clamp(138px, 18vw, 164px);
+  height: clamp(138px, 18vw, 164px);
+
+  border-radius: 34px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f4faff 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.98);
+
+  box-shadow:
+    0 22px 55px rgba(10, 37, 64, 0.095),
+    0 7px 20px rgba(20, 100, 214, 0.055);
+
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.raj-intro__emblem img {
+  display: block;
+
+  width: clamp(116px, 15vw, 140px);
+  height: clamp(116px, 15vw, 140px);
+
+  object-fit: contain;
+}
+
+/* Subtle static border */
+
+.raj-intro__emblem::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+
+  border: 1px solid rgba(20, 100, 214, 0.12);
+  border-radius: 42px;
+
+  pointer-events: none;
+}
+
+/* COMPANY NAME */
+
+.raj-intro__name {
+  display: block;
+
+  margin-top: 34px;
+
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 5vw, 3rem);
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+  line-height: 1.15;
+
+  color: var(--navy);
+
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+
+  transition:
+    opacity 950ms cubic-bezier(0.22, 0.61, 0.36, 1) 500ms,
+    transform 950ms cubic-bezier(0.22, 0.61, 0.36, 1) 500ms;
+}
+
+/* TAGLINE */
+
+.raj-intro__tagline {
+  display: block;
+
+  margin-top: 14px;
+
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+  font-weight: 600;
+
+  letter-spacing: 0.10em;
+  line-height: 1.5;
+
+  color: var(--slate-light);
+
+  opacity: 0;
+  transform: translate3d(0, 9px, 0);
+
+  transition:
+    opacity 850ms cubic-bezier(0.22, 0.61, 0.36, 1) 1050ms,
+    transform 850ms cubic-bezier(0.22, 0.61, 0.36, 1) 1050ms;
+}
+
+/* SEQUENTIAL ENTRANCE */
+
+#raj-intro.is-entering .raj-intro__emblem {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#raj-intro.is-entering .raj-intro__name {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#raj-intro.is-entering .raj-intro__tagline {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* SEQUENTIAL EXIT */
+
+#raj-intro.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+#raj-intro.is-leaving .raj-intro__emblem {
+  opacity: 0;
+  transform: translate3d(0, -9px, 0);
+
+  transition:
+    opacity 1050ms ease,
+    transform 1050ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#raj-intro.is-leaving .raj-intro__name {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+
+  transition:
+    opacity 950ms ease 90ms,
+    transform 950ms cubic-bezier(0.22, 0.61, 0.36, 1) 90ms;
+}
+
+#raj-intro.is-leaving .raj-intro__tagline {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+
+  transition:
+    opacity 850ms ease 160ms,
+    transform 850ms cubic-bezier(0.22, 0.61, 0.36, 1) 160ms;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .raj-intro__emblem {
+    width: 126px;
+    height: 126px;
+    border-radius: 29px;
+  }
+
+  .raj-intro__emblem img {
+    width: 106px;
+    height: 106px;
+  }
+
+  .raj-intro__emblem::after {
+    border-radius: 37px;
+  }
+
+  .raj-intro__name {
+    margin-top: 28px;
+    font-size: clamp(1.7rem, 7.5vw, 2.2rem);
+    letter-spacing: 0.09em;
+  }
+
+  .raj-intro__tagline {
+    margin-top: 12px;
+    font-size: 0.87rem;
+    letter-spacing: 0.065em;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  #raj-intro {
+    --intro-duration: 550ms;
+  }
+
+  .raj-intro__emblem,
+  .raj-intro__name,
+  .raj-intro__tagline {
+    transition-duration: 400ms;
+    transition-delay: 0ms;
+  }
+
+  #raj-intro.is-leaving .raj-intro__emblem,
+  #raj-intro.is-leaving .raj-intro__name,
+  #raj-intro.is-leaving .raj-intro__tagline {
+    transition-duration: 350ms;
+    transition-delay: 0ms;
+  }
+}
+
+/* ============================================================
+   RAJ CINEMATIC ACCENTS: BEGIN
+   Subtle atmosphere and one-time logo light sweep
+   ============================================================ */
+
+/* Soft atmospheric breathing behind the logo */
+#raj-intro::before {
+  transform-origin: center;
+  animation:
+    raj-cinematic-atmosphere 7s ease-in-out infinite;
+}
+
+/* Gentle movement of the surrounding halo */
+.raj-intro__ambient {
+  transform-origin: center;
+  animation:
+    raj-cinematic-halo 6.5s ease-in-out infinite;
+}
+
+/* One restrained light sweep across the logo */
+.raj-intro__emblem img {
+  position: relative;
+  z-index: 1;
+}
+
+.raj-intro__emblem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.04) 42%,
+    rgba(255, 255, 255, 0.48) 50%,
+    rgba(14, 184, 212, 0.12) 55%,
+    transparent 69%
+  );
+
+  opacity: 0;
+  transform: translateX(-135%);
+
+  animation:
+    raj-cinematic-light-sweep
+    1250ms
+    cubic-bezier(0.22, 0.61, 0.36, 1)
+    1100ms
+    1
+    forwards;
+}
+
+/* Background atmosphere */
+@keyframes raj-cinematic-atmosphere {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.92;
+    transform: scale(1.025);
+  }
+}
+
+/* Subtle halo expansion */
+@keyframes raj-cinematic-halo {
+  0%, 100% {
+    opacity: 0.24;
+    transform: scale(0.975);
+  }
+
+  50% {
+    opacity: 0.47;
+    transform: scale(1.035);
+  }
+}
+
+/* One-time light movement */
+@keyframes raj-cinematic-light-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-135%);
+  }
+
+  20% {
+    opacity: 0.65;
+  }
+
+  75% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(135%);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  #raj-intro::before,
+  .raj-intro__ambient,
+  .raj-intro__emblem::before {
+    animation: none !important;
+  }
+}
+
+/* RAJ CINEMATIC ACCENTS: END */
+/* RAJ INTRO BRAND GROWTH: BEGIN */
+
+/* Brand colours */
+.raj-intro__word-raj {
+  color: #0E4B80;
+}
+
+.raj-intro__word-agencies {
+  color: #1E8751;
+}
+
+/* Slow, smooth logo enlargement */
+#raj-intro.is-entering .raj-intro__emblem {
+  animation: raj-intro-logo-grow 2500ms
+    cubic-bezier(0.22, 0.61, 0.36, 1) 1 both;
+}
+
+/* The company name follows the logo */
+#raj-intro.is-entering .raj-intro__name {
+  animation: raj-intro-name-grow 2000ms
+    cubic-bezier(0.22, 0.61, 0.36, 1) 500ms 1 both;
+}
+
+@keyframes raj-intro-logo-grow {
+  from {
+    scale: 0.94;
+  }
+  to {
+    scale: 1.10;
+  }
+}
+
+@keyframes raj-intro-name-grow {
+  from {
+    scale: 0.96;
+  }
+  to {
+    scale: 1.08;
+  }
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #raj-intro.is-entering .raj-intro__emblem,
+  #raj-intro.is-entering .raj-intro__name {
+    animation: none !important;
+    scale: 1;
+  }
+}
+
+/* RAJ INTRO BRAND GROWTH: END */
+
+/* RAJ LOGO INTRO: END */
+
+/* RAJ MENU + FOOTER BRAND COLOURS: BEGIN */
+
+.brand-name .brand-name-raj {
+  color: #0E4B80;
+}
+
+.brand-name .brand-name-agencies {
+  color: #1E8751;
+}
+
+/* RAJ MENU + FOOTER BRAND COLOURS: END */

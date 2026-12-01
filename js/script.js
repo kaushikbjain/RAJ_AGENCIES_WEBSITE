@@ -16,8 +16,10 @@
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobileVideoQuery = window.matchMedia('(max-width: 768px), (orientation: portrait)');
   const rootEl = document.documentElement;
+  const introOverlay = document.getElementById('raj-intro');
+  let introHasFinished = !introOverlay;
 
-  // Ensure site header and content are immediately accessible without a blocking splash gate.
+  // Keep the website content accessible behind the opening brand introduction.
   rootEl.classList.add('loaded');
 
   /* ----------------------------------------------------------------------
@@ -57,18 +59,24 @@
 
   function syncVideoSource() {
     if (!bgVideo || prefersReducedMotion) return;
-    const nextSrc = selectVideoSource();
-    if (nextSrc === currentVideoSrc) return;
 
-    pendingPlaybackTime = Number.isFinite(bgVideo.currentTime) ? bgVideo.currentTime : 0;
-    currentVideoSrc = nextSrc;
-    bgVideo.src = nextSrc;
-    bgVideo.load();
+    const nextSrc = selectVideoSource();
+
+    // Load the video while the logo intro is visible, but do not play it yet.
+    if (nextSrc !== currentVideoSrc) {
+      pendingPlaybackTime = Number.isFinite(bgVideo.currentTime) ? bgVideo.currentTime : 0;
+      currentVideoSrc = nextSrc;
+      bgVideo.src = nextSrc;
+      bgVideo.load();
+    }
+
+    // Playback is released only after the logo introduction has finished.
+    if (!introHasFinished) return;
 
     const playPromise = bgVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(function () {
-        /* Fallback remains visible when autoplay is blocked. */
+        /* Existing video fallback remains visible when autoplay is blocked. */
       });
     }
   }
@@ -96,7 +104,7 @@
       }
 
       document.addEventListener('visibilitychange', function () {
-        if (!document.hidden && bgVideo.paused) {
+        if (introHasFinished && !document.hidden && bgVideo.paused) {
           const resumePromise = bgVideo.play();
           if (resumePromise && typeof resumePromise.catch === 'function') {
             resumePromise.catch(function () {});
@@ -106,6 +114,98 @@
     }
   }
 
+  /* ----------------------------------------------------------------------
+     Raj Agencies Logo Introduction
+     ---------------------------------------------------------------------- */
+
+  if (introOverlay) {
+    let introFinished = false;
+    let exitFallback = null;
+
+    const completeIntro = function () {
+      if (introFinished) return;
+
+      introFinished = true;
+
+      if (exitFallback !== null) {
+        window.clearTimeout(exitFallback);
+      }
+
+      if (introOverlay.isConnected) {
+        introOverlay.remove();
+      }
+    };
+
+    const dismissIntro = function () {
+      if (
+        introFinished ||
+        !introOverlay.isConnected ||
+        introOverlay.classList.contains('is-leaving')
+      ) {
+        return;
+      }
+
+      // Start the video underneath the still-visible overlay.
+      // This prevents a blank screen between the intro and video.
+      introHasFinished = true;
+
+      if (!prefersReducedMotion) {
+        syncVideoSource();
+      }
+
+      // Ensure the browser has painted the entrance state before
+      // starting the exit transition.
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          if (introFinished || !introOverlay.isConnected) return;
+
+          const handleIntroTransition = function (event) {
+            if (
+              event.target === introOverlay &&
+              event.propertyName === 'opacity'
+            ) {
+              introOverlay.removeEventListener(
+                'transitionend',
+                handleIntroTransition
+              );
+
+              completeIntro();
+            }
+          };
+
+          introOverlay.addEventListener(
+            'transitionend',
+            handleIntroTransition
+          );
+
+          introOverlay.classList.add('is-leaving');
+
+          // Fallback is longer than the 1400ms normal transition.
+          exitFallback = window.setTimeout(
+            completeIntro,
+            prefersReducedMotion ? 850 : 1800
+          );
+        });
+      });
+    };
+
+    // Trigger entrance only after the initial page paint.
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (!introOverlay.isConnected) return;
+
+        introOverlay.classList.add('is-entering');
+
+        // Allow the logo, company name and tagline to finish appearing.
+        window.setTimeout(
+          dismissIntro,
+          prefersReducedMotion ? 2200 : 2500
+        );
+      });
+    });
+  } else {
+    introHasFinished = true;
+  }
   /* ----------------------------------------------------------------------
      Responsive Mobile Navigation & Keyboard Support
      ---------------------------------------------------------------------- */
