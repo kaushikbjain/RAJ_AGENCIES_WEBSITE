@@ -102,37 +102,16 @@
   /* ----------------------------------------------------------------------
      Scroll-Driven Progressive Blur, White Wash & Header Elevation
      ---------------------------------------------------------------------- */
-  const rootStyle = document.documentElement.style;
   const siteHeader = document.getElementById('site-header');
   let scrollRafId = 0;
-  let lastBlurValue = '';
-  let lastWashValue = '';
+  let lastScrolled = null;
 
   function updateScrollVisuals() {
     scrollRafId = 0;
-    const y = window.scrollY || window.pageYOffset || 0;
-
-    // A viewport-based progress range avoids reading scrollHeight (and a
-    // possible layout flush) on every animation frame.
-    const range = Math.max(1, window.innerHeight * 1.1);
-    const progress = Math.min(1, Math.max(0, y / range));
-    const eased = 1 - Math.pow(1 - progress, 1.7);
-    const maxBlur = mobileVideoQuery.matches ? 3.8 : 5.8;
-
-    const blurValue = (prefersReducedMotion ? 0 : eased * maxBlur).toFixed(1) + 'px';
-    const washValue = (0.045 + eased * 0.095).toFixed(3);
-
-    if (blurValue !== lastBlurValue) {
-      rootStyle.setProperty('--vid-blur', blurValue);
-      lastBlurValue = blurValue;
-    }
-    if (washValue !== lastWashValue) {
-      rootStyle.setProperty('--vid-wash', washValue);
-      lastWashValue = washValue;
-    }
-
-    if (siteHeader) {
-      siteHeader.classList.toggle('is-scrolled', y > 24);
+    const scrolled = (window.scrollY || window.pageYOffset || 0) > 24;
+    if (scrolled !== lastScrolled) {
+      lastScrolled = scrolled;
+      if (siteHeader) siteHeader.classList.toggle('is-scrolled', scrolled);
     }
   }
 
@@ -836,16 +815,22 @@
   var pending = false;
 
   // Scroll progress bar + flow line progress (one rAF-throttled listener)
+  var bar = document.querySelector('.scroll-progress');
+  var flowEl = document.getElementById('flow-line');
+  var maxScroll = 0, lastLit = -2;
+  function measure() { maxScroll = root.scrollHeight - window.innerHeight; }
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  measure();
   function update() {
     pending = false;
-    var max = root.scrollHeight - window.innerHeight;
-    root.style.setProperty('--sp', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+    if (bar) bar.style.transform = 'scaleX(' + (maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0).toFixed(4) + ')';
     if (processSection) {
       var r = processSection.getBoundingClientRect();
       var p = Math.min(1, Math.max(0, (window.innerHeight * 0.8 - r.top) / (r.height * 0.8)));
-      processSection.style.setProperty('--flow', reduce ? 1 : p.toFixed(3));
-      var lit = Math.round(p * (steps.length - 1));
-      steps.forEach(function (s, i) { s.classList.toggle('is-lit', p > 0.02 && i <= lit); });
+      if (flowEl) flowEl.style.strokeDashoffset = (1 - (reduce ? 1 : p)).toFixed(3);
+      var lit = p > 0.02 ? Math.round(p * (steps.length - 1)) : -1;
+      if (lit !== lastLit) { lastLit = lit; steps.forEach(function (s, i) { s.classList.toggle('is-lit', i <= lit); }); }
     }
   }
   function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
@@ -1001,6 +986,7 @@
     document.removeEventListener('keydown', onKey);
     function remove() {
       splash.remove();
+      document.documentElement.classList.add('loaded');
       var v = document.getElementById('bg-video');
       if (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
     }
@@ -1028,6 +1014,33 @@
   amb.innerHTML = '<i></i><i></i><i></i>';
   var stage = document.querySelector('.bg-stage');
   if (stage && stage.parentNode) stage.parentNode.insertBefore(amb, stage.nextSibling); else document.body.appendChild(amb);
+  var htmlEl = document.documentElement;
+  if (!document.getElementById('splash')) htmlEl.classList.add('loaded');
+  setTimeout(function () { htmlEl.classList.add('loaded'); }, 7000);
+  // Pause continuous animations in panels that are off screen (keeps scrolling smooth)
+  if ('IntersectionObserver' in window) {
+    var vis = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('offscreen', !e.isIntersecting); });
+    }, { rootMargin: '120px 0px' });
+    document.querySelectorAll('body > main#main-content > section').forEach(function (s) { vis.observe(s); });
+  }
+  // One-after-one sequencing inside every panel
+  document.querySelectorAll('body > main#main-content > section').forEach(function (s) {
+    var n = 0;
+    s.querySelectorAll('.reveal').forEach(function (el) { if (!el.style.getPropertyValue('--delay')) el.style.setProperty('--delay', n); n = Math.min(n + 1, 6); });
+  });
+  document.querySelectorAll('.category-chip').forEach(function (c, i) { c.style.setProperty('--ci', i); });
+  if (!reduce && 'IntersectionObserver' in window) {
+    var settle = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        settle.unobserve(e.target);
+        var el = e.target, d = parseFloat(el.style.getPropertyValue('--delay')) || 0;
+        setTimeout(function () { el.style.transitionDelay = '0s'; }, 1500 + d * 110);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { settle.observe(el); });
+  }
   // Section panels glide in once as they come into view
   var panels = document.querySelectorAll('body > main#main-content > section');
   if (reduce || !('IntersectionObserver' in window)) return;
