@@ -1017,3 +1017,26 @@
   timer = setTimeout(function () { finish(false); }, reduce ? 1800 : 4800);
 })();
 // RAJ LOGO SPLASH: END
+
+// RAJ MOBILE + MODERN FX: BEGIN
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Soft drifting light behind the section panels (lighter on phones)
+  var amb = document.createElement('div');
+  amb.className = 'ambient'; amb.setAttribute('aria-hidden', 'true');
+  amb.innerHTML = '<i></i><i></i><i></i>';
+  var stage = document.querySelector('.bg-stage');
+  if (stage && stage.parentNode) stage.parentNode.insertBefore(amb, stage.nextSibling); else document.body.appendChild(amb);
+  // Section panels glide in once as they come into view
+  var panels = document.querySelectorAll('body > main#main-content > section');
+  if (reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('fx');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+  panels.forEach(function (p) { io.observe(p); });
+  // Safety net: never leave a panel hidden if the observer misses it
+  setTimeout(function () { panels.forEach(function (p) { p.classList.add('is-in'); }); }, 6000);
+})();
+// RAJ MOBILE + MODERN FX: END
