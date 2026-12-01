@@ -4,11 +4,21 @@
   const CONFIG = {
     whatsappUrl: 'https://wa.me/917411196731',
     desktopVideo: 'videos/landscape-raj.mp4',
-    mobileVideo: 'videos/portrait-raj.mp4'
+    mobileVideo: 'videos/portrait-raj.mp4',
+    orderTemplateUrl: 'downloads/Raj-Agencies-Order-Format.xlsx',
+    orderTemplateFilename: 'Raj-Agencies-Order-Format.xlsx',
+    generatedWorkbookFilename: 'Raj-Agencies-Order-Enquiry.xlsx',
+    maxWhatsAppItems: 10
   };
 
+  const EMBEDDED_ORDER_TEMPLATE_BASE64 = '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';
+  const EMBEDDED_ORDER_SHEET_XML_BASE64 = 'PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/Pg0KPHdvcmtzaGVldCB4bWxucz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL3NwcmVhZHNoZWV0bWwvMjAwNi9tYWluIiB4bWxuczpyPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzIiB4bWxuczptYz0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL21hcmt1cC1jb21wYXRpYmlsaXR5LzIwMDYiIG1jOklnbm9yYWJsZT0ieDE0YWMgeHIgeHIyIHhyMyIgeG1sbnM6eDE0YWM9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAwOS85L2FjIiB4bWxuczp4cj0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDE0L3JldmlzaW9uIiB4bWxuczp4cjI9Imh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vb2ZmaWNlL3NwcmVhZHNoZWV0bWwvMjAxNS9yZXZpc2lvbjIiIHhtbG5zOnhyMz0iaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9vZmZpY2Uvc3ByZWFkc2hlZXRtbC8yMDE2L3JldmlzaW9uMyIgeHI6dWlkPSJ7MDAwMDAwMDAtMDAwMS0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwfSI+PHNoZWV0UHI+PHRhYkNvbG9yIHJnYj0iRkYxNDY0RDYiLz48cGFnZVNldFVwUHIgZml0VG9QYWdlPSIxIi8+PC9zaGVldFByPjxkaW1lbnNpb24gcmVmPSJBMTpEMzYiLz48c2hlZXRWaWV3cz48c2hlZXRWaWV3IHNob3dHcmlkTGluZXM9IjAiIHRhYlNlbGVjdGVkPSIxIiB3b3JrYm9va1ZpZXdJZD0iMCI+PHBhbmUgeVNwbGl0PSI1IiB0b3BMZWZ0Q2VsbD0iQTI2IiBhY3RpdmVQYW5lPSJib3R0b21MZWZ0IiBzdGF0ZT0iZnJvemVuIi8+PHNlbGVjdGlvbiBwYW5lPSJib3R0b21MZWZ0IiBhY3RpdmVDZWxsPSJBMiIgc3FyZWY9IkEyOkQyIi8+PC9zaGVldFZpZXc+PC9zaGVldFZpZXdzPjxzaGVldEZvcm1hdFByIGRlZmF1bHRSb3dIZWlnaHQ9IjE0LjUiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSIvPjxjb2xzPjxjb2wgbWluPSIxIiBtYXg9IjEiIHdpZHRoPSI1MiIgY3VzdG9tV2lkdGg9IjEiLz48Y29sIG1pbj0iMiIgbWF4PSIyIiB3aWR0aD0iMTgiIGN1c3RvbVdpZHRoPSIxIi8+PGNvbCBtaW49IjMiIG1heD0iMyIgd2lkdGg9IjIwIiBjdXN0b21XaWR0aD0iMSIvPjxjb2wgbWluPSI0IiBtYXg9IjQiIHdpZHRoPSI0NCIgY3VzdG9tV2lkdGg9IjEiLz48L2NvbHM+PHNoZWV0RGF0YT48cm93IHI9IjEiIHNwYW5zPSIxOjQiIGh0PSI0NiIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkExIiBzPSIxMSIgdD0icyI+PHY+MDwvdj48L2M+PGMgcj0iQjEiIHM9IjEyIi8+PGMgcj0iQzEiIHM9IjEyIi8+PGMgcj0iRDEiIHM9IjEyIi8+PC9yb3c+PHJvdyByPSIyIiBzcGFucz0iMTo0IiBodD0iMjQiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMiIgcz0iMTQiIHQ9InMiPjx2Pjk8L3Y+PC9jPjxjIHI9IkIyIiBzPSIxMiIvPjxjIHI9IkMyIiBzPSIxMiIvPjxjIHI9IkQyIiBzPSIxMiIvPjwvcm93Pjxyb3cgcj0iMyIgc3BhbnM9IjE6NCIgaHQ9IjQyIiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTMiIHM9IjEzIiB0PSJzIj48dj4xPC92PjwvYz48YyByPSJCMyIgcz0iMTIiLz48YyByPSJDMyIgcz0iMTIiLz48YyByPSJEMyIgcz0iMTIiLz48L3Jvdz48cm93IHI9IjQiIHNwYW5zPSIxOjQiIGh0PSI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSIvPjxyb3cgcj0iNSIgc3BhbnM9IjE6NCIgaHQ9IjM0IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTUiIHM9IjEiIHQ9InMiPjx2PjI8L3Y+PC9jPjxjIHI9IkI1IiBzPSIyIiB0PSJzIj48dj4zPC92PjwvYz48YyByPSJDNSIgcz0iMyIgdD0icyI+PHY+NDwvdj48L2M+PGMgcj0iRDUiIHM9IjQiIHQ9InMiPjx2PjU8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iNiIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTYiIHM9IjUiIHQ9InMiPjx2PjY8L3Y+PC9jPjxjIHI9IkI2IiBzPSI2Ij48dj4xMDwvdj48L2M+PGMgcj0iQzYiIHM9IjYiIHQ9InMiPjx2Pjc8L3Y+PC9jPjxjIHI9IkQ2IiBzPSI1IiB0PSJzIj48dj44PC92PjwvYz48L3Jvdz48cm93IHI9IjciIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkE3IiBzPSI3Ii8+PGMgcj0iQjciIHM9IjgiLz48YyByPSJDNyIgcz0iOCIvPjxjIHI9IkQ3IiBzPSI3Ii8+PC9yb3c+PHJvdyByPSI4IiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBOCIgcz0iOSIvPjxjIHI9IkI4IiBzPSIxMCIvPjxjIHI9IkM4IiBzPSIxMCIvPjxjIHI9IkQ4IiBzPSI5Ii8+PC9yb3c+PHJvdyByPSI5IiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBOSIgcz0iNyIvPjxjIHI9IkI5IiBzPSI4Ii8+PGMgcj0iQzkiIHM9IjgiLz48YyByPSJEOSIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iMTAiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkExMCIgcz0iOSIvPjxjIHI9IkIxMCIgcz0iMTAiLz48YyByPSJDMTAiIHM9IjEwIi8+PGMgcj0iRDEwIiBzPSI5Ii8+PC9yb3c+PHJvdyByPSIxMSIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTExIiBzPSI3Ii8+PGMgcj0iQjExIiBzPSI4Ii8+PGMgcj0iQzExIiBzPSI4Ii8+PGMgcj0iRDExIiBzPSI3Ii8+PC9yb3c+PHJvdyByPSIxMiIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTEyIiBzPSI5Ii8+PGMgcj0iQjEyIiBzPSIxMCIvPjxjIHI9IkMxMiIgcz0iMTAiLz48YyByPSJEMTIiIHM9IjkiLz48L3Jvdz48cm93IHI9IjEzIiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMTMiIHM9IjciLz48YyByPSJCMTMiIHM9IjgiLz48YyByPSJDMTMiIHM9IjgiLz48YyByPSJEMTMiIHM9IjciLz48L3Jvdz48cm93IHI9IjE0IiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMTQiIHM9IjkiLz48YyByPSJCMTQiIHM9IjEwIi8+PGMgcj0iQzE0IiBzPSIxMCIvPjxjIHI9IkQxNCIgcz0iOSIvPjwvcm93Pjxyb3cgcj0iMTUiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkExNSIgcz0iNyIvPjxjIHI9IkIxNSIgcz0iOCIvPjxjIHI9IkMxNSIgcz0iOCIvPjxjIHI9IkQxNSIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iMTYiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkExNiIgcz0iOSIvPjxjIHI9IkIxNiIgcz0iMTAiLz48YyByPSJDMTYiIHM9IjEwIi8+PGMgcj0iRDE2IiBzPSI5Ii8+PC9yb3c+PHJvdyByPSIxNyIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTE3IiBzPSI3Ii8+PGMgcj0iQjE3IiBzPSI4Ii8+PGMgcj0iQzE3IiBzPSI4Ii8+PGMgcj0iRDE3IiBzPSI3Ii8+PC9yb3c+PHJvdyByPSIxOCIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTE4IiBzPSI5Ii8+PGMgcj0iQjE4IiBzPSIxMCIvPjxjIHI9IkMxOCIgcz0iMTAiLz48YyByPSJEMTgiIHM9IjkiLz48L3Jvdz48cm93IHI9IjE5IiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMTkiIHM9IjciLz48YyByPSJCMTkiIHM9IjgiLz48YyByPSJDMTkiIHM9IjgiLz48YyByPSJEMTkiIHM9IjciLz48L3Jvdz48cm93IHI9IjIwIiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMjAiIHM9IjkiLz48YyByPSJCMjAiIHM9IjEwIi8+PGMgcj0iQzIwIiBzPSIxMCIvPjxjIHI9IkQyMCIgcz0iOSIvPjwvcm93Pjxyb3cgcj0iMjEiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkEyMSIgcz0iNyIvPjxjIHI9IkIyMSIgcz0iOCIvPjxjIHI9IkMyMSIgcz0iOCIvPjxjIHI9IkQyMSIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iMjIiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkEyMiIgcz0iOSIvPjxjIHI9IkIyMiIgcz0iMTAiLz48YyByPSJDMjIiIHM9IjEwIi8+PGMgcj0iRDIyIiBzPSI5Ii8+PC9yb3c+PHJvdyByPSIyMyIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTIzIiBzPSI3Ii8+PGMgcj0iQjIzIiBzPSI4Ii8+PGMgcj0iQzIzIiBzPSI4Ii8+PGMgcj0iRDIzIiBzPSI3Ii8+PC9yb3c+PHJvdyByPSIyNCIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTI0IiBzPSI5Ii8+PGMgcj0iQjI0IiBzPSIxMCIvPjxjIHI9IkMyNCIgcz0iMTAiLz48YyByPSJEMjQiIHM9IjkiLz48L3Jvdz48cm93IHI9IjI1IiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMjUiIHM9IjciLz48YyByPSJCMjUiIHM9IjgiLz48YyByPSJDMjUiIHM9IjgiLz48YyByPSJEMjUiIHM9IjciLz48L3Jvdz48cm93IHI9IjI2IiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMjYiIHM9IjkiLz48YyByPSJCMjYiIHM9IjEwIi8+PGMgcj0iQzI2IiBzPSIxMCIvPjxjIHI9IkQyNiIgcz0iOSIvPjwvcm93Pjxyb3cgcj0iMjciIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkEyNyIgcz0iNyIvPjxjIHI9IkIyNyIgcz0iOCIvPjxjIHI9IkMyNyIgcz0iOCIvPjxjIHI9IkQyNyIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iMjgiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkEyOCIgcz0iOSIvPjxjIHI9IkIyOCIgcz0iMTAiLz48YyByPSJDMjgiIHM9IjEwIi8+PGMgcj0iRDI4IiBzPSI5Ii8+PC9yb3c+PHJvdyByPSIyOSIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTI5IiBzPSI3Ii8+PGMgcj0iQjI5IiBzPSI4Ii8+PGMgcj0iQzI5IiBzPSI4Ii8+PGMgcj0iRDI5IiBzPSI3Ii8+PC9yb3c+PHJvdyByPSIzMCIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTMwIiBzPSI5Ii8+PGMgcj0iQjMwIiBzPSIxMCIvPjxjIHI9IkMzMCIgcz0iMTAiLz48YyByPSJEMzAiIHM9IjkiLz48L3Jvdz48cm93IHI9IjMxIiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMzEiIHM9IjciLz48YyByPSJCMzEiIHM9IjgiLz48YyByPSJDMzEiIHM9IjgiLz48YyByPSJEMzEiIHM9IjciLz48L3Jvdz48cm93IHI9IjMyIiBzcGFucz0iMTo0IiBodD0iMjgiIGN1c3RvbUhlaWdodD0iMSIgeDE0YWM6ZHlEZXNjZW50PSIwLjM1Ij48YyByPSJBMzIiIHM9IjkiLz48YyByPSJCMzIiIHM9IjEwIi8+PGMgcj0iQzMyIiBzPSIxMCIvPjxjIHI9IkQzMiIgcz0iOSIvPjwvcm93Pjxyb3cgcj0iMzMiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkEzMyIgcz0iNyIvPjxjIHI9IkIzMyIgcz0iOCIvPjxjIHI9IkMzMyIgcz0iOCIvPjxjIHI9IkQzMyIgcz0iNyIvPjwvcm93Pjxyb3cgcj0iMzQiIHNwYW5zPSIxOjQiIGh0PSIyOCIgY3VzdG9tSGVpZ2h0PSIxIiB4MTRhYzpkeURlc2NlbnQ9IjAuMzUiPjxjIHI9IkEzNCIgcz0iOSIvPjxjIHI9IkIzNCIgcz0iMTAiLz48YyByPSJDMzQiIHM9IjEwIi8+PGMgcj0iRDM0IiBzPSI5Ii8+PC9yb3c+PHJvdyByPSIzNSIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTM1IiBzPSI3Ii8+PGMgcj0iQjM1IiBzPSI4Ii8+PGMgcj0iQzM1IiBzPSI4Ii8+PGMgcj0iRDM1IiBzPSI3Ii8+PC9yb3c+PHJvdyByPSIzNiIgc3BhbnM9IjE6NCIgaHQ9IjI4IiBjdXN0b21IZWlnaHQ9IjEiIHgxNGFjOmR5RGVzY2VudD0iMC4zNSI+PGMgcj0iQTM2IiBzPSI5Ii8+PGMgcj0iQjM2IiBzPSIxMCIvPjxjIHI9IkMzNiIgcz0iMTAiLz48YyByPSJEMzYiIHM9IjkiLz48L3Jvdz48L3NoZWV0RGF0YT48bWVyZ2VDZWxscyBjb3VudD0iMyI+PG1lcmdlQ2VsbCByZWY9IkExOkQxIi8+PG1lcmdlQ2VsbCByZWY9IkEzOkQzIi8+PG1lcmdlQ2VsbCByZWY9IkEyOkQyIi8+PC9tZXJnZUNlbGxzPjxkYXRhVmFsaWRhdGlvbnMgY291bnQ9IjIiPjxkYXRhVmFsaWRhdGlvbiB0eXBlPSJsaXN0IiBhbGxvd0JsYW5rPSIxIiBzaG93RXJyb3JNZXNzYWdlPSIxIiBlcnJvclRpdGxlPSJVbml0IiBlcnJvcj0iQ2hvb3NlIFN0cmlwcywgUGllY2VzIG9yIEJveGVzLiIgc3FyZWY9IkM2OkMzNiIgeHI6dWlkPSJ7MDAwMDAwMDAtMDAwMi0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwfSI+PGZvcm11bGExPiJTdHJpcHMsUGllY2VzLEJveGVzIjwvZm9ybXVsYTE+PC9kYXRhVmFsaWRhdGlvbj48ZGF0YVZhbGlkYXRpb24gdHlwZT0id2hvbGUiIG9wZXJhdG9yPSJncmVhdGVyVGhhbiIgYWxsb3dCbGFuaz0iMSIgc2hvd0Vycm9yTWVzc2FnZT0iMSIgZXJyb3JUaXRsZT0iUXVhbnRpdHkiIGVycm9yPSJFbnRlciBhIHdob2xlIG51bWJlciBncmVhdGVyIHRoYW4gMC4iIHNxcmVmPSJCNjpCMzYiIHhyOnVpZD0iezAwMDAwMDAwLTAwMDItMDAwMC0wMDAwLTAwMDAwMTAwMDAwMH0iPjxmb3JtdWxhMT4wPC9mb3JtdWxhMT48L2RhdGFWYWxpZGF0aW9uPjwvZGF0YVZhbGlkYXRpb25zPjxwYWdlTWFyZ2lucyBsZWZ0PSIwLjc1IiByaWdodD0iMC43NSIgdG9wPSIxIiBib3R0b209IjEiIGhlYWRlcj0iMC41IiBmb290ZXI9IjAuNSIvPjxwYWdlU2V0dXAgZml0VG9IZWlnaHQ9IjAiIG9yaWVudGF0aW9uPSJsYW5kc2NhcGUiLz48L3dvcmtzaGVldD4=';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobileVideoQuery = window.matchMedia('(max-width: 768px), (orientation: portrait)');
+  const rootEl = document.documentElement;
+
+  // Ensure site header and content are immediately accessible without a blocking splash gate.
+  rootEl.classList.add('loaded');
 
   /* ----------------------------------------------------------------------
      Footer Year
@@ -27,8 +37,6 @@
   let pendingPlaybackTime = 0;
 
   if (bgVideo) {
-    // A single metadata listener handles source changes, including rapid
-    // orientation switches while the previous source is still initializing.
     bgVideo.addEventListener('loadedmetadata', function () {
       const timeToRestore = pendingPlaybackTime;
       pendingPlaybackTime = 0;
@@ -60,7 +68,7 @@
     const playPromise = bgVideo.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(function () {
-        /* Fallback remains visible when autoplay is blocked */
+        /* Fallback remains visible when autoplay is blocked. */
       });
     }
   }
@@ -78,7 +86,7 @@
 
       const handleVideoQueryChange = function () {
         syncVideoSource();
-        scheduleScrollUpdate();
+        scheduleScrollFrame();
       };
 
       if (typeof mobileVideoQuery.addEventListener === 'function') {
@@ -90,7 +98,6 @@
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden && bgVideo.paused) {
           const resumePromise = bgVideo.play();
-
           if (resumePromise && typeof resumePromise.catch === 'function') {
             resumePromise.catch(function () {});
           }
@@ -100,33 +107,9 @@
   }
 
   /* ----------------------------------------------------------------------
-     Scroll-Driven Progressive Blur, White Wash & Header Elevation
-     ---------------------------------------------------------------------- */
-  const siteHeader = document.getElementById('site-header');
-  let scrollRafId = 0;
-  let lastScrolled = null;
-
-  function updateScrollVisuals() {
-    scrollRafId = 0;
-    const scrolled = (window.scrollY || window.pageYOffset || 0) > 24;
-    if (scrolled !== lastScrolled) {
-      lastScrolled = scrolled;
-      if (siteHeader) siteHeader.classList.toggle('is-scrolled', scrolled);
-    }
-  }
-
-  function scheduleScrollUpdate() {
-    if (scrollRafId) return;
-    scrollRafId = window.requestAnimationFrame(updateScrollVisuals);
-  }
-
-  window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-  window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
-  updateScrollVisuals();
-
-  /* ----------------------------------------------------------------------
      Responsive Mobile Navigation & Keyboard Support
      ---------------------------------------------------------------------- */
+  const siteHeader = document.getElementById('site-header');
   const navToggle = document.getElementById('nav-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
 
@@ -170,9 +153,114 @@
     if (typeof desktopQuery.addEventListener === 'function') {
       desktopQuery.addEventListener('change', closeMenuOnDesktop);
     } else if (typeof desktopQuery.addListener === 'function') {
-      desktopQuery.addListener('change', closeMenuOnDesktop);
+      desktopQuery.addListener(closeMenuOnDesktop);
     }
   }
+
+  /* ----------------------------------------------------------------------
+     Unified Scroll & Resize Controller
+     (Header Elevation, FAQ Nav Boundary, Scroll Progress & Process Flow)
+     ---------------------------------------------------------------------- */
+  const faqSection = document.getElementById('faqs');
+  const progressBar = document.querySelector('.scroll-progress');
+  const processSection = document.getElementById('our-process');
+  const flowLineEl = document.getElementById('flow-line');
+  const processSteps = Array.prototype.slice.call(document.querySelectorAll('.process-step'));
+
+  let scrollFramePending = false;
+  let lastScrolled = null;
+  let maxScroll = 0;
+  let lastLitStep = -2;
+
+  function measureMaxScroll() {
+    maxScroll = rootEl.scrollHeight - window.innerHeight;
+  }
+
+  function runScrollFrame() {
+    scrollFramePending = false;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+
+    // Header elevation state
+    const scrolled = scrollY > 24;
+    if (scrolled !== lastScrolled) {
+      lastScrolled = scrolled;
+      if (siteHeader) siteHeader.classList.toggle('is-scrolled', scrolled);
+    }
+
+    // Hide fixed navigation once FAQ section reaches the bottom of the header
+    if (siteHeader && faqSection) {
+      const headerHeight = siteHeader.getBoundingClientRect().height;
+      const faqTop = faqSection.getBoundingClientRect().top;
+      const hideNavigation = faqTop <= headerHeight;
+
+      siteHeader.classList.toggle('is-after-faq', hideNavigation);
+      if (hideNavigation && mobileMenu && !mobileMenu.hidden) {
+        setMenuOpen(false);
+      }
+    }
+
+    // Top scroll progress bar
+    if (progressBar) {
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+
+    // Distribution process flow line and active stage lighting
+    if (processSection) {
+      const rect = processSection.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.8 - rect.top) / (rect.height * 0.8)));
+      if (flowLineEl) {
+        flowLineEl.style.strokeDashoffset = (1 - (prefersReducedMotion ? 1 : progress)).toFixed(3);
+      }
+      if (processSteps.length) {
+        const lit = progress > 0.02 ? Math.round(progress * (processSteps.length - 1)) : -1;
+        if (lit !== lastLitStep) {
+          lastLitStep = lit;
+          processSteps.forEach(function (step, idx) {
+            step.classList.toggle('is-lit', idx <= lit);
+          });
+        }
+      }
+    }
+  }
+
+  function scheduleScrollFrame() {
+    if (scrollFramePending) return;
+    scrollFramePending = true;
+    window.requestAnimationFrame(runScrollFrame);
+  }
+
+  window.addEventListener('scroll', scheduleScrollFrame, { passive: true });
+  window.addEventListener('resize', function () {
+    measureMaxScroll();
+    scheduleScrollFrame();
+  }, { passive: true });
+  window.addEventListener('load', function () {
+    measureMaxScroll();
+    scheduleScrollFrame();
+  });
+
+  if (faqSection && 'ResizeObserver' in window) {
+    const faqResizeObserver = new ResizeObserver(function () {
+      measureMaxScroll();
+      scheduleScrollFrame();
+    });
+    faqResizeObserver.observe(faqSection);
+  }
+
+  measureMaxScroll();
+  runScrollFrame();
+
+  // Allow keyboard focus or hover to highlight individual process stages
+  processSteps.forEach(function (step) {
+    step.setAttribute('tabindex', '0');
+    step.addEventListener('mouseenter', function () {
+      step.classList.add('is-lit');
+    });
+    step.addEventListener('focus', function () {
+      step.classList.add('is-lit');
+    });
+  });
 
   /* ----------------------------------------------------------------------
      Active Section Highlighting
@@ -214,8 +302,19 @@
   }
 
   /* ----------------------------------------------------------------------
-     Lightweight Scroll Reveal
+     Scroll Reveal & Panel Sequencing
      ---------------------------------------------------------------------- */
+  const mainSections = document.querySelectorAll('body > main#main-content > section');
+  mainSections.forEach(function (section) {
+    let idx = 0;
+    section.querySelectorAll('.reveal').forEach(function (el) {
+      if (!el.style.getPropertyValue('--delay')) {
+        el.style.setProperty('--delay', String(idx));
+      }
+      idx = Math.min(idx + 1, 6);
+    });
+  });
+
   const revealEls = document.querySelectorAll('.reveal');
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(function (el) {
@@ -225,10 +324,14 @@
     const revealObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add('is-visible');
+          revealObserver.unobserve(el);
+          const delay = parseFloat(el.style.getPropertyValue('--delay')) || 0;
+          setTimeout(function () {
+            el.style.transitionDelay = '0s';
+          }, 1500 + delay * 110);
         });
       },
       { threshold: 0.12 }
@@ -239,12 +342,13 @@
   }
 
   /* ----------------------------------------------------------------------
-     PHASE 2: Multi-Composition Order Enquiry, Validation, WhatsApp & CSV
+     Order Enquiry Form, Validation, WhatsApp & Excel Workbook Generation
      ---------------------------------------------------------------------- */
   const orderForm = document.getElementById('order-enquiry-form');
   const orderRowsContainer = document.getElementById('order-rows');
   const addRowBtn = document.getElementById('add-row-btn');
-  const downloadCsvBtn = document.getElementById('download-csv-btn');
+  const downloadFormatBtn = document.getElementById('download-order-format-btn');
+  const footerDownloadFormatBtn = document.getElementById('footer-download-order-format-btn');
   const copyEnquiryBtn = document.getElementById('copy-enquiry-btn');
   const businessNameInput = document.getElementById('business-name');
   const orderBanner = document.getElementById('order-banner');
@@ -319,9 +423,17 @@
 
       <div class="order-cell">
         <label class="order-cell-label" for="${uid}-comp">Composition</label>
-        <input type="text" id="${uid}-comp" class="form-control"
-          data-field="composition" placeholder="Enter composition"
-          autocomplete="off" aria-describedby="${uid}-comp-err">
+        <div class="catalogue-input-wrap">
+          <input type="text" id="${uid}-comp" class="form-control"
+            data-field="composition" placeholder="Enter composition"
+            autocomplete="off" role="combobox" aria-autocomplete="list"
+            aria-expanded="false" aria-controls="${uid}-comp-listbox"
+            aria-describedby="${uid}-comp-err">
+          <div class="catalogue-dropdown" id="${uid}-comp-listbox"
+            role="listbox" aria-label="Catalogue suggestions"
+            data-catalogue-dropdown hidden></div>
+        </div>
+        <div class="catalogue-selected-meta" data-catalogue-selected hidden></div>
         <span class="field-error" id="${uid}-comp-err" role="alert"></span>
       </div>
 
@@ -351,10 +463,52 @@
         <textarea id="${uid}-remarks" class="form-control"
           data-field="remarks" rows="2" maxlength="200"
           placeholder="Optional notes"></textarea>
+        <button type="button" class="btn-remove-row" data-remove-row hidden style="margin-top:8px;width:auto;">
+          Remove Row
+        </button>
       </div>
     `;
 
+    if (window.RajCatalogue && typeof window.RajCatalogue.attachRow === 'function') {
+      window.RajCatalogue.attachRow(row);
+    }
+
     return row;
+  }
+
+  function getSelectedCatalogueProduct(rowEl) {
+    if (!rowEl) return null;
+    if (window.RajCatalogue && typeof window.RajCatalogue.getRowSelection === 'function') {
+      return window.RajCatalogue.getRowSelection(rowEl);
+    }
+    return rowEl._selectedCatalogueProduct || null;
+  }
+
+  function clearStaleCatalogueSelection(rowEl, currentText) {
+    if (!rowEl) return;
+    const selected = rowEl._selectedCatalogueProduct;
+    if (!selected) return;
+    const expectedText = rowEl.dataset.catalogueDisplayText || '';
+    if (currentText !== expectedText) {
+      if (window.RajCatalogue && typeof window.RajCatalogue.clearRowSelection === 'function') {
+        window.RajCatalogue.clearRowSelection(rowEl);
+      } else {
+        rowEl._selectedCatalogueProduct = null;
+        delete rowEl.dataset.catalogueDisplayText;
+        const metaEl = rowEl.querySelector('[data-catalogue-selected]');
+        if (metaEl) {
+          metaEl.hidden = true;
+          metaEl.textContent = '';
+        }
+      }
+    }
+  }
+
+  function formatCatalogueMrp(mrp) {
+    if (typeof mrp === 'number' && Number.isFinite(mrp)) {
+      return 'Rs. ' + (Number.isInteger(mrp) ? String(mrp) : mrp.toFixed(2).replace(/\.00$/, ''));
+    }
+    return '';
   }
 
   function syncOrderRowMeta() {
@@ -371,6 +525,7 @@
       const removeBtns = row.querySelectorAll('[data-remove-row]');
       removeBtns.forEach(function (btn) {
         btn.disabled = disableRemove;
+        btn.hidden = disableRemove;
         btn.setAttribute('aria-disabled', String(disableRemove));
         btn.setAttribute(
           'aria-label',
@@ -393,12 +548,12 @@
       const compEl = row.querySelector('[data-field="composition"]');
       const qtyEl = row.querySelector('[data-field="quantity"]');
       const unitEl = row.querySelector('[data-field="unit"]');
+      const remarksEl = row.querySelector('[data-field="remarks"]');
 
       const compVal = compEl ? compEl.value.trim() : '';
       const qtyRaw = qtyEl ? qtyEl.value.trim() : '';
       const qtyBadInput = Boolean(qtyEl && qtyEl.validity && qtyEl.validity.badInput);
       const unitVal = unitEl ? unitEl.value : '';
-      const remarksEl = row.querySelector('[data-field="remarks"]');
       const remarksVal = remarksEl ? remarksEl.value.trim() : '';
 
       const isCompletelyEmpty = !compVal && !qtyRaw && !qtyBadInput && !unitVal && !remarksVal;
@@ -439,7 +594,8 @@
           composition: compVal,
           quantity: qtyRaw,
           unit: unitVal,
-          remarks: remarksVal
+          remarks: remarksVal,
+          product: getSelectedCatalogueProduct(row)
         });
       } else {
         hasRowErrors = true;
@@ -475,35 +631,55 @@
     };
   }
 
+  /**
+   * Builds the single-line-per-medicine WhatsApp enquiry text (for 1-10 entries).
+   */
   function buildWhatsAppMessage(businessName, items) {
     const lines = [
       'Hello Raj Agencies,',
       '',
-      'I would like to enquire about the following requirements:'
+      'I would like to enquire about the following generic medicine requirements:'
     ];
 
     if (businessName) {
-      lines.push('', 'Pharmacy / Business Name: ' + businessName);
+      lines.push('', 'Business Name: ' + businessName);
     }
 
     lines.push('');
 
     items.forEach(function (item, idx) {
-      lines.push(
-        (idx + 1) + '. Composition: ' + item.composition,
-        '   Quantity: ' + item.quantity,
-        '   Unit: ' + item.unit
-      );
-      if (item.remarks) {
-        lines.push('   Remarks: ' + item.remarks);
+      const cleanComp = item.composition.replace(/\s+/g, ' ').trim();
+      const cleanRemarks = item.remarks ? item.remarks.replace(/\s+/g, ' ').trim() : '';
+      const prod = item.product;
+      let line;
+
+      if (prod && prod.brandName) {
+        const brand = String(prod.brandName).replace(/\s+/g, ' ').trim();
+        const prodComp = prod.composition ? String(prod.composition).replace(/\s+/g, ' ').trim() : '';
+        const company = prod.company ? String(prod.company).replace(/\s+/g, ' ').trim() : '';
+        const boxPack = prod.boxPack ? String(prod.boxPack).replace(/\s+/g, ' ').trim() : '';
+        const mrpText = formatCatalogueMrp(prod.mrp);
+
+        const parts = [brand + (prodComp ? ' (' + prodComp + ')' : '')];
+        if (company) parts.push('Company: ' + company);
+        if (boxPack) parts.push('Pack: ' + boxPack);
+        if (mrpText) parts.push('Catalogue MRP: ' + mrpText);
+        parts.push('Quantity: ' + item.quantity);
+        parts.push('Unit: ' + item.unit);
+        if (cleanRemarks) parts.push('Remarks: ' + cleanRemarks);
+        line = (idx + 1) + '. ' + parts.join(' — ');
+      } else {
+        line = (idx + 1) + '. ' + cleanComp + ' — Quantity: ' + item.quantity + ' — Unit: ' + item.unit;
+        if (cleanRemarks) {
+          line += ' — Remarks: ' + cleanRemarks;
+        }
       }
-      lines.push('');
+      lines.push(line);
     });
 
     lines.push(
-      'Please confirm current availability and pricing.',
       '',
-      'This is an enquiry and not a confirmed order.',
+      'Kindly confirm availability and applicable pricing.',
       '',
       'Thank you.'
     );
@@ -511,27 +687,391 @@
     return lines.join('\n');
   }
 
-  function downloadOrderFormatCsv() {
+  /**
+   * Builds the short WhatsApp greeting used when >10 medicine entries are
+   * exported to an Excel workbook for manual attachment.
+   */
+  function buildExcelAttachmentGreeting(businessName) {
+    const lines = [
+      'Hello Raj Agencies,'
+    ];
+
+    if (businessName) {
+      lines.push('', 'Business Name: ' + businessName);
+    }
+
+    lines.push(
+      '',
+      'Please find attached the Excel sheet containing our generic medicine requirements.',
+      '',
+      'Kindly review the listed requirements and confirm availability and applicable pricing.',
+      '',
+      'Thank you.'
+    );
+
+    return lines.join('\n');
+  }
+
+  function openWhatsAppWithMessage(message, delaySameTabFallback, preOpenedWindow) {
+    const waUrl = CONFIG.whatsappUrl + '?text=' + encodeURIComponent(message);
+    let whatsappWindow = preOpenedWindow && !preOpenedWindow.closed ? preOpenedWindow : null;
+
+    if (whatsappWindow) {
+      try {
+        whatsappWindow.location.href = waUrl;
+        whatsappWindow.opener = null;
+        return;
+      } catch (_) {
+        try { whatsappWindow.close(); } catch (closeError) { /* Ignore close failure. */ }
+      }
+    }
+
+    whatsappWindow = window.open(waUrl, '_blank');
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      return;
+    }
+    if (delaySameTabFallback) {
+      window.setTimeout(function () { window.location.assign(waUrl); }, 350);
+    } else {
+      window.location.assign(waUrl);
+    }
+  }
+  function downloadBlankOrderFormat() {
     const link = document.createElement('a');
-    link.href = 'downloads/Raj-Agencies-Order-Format.xlsx';
-    link.download = 'Raj-Agencies-Order-Format.xlsx';
+    link.href = CONFIG.orderTemplateUrl;
+    link.download = CONFIG.orderTemplateFilename;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     showOrderBanner(
       'info',
-      'Order format downloaded (Raj-Agencies-Order-Format.xlsx). Fill it in Excel or Google Sheets and attach it manually in WhatsApp.'
+      'The blank Excel template has been downloaded. Complete the required fields and attach the workbook manually in WhatsApp.'
     );
+  }
+  /* ----------------------------------------------------------------------
+     Zero-Dependency OOXML (.xlsx) Template Populator
+     Reads downloads/Raj-Agencies-Order-Format.xlsx, preserves all styles,
+     theme, column widths, merged cells, and data validations, and injects
+     the submitted order data into xl/worksheets/sheet1.xml.
+     ---------------------------------------------------------------------- */
+  const CRC32_TABLE = (function () {
+    const table = new Uint32Array(256);
+    for (let i = 0; i < 256; i += 1) {
+      let c = i;
+      for (let k = 0; k < 8; k += 1) {
+        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      table[i] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i += 1) {
+      crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function escapeXml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;')
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+  }
+
+  function parseZipEntries(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const view = new DataView(buffer);
+    const decoder = new TextDecoder('utf-8');
+
+    // Locate End of Central Directory record (EOCD signature: 0x06054b50)
+    let eocdOffset = -1;
+    const minOffset = Math.max(0, bytes.length - 65557);
+    for (let i = bytes.length - 22; i >= minOffset; i -= 1) {
+      if (view.getUint32(i, true) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset === -1) {
+      throw new Error('Invalid Excel template archive (missing EOCD).');
+    }
+
+    const totalEntries = view.getUint16(eocdOffset + 10, true);
+    const cdOffset = view.getUint32(eocdOffset + 16, true);
+
+    const entries = [];
+    let ptr = cdOffset;
+    for (let idx = 0; idx < totalEntries; idx += 1) {
+      if (view.getUint32(ptr, true) !== 0x02014b50) {
+        throw new Error('Invalid Excel template archive (corrupt central directory).');
+      }
+      const compressionMethod = view.getUint16(ptr + 10, true);
+      const modTime = view.getUint16(ptr + 12, true);
+      const modDate = view.getUint16(ptr + 14, true);
+      const entryCrc = view.getUint32(ptr + 16, true);
+      const compressedSize = view.getUint32(ptr + 20, true);
+      const uncompressedSize = view.getUint32(ptr + 24, true);
+      const nameLen = view.getUint16(ptr + 28, true);
+      const extraLen = view.getUint16(ptr + 30, true);
+      const commentLen = view.getUint16(ptr + 32, true);
+      const localHeaderOffset = view.getUint32(ptr + 42, true);
+
+      const nameBytes = bytes.slice(ptr + 46, ptr + 46 + nameLen);
+      const name = decoder.decode(nameBytes);
+
+      const lhNameLen = view.getUint16(localHeaderOffset + 26, true);
+      const lhExtraLen = view.getUint16(localHeaderOffset + 28, true);
+      const dataStart = localHeaderOffset + 30 + lhNameLen + lhExtraLen;
+      const compressedData = bytes.slice(dataStart, dataStart + compressedSize);
+
+      entries.push({
+        name: name,
+        nameBytes: nameBytes,
+        compressionMethod: compressionMethod,
+        modTime: modTime,
+        modDate: modDate,
+        crc: entryCrc,
+        compressedSize: compressedSize,
+        uncompressedSize: uncompressedSize,
+        compressedData: compressedData
+      });
+
+      ptr += 46 + nameLen + extraLen + commentLen;
+    }
+
+    return entries;
+  }
+
+  function buildZipArchive(entries) {
+    let totalLocalSize = 0;
+    let totalCdSize = 0;
+
+    entries.forEach(function (entry) {
+      totalLocalSize += 30 + entry.nameBytes.length + entry.compressedData.length;
+      totalCdSize += 46 + entry.nameBytes.length;
+    });
+
+    const out = new Uint8Array(totalLocalSize + totalCdSize + 22);
+    const view = new DataView(out.buffer);
+    let offset = 0;
+    const offsets = [];
+
+    entries.forEach(function (entry) {
+      offsets.push(offset);
+      view.setUint32(offset, 0x04034b50, true); // Local file header signature
+      view.setUint16(offset + 4, 20, true); // Version needed
+      view.setUint16(offset + 6, 0, true); // Flags
+      view.setUint16(offset + 8, entry.compressionMethod, true);
+      view.setUint16(offset + 10, entry.modTime, true);
+      view.setUint16(offset + 12, entry.modDate, true);
+      view.setUint32(offset + 14, entry.crc, true);
+      view.setUint32(offset + 18, entry.compressedSize, true);
+      view.setUint32(offset + 22, entry.uncompressedSize, true);
+      view.setUint16(offset + 26, entry.nameBytes.length, true);
+      view.setUint16(offset + 28, 0, true); // Extra field length
+      out.set(entry.nameBytes, offset + 30);
+      out.set(entry.compressedData, offset + 30 + entry.nameBytes.length);
+      offset += 30 + entry.nameBytes.length + entry.compressedData.length;
+    });
+
+    const cdStart = offset;
+    entries.forEach(function (entry, idx) {
+      view.setUint32(offset, 0x02014b50, true); // Central directory header signature
+      view.setUint16(offset + 4, 20, true); // Version made by
+      view.setUint16(offset + 6, 20, true); // Version needed
+      view.setUint16(offset + 8, 0, true); // Flags
+      view.setUint16(offset + 10, entry.compressionMethod, true);
+      view.setUint16(offset + 12, entry.modTime, true);
+      view.setUint16(offset + 14, entry.modDate, true);
+      view.setUint32(offset + 16, entry.crc, true);
+      view.setUint32(offset + 20, entry.compressedSize, true);
+      view.setUint32(offset + 24, entry.uncompressedSize, true);
+      view.setUint16(offset + 28, entry.nameBytes.length, true);
+      view.setUint16(offset + 30, 0, true); // Extra len
+      view.setUint16(offset + 32, 0, true); // Comment len
+      view.setUint16(offset + 34, 0, true); // Disk start
+      view.setUint16(offset + 36, 0, true); // Internal attrs
+      view.setUint32(offset + 38, 0, true); // External attrs
+      view.setUint32(offset + 42, offsets[idx], true);
+      out.set(entry.nameBytes, offset + 46);
+      offset += 46 + entry.nameBytes.length;
+    });
+
+    const cdSize = offset - cdStart;
+    view.setUint32(offset, 0x06054b50, true); // EOCD signature
+    view.setUint16(offset + 4, 0, true);
+    view.setUint16(offset + 6, 0, true);
+    view.setUint16(offset + 8, entries.length, true);
+    view.setUint16(offset + 10, entries.length, true);
+    view.setUint32(offset + 12, cdSize, true);
+    view.setUint32(offset + 16, cdStart, true);
+    view.setUint16(offset + 20, 0, true);
+
+    return out;
+  }
+
+  function populateTemplateSheetXml(templateXml, businessName, items) {
+    const firstDataRow = 6;
+    const minLastRow = 36;
+    const lastRow = Math.max(minLastRow, firstDataRow + items.length - 1);
+
+    // Read real style IDs from the source workbook instead of assuming a style index.
+    function getStyle(cellRef, fallback) {
+      const match = new RegExp('<c\\b[^>]*\\br="' + cellRef + '"[^>]*\\bs="(\\d+)"[^>]*>').exec(templateXml);
+      return match ? match[1] : fallback;
+    }
+    function inlineCell(ref, style, value) {
+      return '<c r="' + ref + '" s="' + style + '" t="inlineStr"><is><t xml:space="preserve">' + escapeXml(value) + '</t></is></c>';
+    }
+
+    const titleStyle = getStyle('A1', '11');
+    const subtitleStyle = getStyle('A2', '14');
+    const noteStyle = getStyle('A3', '13');
+    const headerStyles = {
+      A: getStyle('A5', '1'), B: getStyle('B5', '2'),
+      C: getStyle('C5', '3'), D: getStyle('D5', '4')
+    };
+
+    const subtitleText = 'Wholesale Distributor of Generic Medicines  |  Since 2018';
+    const noteText = businessName
+      ? 'Business Name: ' + businessName + '  |  Submitting an enquiry does not confirm an order or reserve stock.'
+      : 'Submitting an enquiry does not confirm an order or reserve stock. Availability and applicable pricing are subject to confirmation.';
+
+    const rowXmlParts = [
+      '<row r="1" ht="46" customHeight="1">' + inlineCell('A1', titleStyle, 'RAJ AGENCIES  |  Order Enquiry Format') + '</row>',
+      '<row r="2" ht="24" customHeight="1">' + inlineCell('A2', subtitleStyle, subtitleText) + '</row>',
+      '<row r="3" ht="42" customHeight="1">' + inlineCell('A3', noteStyle, noteText) + '</row>',
+      '<row r="4" ht="8" customHeight="1"></row>',
+      '<row r="5" ht="34" customHeight="1">' +
+        inlineCell('A5', headerStyles.A, 'Composition') +
+        inlineCell('B5', headerStyles.B, 'Quantity') +
+        inlineCell('C5', headerStyles.C, 'Unit') +
+        inlineCell('D5', headerStyles.D, 'Remarks') +
+      '</row>'
+    ];
+
+    for (let r = firstDataRow; r <= lastRow; r += 1) {
+      const idx = r - firstDataRow;
+      // The template uses its first data-row style once, then alternates two row styles.
+      const styleSourceRow = r === firstDataRow ? firstDataRow : (r % 2 === 1 ? 7 : 8);
+      const styles = {
+        A: getStyle('A' + styleSourceRow, '7'),
+        B: getStyle('B' + styleSourceRow, '8'),
+        C: getStyle('C' + styleSourceRow, '8'),
+        D: getStyle('D' + styleSourceRow, '7')
+      };
+
+      if (idx < items.length) {
+        const item = items[idx];
+        const prod = item.product;
+        let composition = item.composition.replace(/\s+/g, ' ').trim();
+        let remarks = item.remarks ? item.remarks.replace(/\s+/g, ' ').trim() : '';
+
+        if (prod && prod.brandName) {
+          const brand = String(prod.brandName).replace(/\s+/g, ' ').trim();
+          const prodComp = prod.composition ? String(prod.composition).replace(/\s+/g, ' ').trim() : '';
+          const company = prod.company ? String(prod.company).replace(/\s+/g, ' ').trim() : '';
+          const boxPack = prod.boxPack ? String(prod.boxPack).replace(/\s+/g, ' ').trim() : '';
+          const mrpText = formatCatalogueMrp(prod.mrp);
+
+          composition = prodComp ? (brand + ' — ' + prodComp) : brand;
+          const metaParts = [];
+          if (company) metaParts.push('Company: ' + company);
+          if (boxPack) metaParts.push('Pack: ' + boxPack);
+          if (mrpText) metaParts.push('Catalogue MRP: ' + mrpText);
+          if (remarks) metaParts.push(remarks);
+          remarks = metaParts.join(' | ');
+        }
+
+        const quantity = String(Number(item.quantity));
+        const unit = item.unit;
+        const remarksCell = remarks
+          ? inlineCell('D' + r, styles.D, remarks)
+          : '<c r="D' + r + '" s="' + styles.D + '"/>';
+
+        rowXmlParts.push(
+          '<row r="' + r + '" ht="28" customHeight="1">' +
+          inlineCell('A' + r, styles.A, composition) +
+          '<c r="B' + r + '" s="' + styles.B + '"><v>' + quantity + '</v></c>' +
+          inlineCell('C' + r, styles.C, unit) +
+          remarksCell +
+          '</row>'
+        );
+      } else {
+        rowXmlParts.push(
+          '<row r="' + r + '" ht="28" customHeight="1">' +
+          '<c r="A' + r + '" s="' + styles.A + '"/><c r="B' + r + '" s="' + styles.B + '"/>' +
+          '<c r="C' + r + '" s="' + styles.C + '"/><c r="D' + r + '" s="' + styles.D + '"/>' +
+          '</row>'
+        );
+      }
+    }
+
+    let updatedXml = templateXml.replace(/<dimension\b[^>]*\/>/, '<dimension ref="A1:D' + lastRow + '"/>');
+    updatedXml = updatedXml.replace(/<sheetData>[\s\S]*?<\/sheetData>/, '<sheetData>' + rowXmlParts.join('') + '</sheetData>');
+    updatedXml = updatedXml.replace(/sqref="C6:C\d+"/, 'sqref="C6:C' + lastRow + '"');
+    updatedXml = updatedXml.replace(/sqref="B6:B\d+"/, 'sqref="B6:B' + lastRow + '"');
+    return updatedXml;
+  }
+  async function generatePopulatedWorkbookBlob(businessName, items) {
+    // The source workbook and its original worksheet XML are embedded at patch time.
+    // This works from file://, localhost and HTTPS without fetching a relative asset.
+    function decodeBase64(value) {
+      const binary = window.atob(value);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    const templateBytes = decodeBase64(EMBEDDED_ORDER_TEMPLATE_BASE64);
+    const entries = parseZipEntries(templateBytes.buffer);
+    const sheetEntry = entries.find(function (entry) {
+      return entry.name === 'xl/worksheets/sheet1.xml';
+    });
+    if (!sheetEntry) throw new Error('The embedded workbook does not contain its first worksheet.');
+
+    const templateXml = new TextDecoder('utf-8').decode(decodeBase64(EMBEDDED_ORDER_SHEET_XML_BASE64));
+    const updatedXml = populateTemplateSheetXml(templateXml, businessName, items);
+    const updatedBytes = new TextEncoder().encode(updatedXml);
+
+    // Keep the original workbook styles, theme, dimensions and other OOXML parts.
+    sheetEntry.compressionMethod = 0;
+    sheetEntry.compressedData = updatedBytes;
+    sheetEntry.compressedSize = updatedBytes.length;
+    sheetEntry.uncompressedSize = updatedBytes.length;
+    sheetEntry.crc = crc32(updatedBytes);
+
+    const zipBytes = buildZipArchive(entries);
+    return new Blob([zipBytes], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+  }
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 10000);
   }
 
   if (orderRowsContainer && orderForm) {
-        /* Start with one blank medicine row; visitors can add more */
-    for (let rowIndex = 0; rowIndex < 1; rowIndex += 1) {
-      orderRowsContainer.appendChild(createOrderRow());
-    }
+    // Start with one blank medicine row; visitors can add or remove rows dynamically
+    orderRowsContainer.appendChild(createOrderRow());
     syncOrderRowMeta();
 
-    /* Add Another Composition */
+    /* Add Another Medicine */
     if (addRowBtn) {
       addRowBtn.addEventListener('click', function () {
         const newRow = createOrderRow();
@@ -561,7 +1101,7 @@
       const remaining = orderRowsContainer.querySelectorAll('.order-row').length;
       announceOrderStatus('Removed composition row. ' + remaining + ' row' + (remaining === 1 ? '' : 's') + ' remaining.');
 
-      const focusTarget = (prevRow || nextRow);
+      const focusTarget = prevRow || nextRow;
       if (focusTarget) {
         const compInput = focusTarget.querySelector('[data-field="composition"]');
         if (compInput) compInput.focus();
@@ -577,6 +1117,9 @@
       }
       const row = target.closest('.order-row');
       if (row) {
+        if (target.matches('[data-field="composition"]')) {
+          clearStaleCatalogueSelection(row, target.value.trim());
+        }
         const c = row.querySelector('[data-field="composition"]');
         const q = row.querySelector('[data-field="quantity"]');
         const u = row.querySelector('[data-field="unit"]');
@@ -593,110 +1136,112 @@
       }
     });
 
-    /* Submit -> Enquire on WhatsApp */
-    orderForm.addEventListener('submit', function (event) {
+    /* Submit: up to 10 entries as WhatsApp text; 11+ as a populated workbook. */
+    orderForm.addEventListener('submit', async function (event) {
       event.preventDefault();
       const result = validateOrderForm();
       if (!result.valid) return;
 
-      const message = buildWhatsAppMessage(result.businessName, result.items);
-      const waUrl = CONFIG.whatsappUrl + '?text=' + encodeURIComponent(message);
-
-      // Keep the URL short enough for dependable hand-off across browsers.
-      // Longer lists should use the blank CSV template and be attached manually.
-      if (waUrl.length > 1800) {
+      if (result.items.length <= CONFIG.maxWhatsAppItems) {
+        const message = buildWhatsAppMessage(result.businessName, result.items);
+        openWhatsAppWithMessage(message, false);
         showOrderBanner(
           'info',
-          'This enquiry is too long to open reliably in WhatsApp. Download the blank CSV order format, fill it in, then open WhatsApp and attach the file manually. You can also use Copy Enquiry Text for the full message.'
+          'A WhatsApp enquiry with ' + result.items.length + ' ' + (result.items.length === 1 ? 'medicine entry' : 'medicine entries') + ' is ready. Review the message and press Send in WhatsApp.'
         );
         return;
       }
 
-      // Do not request the noopener feature string here: some browsers return
-      // null even when that tab opens, which previously triggered a same-tab redirect.
-      const whatsappWindow = window.open(waUrl, '_blank');
-      if (whatsappWindow) {
-        whatsappWindow.opener = null;
-      } else {
-        window.location.assign(waUrl);
+      // Reserve a browser tab during the user click so popup blockers do not
+      // prevent WhatsApp from opening after the workbook is generated.
+      const whatsappWindow = window.open('about:blank', '_blank');
+      if (whatsappWindow) whatsappWindow.opener = null;
+      showOrderBanner('info', 'Preparing a populated Excel workbook with all ' + result.items.length + ' medicine entries...');
+
+      try {
+        const blob = await generatePopulatedWorkbookBlob(result.businessName, result.items);
+        triggerBlobDownload(blob, CONFIG.generatedWorkbookFilename);
+        const greeting = buildExcelAttachmentGreeting(result.businessName);
+        openWhatsAppWithMessage(greeting, true, whatsappWindow);
+        showOrderBanner(
+          'info',
+          'The populated workbook ' + CONFIG.generatedWorkbookFilename + ' has been downloaded. WhatsApp is open with a greeting; attach the downloaded Excel file manually before sending.'
+        );
+      } catch (error) {
+        if (whatsappWindow && !whatsappWindow.closed) {
+          try { whatsappWindow.close(); } catch (closeError) { /* Ignore close failure. */ }
+        }
+        const detail = error && error.message ? error.message : 'Unexpected workbook-generation error';
+        showOrderBanner(
+          'error',
+          'The Excel workbook could not be generated: ' + detail + '. You can still download the blank template, complete it and attach it manually in WhatsApp.'
+        );
       }
-
-      showOrderBanner(
-        'info',
-        'WhatsApp has been opened with your prefilled enquiry. Please review your message and press Send in WhatsApp.'
-      );
     });
-
-    /* Copy Enquiry Text */
+    /* Copy enquiry text is available only for the WhatsApp text workflow (up to 10 entries). */
     if (copyEnquiryBtn) {
       copyEnquiryBtn.addEventListener('click', function () {
         const result = validateOrderForm();
         if (!result.valid) return;
+        if (result.items.length > CONFIG.maxWhatsAppItems) {
+          showOrderBanner(
+            'info',
+            'This enquiry contains more than 10 medicine entries. Use "Enquire on WhatsApp" to generate the populated Excel workbook.'
+          );
+          return;
+        }
 
         const message = buildWhatsAppMessage(result.businessName, result.items);
+        function reportCopied() {
+          showOrderBanner('info', 'The formatted enquiry has been copied. You can paste it into WhatsApp.');
+        }
+        function reportCopyFailure() {
+          showOrderBanner('error', 'The enquiry could not be copied automatically. Use Enquire on WhatsApp instead.');
+        }
 
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard
-            .writeText(message)
-            .then(function () {
-              showOrderBanner(
-                'info',
-                'Enquiry text copied to your clipboard. You can paste it directly into WhatsApp.'
-              );
-            })
-            .catch(function () {
-              showOrderBanner(
-                'error',
-                'Unable to copy automatically due to browser clipboard permissions. You can use Enquire on WhatsApp directly.'
-              );
-            });
+          navigator.clipboard.writeText(message).then(reportCopied).catch(function () {
+            try {
+              const field = document.createElement('textarea');
+              field.value = message;
+              field.setAttribute('readonly', '');
+              field.style.position = 'fixed';
+              field.style.left = '-9999px';
+              document.body.appendChild(field);
+              field.select();
+              const copied = document.execCommand('copy');
+              field.remove();
+              if (copied) reportCopied(); else reportCopyFailure();
+            } catch (_) { reportCopyFailure(); }
+          });
         } else {
           try {
-            const ta = document.createElement('textarea');
-            ta.value = message;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.left = '-9999px';
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            if (ok) {
-              showOrderBanner(
-                'info',
-                'Enquiry text copied to your clipboard. You can paste it directly into WhatsApp.'
-              );
-            } else {
-              showOrderBanner(
-                'error',
-                'Unable to copy enquiry text in this browser. Please use Enquire on WhatsApp directly.'
-              );
-            }
-          } catch (_) {
-            showOrderBanner(
-              'error',
-              'Unable to copy enquiry text in this browser. Please use Enquire on WhatsApp directly.'
-            );
-          }
+            const field = document.createElement('textarea');
+            field.value = message;
+            field.setAttribute('readonly', '');
+            field.style.position = 'fixed';
+            field.style.left = '-9999px';
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand('copy');
+            field.remove();
+            if (copied) reportCopied(); else reportCopyFailure();
+          } catch (_) { reportCopyFailure(); }
         }
       });
     }
-
-    /* Download Order Format (CSV) */
-    if (downloadCsvBtn) {
-      downloadCsvBtn.addEventListener('click', downloadOrderFormatCsv);
+    if (downloadFormatBtn) {
+      downloadFormatBtn.addEventListener('click', downloadBlankOrderFormat);
     }
   }
 
-
-  /* ----------------------------------------------------------------------
-     PHASE 3: Accessible FAQ Accordion & Footer CSV Download Wiring
-     ---------------------------------------------------------------------- */
-  const footerDownloadCsvBtn = document.getElementById('footer-download-csv-btn');
-  if (footerDownloadCsvBtn && typeof downloadOrderFormatCsv === 'function') {
-    footerDownloadCsvBtn.addEventListener('click', downloadOrderFormatCsv);
+  if (footerDownloadFormatBtn) {
+    footerDownloadFormatBtn.addEventListener('click', downloadBlankOrderFormat);
   }
 
+  /* ----------------------------------------------------------------------
+     Accessible FAQ Accordion
+     ---------------------------------------------------------------------- */
   const faqList = document.getElementById('faq-list');
   if (faqList) {
     const faqTriggers = Array.prototype.slice.call(faqList.querySelectorAll('.faq-trigger'));
@@ -742,314 +1287,275 @@
     });
   }
 
-})();
+  /* ----------------------------------------------------------------------
+     Visual Motion Enhancements & Flow Indicators
+     ---------------------------------------------------------------------- */
+  function appendDecor(parent, html, cls, tag) {
+    if (!parent) return null;
+    const el = document.createElement(tag || 'div');
+    el.className = cls;
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = html || '';
+    parent.appendChild(el);
+    return el;
+  }
 
-// RAJ BLANK MENU AND FAQ NAVIGATION: BEGIN
-(function () {
-  'use strict';
+  function insertDecor(parent, html, cls, refNode) {
+    if (!parent) return null;
+    const el = document.createElement('div');
+    el.className = cls;
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = html;
+    parent.insertBefore(el, refNode || null);
+    return el;
+  }
 
-  var header = document.getElementById('site-header');
-  var faqSection = document.getElementById('faqs');
-  var menuButton = document.getElementById('nav-toggle');
-  var mobileMenu = document.getElementById('mobile-menu');
+  function createDotMarkup(count) {
+    let html = '';
+    for (let i = 0; i < count; i += 1) {
+      html += '<i></i>';
+    }
+    return html;
+  }
 
-  if (!header || !faqSection) return;
+  // Soft ambient glow layer behind sections
+  const ambientLayer = document.createElement('div');
+  ambientLayer.className = 'ambient';
+  ambientLayer.setAttribute('aria-hidden', 'true');
+  ambientLayer.innerHTML = '<i></i><i></i><i></i>';
+  if (bgStage && bgStage.parentNode) {
+    bgStage.parentNode.insertBefore(ambientLayer, bgStage.nextSibling);
+  } else {
+    document.body.appendChild(ambientLayer);
+  }
 
-  var framePending = false;
+  // Hero heartbeat line + route indicator
+  const heroEcg = appendDecor(
+    document.querySelector('.hero-card'),
+    '<svg viewBox="0 0 400 36" preserveAspectRatio="none"><path pathLength="1" d="M0 18H120l10-12 12 26 12-32 10 18H260l8-6 8 6H400"/></svg>',
+    'ecg'
+  );
+  if (heroEcg) {
+    heroEcg.insertAdjacentHTML(
+      'beforeend',
+      '<div class="route"><span style="--k:0">Manufacturers</span><span style="--k:1">Raj Agencies</span><span style="--k:2">Healthcare buyers</span></div>'
+    );
+  }
 
-  function updateFaqNavigationBoundary() {
-    framePending = false;
+  // How to order step arrows
+  const howSteps = document.querySelectorAll('.how-step');
+  for (let j = 0; j < howSteps.length - 1; j += 1) {
+    appendDecor(howSteps[j], '', 'link-arrow', 'i');
+  }
 
-    var headerHeight = header.getBoundingClientRect().height;
-    var faqTop = faqSection.getBoundingClientRect().top;
+  // Contact ring effect & FAQ radiating signal rings
+  appendDecor(document.querySelector('.enquiry-card'), '', 'ring-fx', 'i');
+  appendDecor(document.querySelector('#faqs .section-header'), '<b style="--k:0"></b><b style="--k:1"></b><b style="--k:2"></b>', 'ripple');
 
-    // Hide once the FAQ section reaches the bottom of the navigation.
-    var hideNavigation = faqTop <= headerHeight;
+  // Vertical light spine between sections
+  mainSections.forEach(function (section, idx, all) {
+    if (idx < all.length - 1) {
+      appendDecor(section, '', 'gap-spine', 'i');
+    }
+  });
 
-    header.classList.toggle('is-after-faq', hideNavigation);
+  // Draw-on-view triggers for How to Order & Why Raj Agencies
+  const drawTargets = document.querySelectorAll('.how-steps, .why-feature');
+  if ('IntersectionObserver' in window) {
+    const drawObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-drawn');
+            drawObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    drawTargets.forEach(function (target) {
+      drawObserver.observe(target);
+    });
+  } else {
+    drawTargets.forEach(function (target) {
+      target.classList.add('is-drawn');
+    });
+  }
 
-    // Close the mobile menu if the navigation reaches the FAQ boundary.
-    if (hideNavigation && mobileMenu && !mobileMenu.hidden) {
-      mobileMenu.hidden = true;
-      header.classList.remove('is-open');
+  // Product range: sequential category highlight + synchronized indicator dots
+  const categoryChips = document.querySelectorAll('.category-chip');
+  categoryChips.forEach(function (chip, idx) {
+    chip.style.setProperty('--ci', String(idx));
+  });
 
-      if (menuButton) {
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation menu');
+  const categoryList = document.querySelector('.category-list');
+  let rangeDots = null;
+  if (categoryList && categoryChips.length) {
+    rangeDots = insertDecor(categoryList.parentNode, createDotMarkup(categoryChips.length), 'dots-row', categoryList.nextSibling);
+  }
+
+  if (!prefersReducedMotion && categoryChips.length) {
+    let activeChipIdx = 0;
+    let scanTimer = null;
+
+    const tickCategoryScan = function () {
+      categoryChips.forEach(function (chip, idx) {
+        chip.classList.toggle('scan', idx === activeChipIdx);
+      });
+      if (rangeDots) {
+        Array.prototype.forEach.call(rangeDots.children, function (dot, idx) {
+          dot.classList.toggle('on', idx === activeChipIdx);
+        });
       }
-    }
-  }
-
-  function scheduleFaqNavigationUpdate() {
-    if (framePending) return;
-
-    framePending = true;
-    window.requestAnimationFrame(updateFaqNavigationBoundary);
-  }
-
-  window.addEventListener('scroll', scheduleFaqNavigationUpdate, {
-    passive: true
-  });
-
-  window.addEventListener('resize', scheduleFaqNavigationUpdate, {
-    passive: true
-  });
-
-  // Run once on page load and after layout changes.
-  updateFaqNavigationBoundary();
-
-  if ('ResizeObserver' in window) {
-    var faqObserver = new ResizeObserver(scheduleFaqNavigationUpdate);
-    faqObserver.observe(faqSection);
-  }
-})();
-// RAJ BLANK MENU AND FAQ NAVIGATION: END
-
-// RAJ MOTION LAYER: BEGIN
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
-  var steps = Array.prototype.slice.call(document.querySelectorAll('.process-step'));
-  var processSection = document.getElementById('our-process');
-  var pending = false;
-
-  // Scroll progress bar + flow line progress (one rAF-throttled listener)
-  var bar = document.querySelector('.scroll-progress');
-  var flowEl = document.getElementById('flow-line');
-  var maxScroll = 0, lastLit = -2;
-  function measure() { maxScroll = root.scrollHeight - window.innerHeight; }
-  window.addEventListener('resize', measure, { passive: true });
-  window.addEventListener('load', measure);
-  measure();
-  function update() {
-    pending = false;
-    if (bar) bar.style.transform = 'scaleX(' + (maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0).toFixed(4) + ')';
-    if (processSection) {
-      var r = processSection.getBoundingClientRect();
-      var p = Math.min(1, Math.max(0, (window.innerHeight * 0.8 - r.top) / (r.height * 0.8)));
-      if (flowEl) flowEl.style.strokeDashoffset = (1 - (reduce ? 1 : p)).toFixed(3);
-      var lit = p > 0.02 ? Math.round(p * (steps.length - 1)) : -1;
-      if (lit !== lastLit) { lastLit = lit; steps.forEach(function (s, i) { s.classList.toggle('is-lit', i <= lit); }); }
-    }
-  }
-  function schedule() { if (!pending) { pending = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
-  update();
-
-  // Hovering/focusing a stage lights it up on its own
-  steps.forEach(function (s) {
-    s.setAttribute('tabindex', '0');
-    ['mouseenter', 'focus'].forEach(function (ev) { s.addEventListener(ev, function () { s.classList.add('is-lit'); }); });
-  });
-
-  // Masked word-by-word headline reveal (text and semantics unchanged)
-  var titles = document.querySelectorAll('.section-title');
-  if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-split-in'); io.unobserve(e.target); } });
-    }, { threshold: 0.3 });
-    titles.forEach(function (t) {
-      if (t.children.length) return; // leave headings with inline markup untouched
-      var words = t.textContent.trim().split(/\s+/);
-      t.setAttribute('aria-label', words.join(' '));
-      t.innerHTML = words.map(function (w, i) {
-        return '<span class="w" aria-hidden="true"><span style="--i:' + i + '">' + w + '</span></span> ';
-      }).join('');
-      io.observe(t);
-    });
-  }
-
-  // Magnetic buttons (fine pointers only)
-  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.btn-primary, .btn-secondary').forEach(function (b) {
-      b.classList.add('is-magnetic');
-      b.addEventListener('mousemove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.12).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.2).toFixed(1) + 'px)';
-      });
-      b.addEventListener('mouseleave', function () { b.style.transform = ''; });
-    });
-  }
-})();
-// RAJ MOTION LAYER: END
-
-// RAJ SECTION CONCEPTS: BEGIN
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function add(parent, html, cls, tag) {
-    if (!parent) return null;
-    var el = document.createElement(tag || 'div');
-    el.className = cls; el.setAttribute('aria-hidden', 'true'); el.innerHTML = html || '';
-    parent.appendChild(el); return el;
-  }
-  // Hero: heartbeat line (healthcare)
-  add(document.querySelector('.hero-card'), '<svg viewBox="0 0 400 36" preserveAspectRatio="none"><path pathLength="1" d="M0 18H120l10-12 12 26 12-32 10 18H260l8-6 8 6H400"/></svg>', 'ecg');
-  // Why: eight-year timeline
-  var yd = ''; for (var i = 1; i <= 8; i++) yd += '<i style="--i:' + i + '"></i>';
-  add(document.querySelector('.why-feature'), yd, 'year-dots');
-  // How to order: arrows linking the three steps
-  var hs = document.querySelectorAll('.how-step');
-  for (var j = 0; j < hs.length - 1; j++) add(hs[j], '', 'link-arrow', 'i');
-  // Contact + footer
-  add(document.querySelector('.enquiry-card'), '', 'ring-fx', 'i');
-  // FAQ: radiating signal rings behind the heading
-  add(document.querySelector('#faqs .section-header'), '<b style="--k:0"></b><b style="--k:1"></b><b style="--k:2"></b>', 'ripple');
-  // Light spine between sections
-  document.querySelectorAll('main>section').forEach(function (s, k, all) { if (k < all.length - 1) add(s, '', 'gap-spine', 'i'); });
-  // Draw-on-view triggers
-  var targets = document.querySelectorAll('.how-steps, .why-feature');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } });
-    }, { threshold: 0.35 });
-    targets.forEach(function (t) { io.observe(t); });
-  } else { targets.forEach(function (t) { t.classList.add('is-drawn'); }); }
-  // Product range: categories light up one after another
-  var chips = document.querySelectorAll('.category-chip');
-  if (!reduce && chips.length) {
-    var n = 0, timer = null;
-    var tick = function () { chips.forEach(function (c, x) { c.classList.toggle('scan', x === n); }); n = (n + 1) % chips.length; };
-    var range = document.getElementById('product-range');
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting && !timer) { tick(); timer = setInterval(tick, 1400); }
-        else if (!es[0].isIntersecting && timer) { clearInterval(timer); timer = null; }
-      }).observe(range);
-    }
-  }
-})();
-// RAJ SECTION CONCEPTS: END
-
-// RAJ FLOW GRAPHS: BEGIN
-(function () {
-  'use strict';
-  function add(parent, html, cls, ref) {
-    if (!parent) return null;
-    var el = document.createElement('div'); el.className = cls; el.setAttribute('aria-hidden', 'true'); el.innerHTML = html;
-    parent.insertBefore(el, ref || null); return el;
-  }
-  function dots(n) { var s = ''; for (var i = 0; i < n; i++) s += '<i></i>'; return s; }
-  // Hero: the route this business sits on
-  var ecg = document.querySelector('.hero-card .ecg');
-  if (ecg) ecg.insertAdjacentHTML('beforeend', '<div class="route"><span style="--k:0">Manufacturers</span><span style="--k:1">Raj Agencies</span><span style="--k:2">Healthcare buyers</span></div>');
-  // Product range: one dot per category, in step with the highlighted chip
-  var chips = document.querySelectorAll('.category-chip');
-  var cl = document.querySelector('.category-list');
-  if (cl && chips.length) {
-    var rd = add(cl.parentNode, dots(chips.length), 'dots-row', cl.nextSibling);
-    var syncRange = function () { var k = 0; chips.forEach(function (c, i) { if (c.classList.contains('scan')) k = i; }); Array.prototype.forEach.call(rd.children, function (d, i) { d.classList.toggle('on', i === k); }); };
-    var mo = new MutationObserver(syncRange);
-    chips.forEach(function (c) { mo.observe(c, { attributes: true, attributeFilter: ['class'] }); });
-  }
-  // Order form: live readiness flow (reads the form, never changes it)
-  var head = document.querySelector('.enquiry-header'), form = document.getElementById('order-enquiry-form');
-  if (head && form) {
-    var rf = add(head.parentNode, '<div class="n"><b>1</b><span>Business</span></div><div class="l"></div><div class="n"><b>2</b><span>Medicines</span></div><div class="l"></div><div class="n"><b>3</b><span>WhatsApp</span></div>', 'ready-flow', head.nextSibling);
-    var ns = rf.querySelectorAll('.n'), ls = rf.querySelectorAll('.l');
-    var upd = function () {
-      var bn = document.getElementById('business-name'), rows = document.querySelectorAll('#order-rows > *'), filled = 0;
-      rows.forEach(function (r) { var i = r.querySelector('input'); if (i && i.value.trim()) filled++; });
-      var a = !!(bn && bn.value.trim()), b = a && filled > 0;
-      [a, b, b].forEach(function (on, i) { ns[i].classList.toggle('on', on); });
-      ls[0].classList.toggle('on', b); ls[1].classList.toggle('on', b);
-      ns[0].classList.toggle('on', true);
+      activeChipIdx = (activeChipIdx + 1) % categoryChips.length;
     };
-    form.addEventListener('input', upd);
-    var rowsEl = document.getElementById('order-rows');
-    if (rowsEl) new MutationObserver(upd).observe(rowsEl, { childList: true });
-    upd();
-  }
-  // FAQ: one dot per question showing which is open
-  var fl = document.getElementById('faq-list'), trig = document.querySelectorAll('.faq-trigger');
-  if (fl && trig.length) {
-    var fd = add(fl.parentNode, dots(trig.length), 'dots-row', fl);
-    var sf = function () { trig.forEach(function (t, i) { fd.children[i].classList.toggle('on', t.getAttribute('aria-expanded') === 'true'); }); };
-    fl.addEventListener('click', function () { setTimeout(sf, 0); });
-  }
-})();
-// RAJ FLOW GRAPHS: END
 
-// RAJ LOGO SPLASH: BEGIN
-(function () {
-  'use strict';
-  var splash = document.getElementById('splash');
-  if (!splash) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finished = false, timer = null;
-  function finish(fast) {
-    if (finished) return;
-    finished = true;
-    clearTimeout(timer);
-    document.removeEventListener('keydown', onKey);
-    function remove() {
-      splash.remove();
-      document.documentElement.classList.add('loaded');
-      var v = document.getElementById('bg-video');
-      if (v) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
-    }
-    if (fast) {
-      splash.style.animation = 'none';
-      splash.style.transition = 'opacity .35s ease';
-      splash.style.opacity = '0';
-      setTimeout(remove, 380);
-    } else { remove(); }
-  }
-  function onKey(e) { if (e.key === 'Escape') finish(true); }
-  splash.addEventListener('click', function () { finish(true); });
-  document.addEventListener('keydown', onKey);
-  timer = setTimeout(function () { finish(false); }, reduce ? 1800 : 4800);
-})();
-// RAJ LOGO SPLASH: END
-
-// RAJ MOBILE + MODERN FX: BEGIN
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Soft drifting light behind the section panels (lighter on phones)
-  var amb = document.createElement('div');
-  amb.className = 'ambient'; amb.setAttribute('aria-hidden', 'true');
-  amb.innerHTML = '<i></i><i></i><i></i>';
-  var stage = document.querySelector('.bg-stage');
-  if (stage && stage.parentNode) stage.parentNode.insertBefore(amb, stage.nextSibling); else document.body.appendChild(amb);
-  var htmlEl = document.documentElement;
-  if (!document.getElementById('splash')) htmlEl.classList.add('loaded');
-  setTimeout(function () { htmlEl.classList.add('loaded'); }, 7000);
-  // Pause continuous animations in panels that are off screen (keeps scrolling smooth)
-  if ('IntersectionObserver' in window) {
-    var vis = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('offscreen', !e.isIntersecting); });
-    }, { rootMargin: '120px 0px' });
-    document.querySelectorAll('body > main#main-content > section').forEach(function (s) { vis.observe(s); });
-  }
-  // One-after-one sequencing inside every panel
-  document.querySelectorAll('body > main#main-content > section').forEach(function (s) {
-    var n = 0;
-    s.querySelectorAll('.reveal').forEach(function (el) { if (!el.style.getPropertyValue('--delay')) el.style.setProperty('--delay', n); n = Math.min(n + 1, 6); });
-  });
-  document.querySelectorAll('.category-chip').forEach(function (c, i) { c.style.setProperty('--ci', i); });
-  if (!reduce && 'IntersectionObserver' in window) {
-    var settle = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        settle.unobserve(e.target);
-        var el = e.target, d = parseFloat(el.style.getPropertyValue('--delay')) || 0;
-        setTimeout(function () { el.style.transitionDelay = '0s'; }, 1500 + d * 110);
+    const rangeSection = document.getElementById('product-range');
+    if (rangeSection && 'IntersectionObserver' in window) {
+      const rangeObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting && !scanTimer) {
+          tickCategoryScan();
+          scanTimer = setInterval(tickCategoryScan, 1400);
+        } else if (!entries[0].isIntersecting && scanTimer) {
+          clearInterval(scanTimer);
+          scanTimer = null;
+        }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(function (el) { settle.observe(el); });
+      rangeObserver.observe(rangeSection);
+    }
   }
-  // Section panels glide in once as they come into view
-  var panels = document.querySelectorAll('body > main#main-content > section');
-  if (reduce || !('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('fx');
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
-  panels.forEach(function (p) { io.observe(p); });
-  // Safety net: never leave a panel hidden if the observer misses it
-  setTimeout(function () { panels.forEach(function (p) { p.classList.add('is-in'); }); }, 6000);
+
+  // Order form live readiness indicator (Business Name is optional)
+  const enquiryHeader = document.querySelector('.enquiry-header');
+  if (enquiryHeader && orderForm) {
+    const readyFlow = insertDecor(
+      enquiryHeader.parentNode,
+      '<div class="n"><b>1</b><span>Business</span></div><div class="l"></div><div class="n"><b>2</b><span>Medicines</span></div><div class="l"></div><div class="n"><b>3</b><span>WhatsApp</span></div>',
+      'ready-flow',
+      enquiryHeader.nextSibling
+    );
+    const flowNodes = readyFlow.querySelectorAll('.n');
+    const flowLines = readyFlow.querySelectorAll('.l');
+
+    const updateReadinessFlow = function () {
+      const rows = orderRowsContainer ? orderRowsContainer.querySelectorAll('.order-row') : [];
+      let filledCount = 0;
+      rows.forEach(function (row) {
+        const compInput = row.querySelector('[data-field="composition"]');
+        if (compInput && compInput.value.trim()) filledCount += 1;
+      });
+      const hasMedicines = filledCount > 0;
+      flowNodes[0].classList.toggle('on', true);
+      flowNodes[1].classList.toggle('on', hasMedicines);
+      flowNodes[2].classList.toggle('on', hasMedicines);
+      flowLines[0].classList.toggle('on', hasMedicines);
+      flowLines[1].classList.toggle('on', hasMedicines);
+    };
+
+    orderForm.addEventListener('input', updateReadinessFlow);
+    orderForm.addEventListener('click', function (event) {
+      if (event.target.closest('[data-remove-row]') || event.target.closest('#add-row-btn')) {
+        setTimeout(updateReadinessFlow, 0);
+      }
+    });
+    updateReadinessFlow();
+  }
+
+  // FAQ open-state indicator dots
+  if (faqList) {
+    const faqTriggers = faqList.querySelectorAll('.faq-trigger');
+    if (faqTriggers.length) {
+      const faqDots = insertDecor(faqList.parentNode, createDotMarkup(faqTriggers.length), 'dots-row', faqList);
+      const syncFaqDots = function () {
+        faqTriggers.forEach(function (trigger, idx) {
+          faqDots.children[idx].classList.toggle('on', trigger.getAttribute('aria-expanded') === 'true');
+        });
+      };
+      faqList.addEventListener('click', function () {
+        setTimeout(syncFaqDots, 0);
+      });
+    }
+  }
+
+  // Masked word-by-word section headline reveal
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const titleObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-split-in');
+            titleObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    document.querySelectorAll('.section-title').forEach(function (titleEl) {
+      if (titleEl.children.length) return;
+      const words = titleEl.textContent.trim().split(/\s+/);
+      titleEl.setAttribute('aria-label', words.join(' '));
+      titleEl.innerHTML = words
+        .map(function (word, idx) {
+          return '<span class="w" aria-hidden="true"><span style="--i:' + idx + '">' + word + '</span></span> ';
+        })
+        .join('');
+      titleObserver.observe(titleEl);
+    });
+  }
+
+  // Magnetic hover buttons (fine pointers only)
+  if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.btn-primary, .btn-secondary').forEach(function (btn) {
+      btn.classList.add('is-magnetic');
+      btn.addEventListener('mousemove', function (event) {
+        const rect = btn.getBoundingClientRect();
+        const tx = ((event.clientX - rect.left - rect.width / 2) * 0.12).toFixed(1);
+        const ty = ((event.clientY - rect.top - rect.height / 2) * 0.2).toFixed(1);
+        btn.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  // Pause offscreen animations & glide-in section panels
+  if ('IntersectionObserver' in window) {
+    const offscreenObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle('offscreen', !entry.isIntersecting);
+        });
+      },
+      { rootMargin: '120px 0px' }
+    );
+    mainSections.forEach(function (section) {
+      offscreenObserver.observe(section);
+    });
+  }
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    rootEl.classList.add('fx');
+    const panelObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            panelObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -6% 0px' }
+    );
+    mainSections.forEach(function (section) {
+      panelObserver.observe(section);
+    });
+    // Safety net: ensure no section remains hidden
+    setTimeout(function () {
+      mainSections.forEach(function (section) {
+        section.classList.add('is-in');
+      });
+    }, 6000);
+  }
 })();
-// RAJ MOBILE + MODERN FX: END
