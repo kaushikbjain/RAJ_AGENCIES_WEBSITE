@@ -17,7 +17,13 @@
   const mobileVideoQuery = window.matchMedia('(max-width: 768px), (orientation: portrait)');
   const rootEl = document.documentElement;
   const introOverlay = document.getElementById('raj-intro');
-  let introHasFinished = !introOverlay;
+  let skipIntroOnReturn = false;
+  try {
+    skipIntroOnReturn = window.sessionStorage.getItem('rajSkipIntroOnce') === '1';
+    window.sessionStorage.removeItem('rajSkipIntroOnce');
+  } catch (_) {}
+  if (skipIntroOnReturn && introOverlay) introOverlay.remove();
+  let introHasFinished = !introOverlay || skipIntroOnReturn;
 
   // Keep the website content accessible behind the opening brand introduction.
   rootEl.classList.add('loaded');
@@ -567,12 +573,20 @@
           Remove Row
         </button>
       </div>
+
+      <div class="order-cart-action">
+        <button type="button" class="btn btn-add-to-cart" data-add-to-cart disabled>
+          Add to Cart
+        </button>
+        <span class="order-cart-feedback" data-cart-feedback aria-live="polite"></span>
+      </div>
     `;
 
     if (window.RajCatalogue && typeof window.RajCatalogue.attachRow === 'function') {
       window.RajCatalogue.attachRow(row);
     }
 
+    updateCartAddButton(row);
     return row;
   }
 
@@ -604,6 +618,143 @@
     }
   }
 
+  function getOrderRowCartPayload(rowEl) {
+    if (!rowEl) return null;
+
+    const compEl = rowEl.querySelector('[data-field="composition"]');
+    const qtyEl = rowEl.querySelector('[data-field="quantity"]');
+    const unitEl = rowEl.querySelector('[data-field="unit"]');
+    const remarksEl = rowEl.querySelector('[data-field="remarks"]');
+
+    const composition = compEl ? compEl.value.trim() : '';
+    const quantity = qtyEl ? qtyEl.value.trim() : '';
+    const unit = unitEl ? unitEl.value : '';
+    const remarks = remarksEl ? remarksEl.value.trim() : '';
+    const validQuantity = POSITIVE_INT_REGEX.test(quantity) && Number.isSafeInteger(Number(quantity));
+    const product = getSelectedCatalogueProduct(rowEl);
+    const ready = Boolean(composition && validQuantity && ALLOWED_UNITS.indexOf(unit) !== -1);
+
+    const signature = JSON.stringify({
+      composition: composition,
+      quantity: quantity,
+      unit: unit,
+      remarks: remarks,
+      product: product
+    });
+
+    return {
+      ready: ready,
+      composition: composition,
+      quantity: quantity,
+      unit: unit,
+      remarks: remarks,
+      product: product,
+      signature: signature
+    };
+  }
+
+  function updateCartAddButton(rowEl) {
+    if (!rowEl) return;
+
+    const button = rowEl.querySelector('[data-add-to-cart]');
+    if (!button) return;
+
+    const payload = getOrderRowCartPayload(rowEl);
+    const cartAvailable = Boolean(window.RajCart && typeof window.RajCart.addItem === 'function');
+    const alreadyAdded = Boolean(payload && rowEl.dataset.cartAddedSignature === payload.signature);
+
+    button.disabled = !cartAvailable || !payload || !payload.ready || alreadyAdded;
+    button.classList.toggle('is-added', alreadyAdded);
+    button.textContent = alreadyAdded ? 'Added to Cart' : 'Add to Cart';
+    button.setAttribute('aria-label', alreadyAdded ? 'This medicine has been added to your cart' : 'Add this medicine to your cart');
+
+    if (!cartAvailable) button.title = 'Cart is not available. Please reload the page.';
+    else button.removeAttribute('title');
+  }
+
+  function addOrderRowToCart(rowEl) {
+    const payload = getOrderRowCartPayload(rowEl);
+
+    if (!window.RajCart || typeof window.RajCart.addItem !== 'function') {
+      showOrderBanner('error', 'The cart could not be loaded. Please refresh the page and try again.');
+      return;
+    }
+
+    if (!payload || !payload.ready) {
+      updateCartAddButton(rowEl);
+      showOrderBanner('error', 'Complete Composition, Quantity and Unit before adding this medicine to your cart.');
+      return;
+    }
+
+    const result = window.RajCart.addItem({
+      composition: payload.composition,
+      quantity: payload.quantity,
+      unit: payload.unit,
+      remarks: payload.remarks,
+      product: payload.product
+    });
+
+    if (!result || !result.ok) {
+      showOrderBanner('error', result && result.error ? result.error : 'This medicine could not be added to the cart.');
+      return;
+    }
+rowEl.dataset.cartAddedSignature = payload.signature;
+    updateCartAddButton(rowEl);
+    updateCartNavigation();
+
+    const feedback = rowEl.querySelector('[data-cart-feedback]');
+    if (feedback) {
+      feedback.textContent = result.persisted
+        ? 'Added to cart. Your cart is saved on this device.'
+        : 'Added for this visit, but browser storage is unavailable; it may not survive a refresh.';
+    }
+
+    const itemName = payload.product && payload.product.brandName ? payload.product.brandName : payload.composition;
+
+    if (result.persisted) {
+      showOrderBanner('info', itemName + ' added to your cart. The Cart shortcut in the navigation is now highlighted.');
+    } else {
+      showOrderBanner('error', itemName + ' was added for this visit, but browser storage is unavailable. The cart may not survive a refresh.');
+    }
+
+    announceOrderStatus(itemName + ' added to cart. ' + result.count + ' medicine entries in your cart.');
+    // Remove the medicine from the homepage enquiry list after the cart confirms success.
+    const rowsContainer = rowEl.parentElement;
+    rowEl.remove();
+
+    if (rowsContainer && rowsContainer.querySelectorAll('.order-row').length === 0) {
+      rowsContainer.appendChild(createOrderRow());
+    }
+
+    syncOrderRowMeta();
+
+  }
+
+  function updateCartNavigation() {
+    if (!window.RajCart || typeof window.RajCart.getCount !== 'function') return;
+
+    const count = window.RajCart.getCount();
+    document.querySelectorAll('[data-raj-cart-count]').forEach(function (countElement) {
+      countElement.textContent = String(count);
+
+      const indicator = countElement.closest('[data-raj-cart-indicator]');
+      if (indicator) indicator.hidden = count === 0;
+
+      const link = countElement.closest('.nav-cart-link');
+      if (link) {
+        link.classList.toggle('has-items', count > 0);
+        link.setAttribute(
+          'aria-label',
+          count === 1 ? 'View cart, 1 medicine added' : 'View cart, ' + count + ' medicines added'
+        );
+      }
+    });
+  }
+
+  if (window.RajCart) {
+    window.addEventListener('raj:cart-updated', updateCartNavigation);
+    updateCartNavigation();
+  }
   function formatCatalogueMrp(mrp) {
     if (typeof mrp === 'number' && Number.isFinite(mrp)) {
       return 'Rs. ' + (Number.isInteger(mrp) ? String(mrp) : mrp.toFixed(2).replace(/\.00$/, ''));
@@ -1184,8 +1335,15 @@
       });
     }
 
-    /* Delegated Remove Row */
+    /* Delegated Add to Cart and Remove Row controls */
     orderRowsContainer.addEventListener('click', function (event) {
+      const addToCartBtn = event.target.closest('[data-add-to-cart]');
+      if (addToCartBtn) {
+        const addRow = addToCartBtn.closest('.order-row');
+        if (addRow && !addToCartBtn.disabled) addOrderRowToCart(addRow);
+        return;
+      }
+
       const removeBtn = event.target.closest('[data-remove-row]');
       if (!removeBtn || removeBtn.disabled) return;
       const rows = orderRowsContainer.querySelectorAll('.order-row');
@@ -1226,6 +1384,7 @@
         if (!c.value.trim() && !q.value.trim() && !(q.validity && q.validity.badInput) && !u.value) {
           clearRowErrors(row);
         }
+        updateCartAddButton(row);
       }
     });
 
@@ -1234,6 +1393,8 @@
       if (target.matches('[data-field="unit"]') && target.getAttribute('aria-invalid') === 'true' && target.value) {
         setFieldError(target, '');
       }
+      const row = target.closest('.order-row');
+      if (row) updateCartAddButton(row);
     });
 
     /* Submit: up to 10 entries as WhatsApp text; 11+ as a populated workbook. */
@@ -1659,3 +1820,4 @@
     }, 6000);
   }
 })();
+

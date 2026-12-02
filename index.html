@@ -109,6 +109,17 @@
    </ul>
 
    <div class="nav-actions">
+    <a class="nav-cart-link" href="cart.html" aria-label="View cart">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+     </svg>
+     <span class="nav-cart-label">Cart</span>
+     <span class="nav-cart-indicator" data-raj-cart-indicator hidden>
+      <span class="nav-cart-count" data-raj-cart-count>0</span>
+     </span>
+    </a>
     <a
      class="btn btn-primary nav-wa-desktop"
      href="#contact"
@@ -138,6 +149,7 @@
    <a href="#why-raj-agencies" data-nav="why-raj-agencies">Why Raj Agencies</a>
    <a href="#our-process" data-nav="our-process">Our Process</a>
    <a href="#contact" data-nav="contact">Contact</a>
+   <a href="cart.html" class="mobile-cart-link">View Cart</a>
    <a
     class="btn btn-primary"
     href="#contact"
@@ -939,6 +951,9 @@
  </footer>
 
  <script src="js/catalogue.js" defer></script>
+ <script src="js/cart.js" defer></script>
  <script src="js/script.js" defer></script>
-</body>
+ <a class="raj-mobile-cart-shortcut" href="cart.html" aria-label="View cart">
+  View Cart <span data-raj-cart-count>0</span>
+ </a></body>
 </html>

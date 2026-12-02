@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Your Cart | Raj Agencies</title>
+    <meta name="description" content="Review your selected medicine requirements and submit an enquiry to Raj Agencies.">
+
+    <meta name="theme-color" content="#eef6fa">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Cart page styles — scoped to this page only */
+
+        body.cart-page {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 12% 0%, rgba(14, 184, 212, 0.09), transparent 42%),
+                linear-gradient(145deg, #f5fafe 0%, #eef6fa 55%, #f8fbfd 100%);
+        }
+
+        .cart-site-header {
+            position: relative;
+            padding-bottom: 0;
+        }
+
+        .cart-nav-shell {
+            min-height: 64px;
+        }
+
+        .cart-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-main {
+            position: relative;
+            z-index: 2;
+            min-height: calc(100vh - 150px);
+            padding: 54px 0 76px;
+        }
+
+        .cart-container {
+            max-width: 1040px;
+        }
+
+        .cart-heading {
+            margin-bottom: 30px;
+        }
+
+        .cart-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding: 6px 14px;
+            border: 1px solid rgba(20, 100, 214, 0.14);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            color: #1464d6;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .cart-eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #0eb8d4;
+        }
+
+        .cart-title {
+            margin: 0;
+            color: #0a2540;
+            font-size: clamp(2rem, 5vw, 3.15rem);
+            line-height: 1.1;
+        }
+
+        .cart-description {
+            max-width: 650px;
+            margin-top: 12px;
+            color: #4a6680;
+            font-size: 1rem;
+        }
+
+        .cart-panel {
+            overflow: hidden;
+            padding: clamp(18px, 3.5vw, 32px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.91);
+            box-shadow: 0 18px 48px rgba(10, 37, 64, 0.085);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .cart-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #e3edf3;
+        }
+
+        .cart-item-count {
+            color: #0a2540;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .cart-clear-button {
+            padding: 8px 12px;
+            border: 1px solid rgba(190, 55, 55, 0.2);
+            border-radius: 999px;
+            background: #fff7f7;
+            color: #b42318;
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .cart-clear-button:hover {
+            background: #ffeded;
+        }
+
+        .cart-items {
+            display: grid;
+            gap: 14px;
+            padding-top: 18px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 16px;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid rgba(20, 100, 214, 0.12);
+            border-radius: 18px;
+            background: linear-gradient(135deg, #ffffff, #f8fbfe);
+        }
+
+        .cart-item-main {
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            overflow-wrap: anywhere;
+            color: #0a2540;
+            font-size: 1.08rem;
+            font-weight: 750;
+            line-height: 1.35;
+        }
+
+        .cart-item-composition {
+            margin-top: 5px;
+            color: #3d5a73;
+            font-size: 0.92rem;
+            overflow-wrap: anywhere;
+        }
+
+        .cart-item-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 12px;
+        }
+
+        .cart-meta-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 9px;
+            border: 1px solid #e1edf4;
+            border-radius: 8px;
+            background: #f3f8fc;
+            color: #3d5a73;
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }
+
+        .cart-item-quantity {
+            margin-top: 12px;
+            color: #0a2540;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .cart-item-remarks {
+            margin-top: 7px;
+            color: #60758a;
+            font-size: 0.85rem;
+            overflow-wrap: anywhere;
+        }
+
+        .cart-remove-button {
+            align-self: center;
+            padding: 9px 13px;
+            border: 1px solid rgba(190, 55, 55, 0.2);
+            border-radius: 999px;
+            background: #fff7f7;
+            color: #b42318;
+            font: inherit;
+            font-size: 0.84rem;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .cart-remove-button:hover {
+            transform: translateY(-1px);
+            background: #ffeded;
+        }
+
+        .cart-summary {
+            display: grid;
+            gap: 18px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e3edf3;
+        }
+
+        .cart-business-field {
+            display: grid;
+            gap: 7px;
+            max-width: 520px;
+        }
+
+        .cart-business-field label {
+            color: #0a2540;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .cart-business-input {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 14px;
+            border: 1px solid rgba(20, 100, 214, 0.2);
+            border-radius: 12px;
+            background: #ffffff;
+            color: #0a2540;
+            font: inherit;
+            font-size: 0.95rem;
+        }
+
+        .cart-business-input:focus {
+            outline: 3px solid rgba(20, 100, 214, 0.14);
+            border-color: #1464d6;
+        }
+
+        .cart-summary-note {
+            color: #60758a;
+            font-size: 0.85rem;
+        }
+
+        .cart-summary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cart-summary-actions .btn {
+            min-width: 190px;
+        }
+
+        .cart-whatsapp-button:disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .cart-empty-state {
+            padding: 48px 18px;
+            text-align: center;
+        }
+
+        .cart-empty-icon {
+            display: grid;
+            width: 70px;
+            height: 70px;
+            place-items: center;
+            margin: 0 auto 18px;
+            border-radius: 22px;
+            background: #e7f2fe;
+            color: #1464d6;
+        }
+
+        .cart-empty-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .cart-empty-title {
+            color: #0a2540;
+            font-size: 1.35rem;
+            font-weight: 750;
+        }
+
+        .cart-empty-description {
+            max-width: 440px;
+            margin: 9px auto 22px;
+            color: #60758a;
+            font-size: 0.94rem;
+        }
+
+        .cart-notice {
+            min-height: 20px;
+            margin-top: 16px;
+            color: #60758a;
+            font-size: 0.84rem;
+        }
+
+        .cart-notice.is-error {
+            color: #b42318;
+        }
+
+        .cart-notice.is-success {
+            color: #087f59;
+        }
+
+        .cart-page-footer {
+            position: relative;
+            z-index: 2;
+            padding: 22px 16px 28px;
+            border-top: 1px solid rgba(20, 100, 214, 0.10);
+            color: #60758a;
+            font-size: 0.84rem;
+            text-align: center;
+        }
+
+        .cart-page-footer a {
+            color: #1464d6;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .cart-page-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .cart-main {
+                padding: 36px 0 52px;
+            }
+
+            .cart-nav-shell {
+                border-radius: 20px;
+            }
+
+            .cart-nav-actions .btn {
+                min-height: 40px;
+                padding-inline: 13px;
+                font-size: 0.82rem;
+            }
+
+            .cart-panel {
+                padding: 16px;
+                border-radius: 20px;
+            }
+
+            .cart-item {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 14px;
+                padding: 16px;
+            }
+
+            .cart-remove-button {
+                justify-self: start;
+            }
+
+            .cart-summary-actions {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary-actions .btn {
+                width: 100%;
+            }
+
+            .cart-empty-state {
+                padding: 36px 8px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .cart-nav-shell {
+                gap: 8px;
+                padding-inline: 10px;
+            }
+
+            .cart-nav-actions .btn {
+                padding-inline: 10px;
+                font-size: 0.76rem;
+            }
+
+            .cart-title {
+                font-size: 1.9rem;
+            }
+        }
+    
+/* RAJ CART MEDICINE SUBSECTION V3 */
+.cart-add-medicine {
+    display: block;
+    position: relative;
+    margin: 28px 0 36px;
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid rgba(20, 100, 214, 0.20);
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 14px 36px rgba(10, 37, 64, 0.07);
+}
+
+.cart-add-heading h2 {
+    margin: 0;
+    color: #0a2540;
+    font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+    line-height: 1.25;
+}
+
+.cart-add-heading p,
+.cart-add-note {
+    margin: 7px 0 0;
+    color: #4a6680;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.cart-catalogue-row {
+    display: grid !important;
+    grid-template-columns: minmax(220px, 2fr) minmax(110px, 0.7fr) minmax(135px, 0.9fr) minmax(190px, 1.3fr);
+    gap: 13px;
+    margin-top: 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.cart-catalogue-row .order-cell {
+    min-width: 0;
+}
+
+.cart-catalogue-row .order-cart-action {
+    display: flex !important;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 12px;
+    margin-top: 2px;
+}
+
+.cart-page-add-button {
+    display: inline-flex !important;
+    visibility: visible !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    min-height: 50px;
+    padding: 12px 24px !important;
+    border: 2px solid #08734f !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #08734f, #10a878) !important;
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: 850 !important;
+    opacity: 1 !important;
+    box-shadow: 0 7px 18px rgba(8, 115, 79, 0.25) !important;
+    cursor: pointer;
+}
+
+.cart-page-add-button:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+}
+
+.cart-page-add-button:focus-visible {
+    outline: 3px solid rgba(8, 115, 79, 0.28);
+    outline-offset: 3px;
+}
+
+.cart-add-medicine .catalogue-input-wrap {
+    position: relative;
+}
+
+.cart-add-medicine .catalogue-dropdown {
+    z-index: 100;
+}
+
+@media (max-width: 760px) {
+    .cart-add-medicine {
+        margin-top: 20px;
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    .cart-catalogue-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .cart-catalogue-row .order-cart-action {
+        display: grid !important;
+        grid-template-columns: 1fr;
+    }
+
+    .cart-page-add-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 54px;
+    }
+
+    .cart-page .cart-main {
+        padding-bottom: 30px;
+    }
+}
+    </style>
+</head>
+
+<body class="cart-page">
+
+    <header class="site-header cart-site-header">
+        <nav class="nav-shell cart-nav-shell" aria-label="Cart page navigation">
+
+            <a class="brand" href="index.html" aria-label="Raj Agencies — Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="images/logo-mark.png" alt="" width="52" height="52" decoding="async">
+                </span>
+
+                <span class="brand-text">
+                    <span class="brand-name">
+                        <span class="brand-name-raj">RAJ</span>
+                        <span class="brand-name-agencies">AGENCIES</span>
+                    </span>
+                    <span class="brand-loc">Your Healthcare Partner</span>
+                </span>
+            </a>
+
+            <div class="cart-nav-actions">
+                <a class="btn btn-secondary" href="index.html#contact">
+                    Continue to Store
+                </a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="cart-main" id="main-content">
+        <div class="container cart-container">
+
+            <div class="cart-heading">
+                <span class="cart-eyebrow">Raj Agencies</span>
+                <h1 class="cart-title">Your Cart</h1>
+                <p class="cart-description">
+                    Review your selected medicine requirements before sending your enquiry to Raj Agencies.
+                </p>
+            </div>
+
+            <section class="cart-add-panel" aria-labelledby="cart-add-heading">
+                <div class="cart-add-heading">
+                    <h2 id="cart-add-heading">Add a Medicine</h2>
+                    <p>Use the same medicine search and order details as the Order Enquiry section.</p>
+                </div>
+                <form id="cart-add-medicine-form" class="cart-add-form" novalidate>
+                    <div class="cart-add-grid order-row" id="cart-add-row">
+                        <div class="order-cell">
+                            <label class="order-cell-label" for="cart-add-composition">Composition / Medicine</label>
+                            <div class="catalogue-input-wrap">
+                                <input type="text" id="cart-add-composition" class="form-control"
+                                    data-field="composition" placeholder="Search or enter composition"
+                                    autocomplete="off" role="combobox" aria-autocomplete="list"
+                                    aria-expanded="false" aria-controls="cart-add-listbox">
+                                <div class="catalogue-dropdown" id="cart-add-listbox"
+                                    role="listbox" aria-label="Catalogue suggestions"
+                                    data-catalogue-dropdown hidden></div>
+                            </div>
+                            <div class="catalogue-selected-meta" data-catalogue-selected hidden></div>
+                        </div>
+                        <div class="order-cell">
+                            <label class="order-cell-label" for="cart-add-quantity">Quantity</label>
+                            <input type="number" id="cart-add-quantity" class="form-control"
+                                data-field="quantity" min="1" step="1" inputmode="numeric" placeholder="e.g. 10">
+                        </div>
+                        <div class="order-cell">
+                            <label class="order-cell-label" for="cart-add-unit">Unit</label>
+                            <select id="cart-add-unit" class="form-control" data-field="unit">
+                                <option value="">Select unit</option>
+                                <option value="Strips">Strips</option>
+                                <option value="Pieces">Pieces</option>
+                                <option value="Boxes">Boxes</option>
+                            </select>
+                        </div>
+                        <div class="order-cell cart-add-remarks">
+                            <label class="order-cell-label" for="cart-add-remarks">Remarks (Optional)</label>
+                            <textarea id="cart-add-remarks" class="form-control"
+                                data-field="remarks" rows="2" maxlength="200" placeholder="Optional notes"></textarea>
+                        </div>
+                    </div>
+                    <div class="cart-add-actions">
+                        <button type="submit" class="btn btn-add-to-cart" id="cart-add-button" disabled>Add to Cart</button>
+                        <span id="cart-add-feedback" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+            </section>
+            <section class="cart-panel" aria-label="Shopping cart">
+<div id="cart-empty-state" class="cart-empty-state" hidden>
+                    <div class="cart-empty-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </div>
+
+                    <h2 class="cart-empty-title">Your cart is empty</h2>
+
+                    <p class="cart-empty-description">
+                        You have not added any medicines yet. Visit the order enquiry section to select your required products.
+                    </p>
+
+                    <a class="btn btn-primary" href="index.html#contact">
+                        Browse Medicines
+                    </a>
+                </div>
+
+                <div id="cart-content" hidden>
+
+                    <div class="cart-toolbar">
+                        <p class="cart-item-count" id="cart-item-count" aria-live="polite">
+                            0 medicines added
+                        </p>
+
+                        <button type="button" class="cart-clear-button" id="cart-clear-button">
+                            Clear Cart
+                        </button>
+                    </div>
+
+                    <div class="cart-items" id="cart-items" aria-live="polite"></div>
+
+                    <div class="cart-summary">
+
+                        <div class="cart-business-field">
+                            <label for="cart-business-name">
+                                Pharmacy / Business Name
+                                <span style="font-weight:400;color:#60758a;">(Optional)</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cart-business-name"
+                                class="cart-business-input"
+                                maxlength="120"
+                                autocomplete="organization"
+                                placeholder="Enter your pharmacy or business name"
+                            >
+                        </div>
+
+                        <p class="cart-summary-note">
+                            Your cart is saved in this browser, so refreshing the page will not remove your selected medicines.
+                        </p>
+
+                        <div class="cart-summary-actions">
+                            <a class="btn btn-secondary" href="index.html#contact">
+                                Add More Medicines
+                            </a>
+
+                            <button
+                                type="button"
+                                class="btn btn-whatsapp cart-whatsapp-button"
+                                id="cart-whatsapp-button"
+                            >
+                                Enquire on WhatsApp
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="cart-notice" id="cart-notice" role="status" aria-live="polite"></p>
+
+            </section>
+
+            <section class="cart-add-medicine" aria-labelledby="cart-add-heading">
+                <div class="cart-add-heading">
+                    <h2 id="cart-add-heading">Browse Catalogue &amp; Add a Medicine</h2>
+                    <p>Search and select a medicine from the catalogue, enter the required quantity and add it directly to your cart.</p>
+                </div>
+
+                <div class="order-row cart-catalogue-row" id="cart-catalogue-row">
+                    <div class="order-cell">
+                        <label class="order-cell-label" for="cart-medicine-composition">Search Medicine Catalogue</label>
+                        <div class="catalogue-input-wrap">
+                            <input
+                                type="text"
+                                id="cart-medicine-composition"
+                                class="form-control"
+                                data-field="composition"
+                                placeholder="Type a brand name or composition"
+                                autocomplete="off"
+                                role="combobox"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-controls="cart-medicine-listbox"
+                            >
+                            <div
+                                class="catalogue-dropdown"
+                                id="cart-medicine-listbox"
+                                role="listbox"
+                                aria-label="Medicine catalogue suggestions"
+                                data-catalogue-dropdown
+                                hidden
+                            ></div>
+                        </div>
+                        <div class="catalogue-selected-meta" data-catalogue-selected hidden></div>
+                    </div>
+
+                    <div class="order-cell">
+                        <label class="order-cell-label" for="cart-medicine-quantity">Quantity</label>
+                        <input
+                            type="number"
+                            id="cart-medicine-quantity"
+                            class="form-control"
+                            data-field="quantity"
+                            min="1"
+                            step="1"
+                            inputmode="numeric"
+                            placeholder="e.g. 10"
+                        >
+                    </div>
+
+                    <div class="order-cell">
+                        <label class="order-cell-label" for="cart-medicine-unit">Unit</label>
+                        <select id="cart-medicine-unit" class="form-control" data-field="unit">
+                            <option value="">Select unit</option>
+                            <option value="Strips">Strips</option>
+                            <option value="Pieces">Pieces</option>
+                            <option value="Boxes">Boxes</option>
+                        </select>
+                    </div>
+
+                    <div class="order-cell order-remarks-cell">
+                        <label class="order-cell-label" for="cart-medicine-remarks">Remarks</label>
+                        <textarea
+                            id="cart-medicine-remarks"
+                            class="form-control"
+                            data-field="remarks"
+                            rows="2"
+                            maxlength="200"
+                            placeholder="Optional notes"
+                        ></textarea>
+                    </div>
+
+                    <div class="order-cart-action cart-page-add-action">
+                        <button
+                            type="button"
+                            class="btn btn-add-to-cart cart-page-add-button"
+                            id="cart-page-add-button"
+                        >Add to Cart</button>
+                        <span class="order-cart-feedback" id="cart-page-add-feedback" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <p class="cart-add-note">Select a catalogue suggestion or enter a medicine name, complete quantity and unit, then press Add to Cart.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="cart-page-footer">
+        <p>
+            &copy; <span id="cart-footer-year"></span> Raj Agencies.
+            <a href="index.html">Your Healthcare Partner</a>
+        </p>
+    </footer>
+
+    
+    
+    <script src="js/catalogue.js" defer></script>
+    <script src="js/cart.js" defer></script>
+</body>
+</html>
