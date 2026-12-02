@@ -5422,3 +5422,80 @@ body { overflow-x: clip; }
   }
 }
 /* === RAJ MOBILE NAV CTA & ORIENTATION FIX: END === */
+
+/* === RAJ MOBILE 3-DOT MENU ICON: BEGIN === */
+@media (max-width: 1023px) {
+  .site-header .nav-toggle {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #C5DCEB !important;
+    border-radius: 50% !important;
+    color: #0E4B80 !important;
+    box-shadow: 0 4px 14px rgba(9, 48, 78, 0.14) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: visible !important;
+  }
+
+  /* Keep inner SVG/text hidden so only the crisp 3-dot icon renders */
+  .site-header .nav-toggle > *,
+  .site-header .nav-toggle svg,
+  .site-header .nav-toggle .nav-toggle-label {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Big 3 vertical dots (6px each) */
+  .site-header .nav-toggle::before {
+    content: "" !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+    transform: translate(-50%, -50%) !important;
+    box-shadow: 0 -10px 0 currentColor, 0 10px 0 currentColor !important;
+  }
+
+  .site-header .nav-toggle::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Clean X icon when mobile menu is open */
+  .site-header.is-open .nav-toggle::before {
+    width: 20px !important;
+    height: 2.5px !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    transform: translate(-50%, -50%) rotate(45deg) !important;
+  }
+
+  .site-header.is-open .nav-toggle::after {
+    content: "" !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    width: 20px !important;
+    height: 2.5px !important;
+    border-radius: 999px !important;
+    background: currentColor !important;
+    transform: translate(-50%, -50%) rotate(-45deg) !important;
+  }
+}
+/* === RAJ MOBILE 3-DOT MENU ICON: END === */
