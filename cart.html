@@ -570,52 +570,6 @@
                 </p>
             </div>
 
-            <section class="cart-add-panel" aria-labelledby="cart-add-heading">
-                <div class="cart-add-heading">
-                    <h2 id="cart-add-heading">Add a Medicine</h2>
-                    <p>Use the same medicine search and order details as the Order Enquiry section.</p>
-                </div>
-                <form id="cart-add-medicine-form" class="cart-add-form" novalidate>
-                    <div class="cart-add-grid order-row" id="cart-add-row">
-                        <div class="order-cell">
-                            <label class="order-cell-label" for="cart-add-composition">Composition / Medicine</label>
-                            <div class="catalogue-input-wrap">
-                                <input type="text" id="cart-add-composition" class="form-control"
-                                    data-field="composition" placeholder="Search or enter composition"
-                                    autocomplete="off" role="combobox" aria-autocomplete="list"
-                                    aria-expanded="false" aria-controls="cart-add-listbox">
-                                <div class="catalogue-dropdown" id="cart-add-listbox"
-                                    role="listbox" aria-label="Catalogue suggestions"
-                                    data-catalogue-dropdown hidden></div>
-                            </div>
-                            <div class="catalogue-selected-meta" data-catalogue-selected hidden></div>
-                        </div>
-                        <div class="order-cell">
-                            <label class="order-cell-label" for="cart-add-quantity">Quantity</label>
-                            <input type="number" id="cart-add-quantity" class="form-control"
-                                data-field="quantity" min="1" step="1" inputmode="numeric" placeholder="e.g. 10">
-                        </div>
-                        <div class="order-cell">
-                            <label class="order-cell-label" for="cart-add-unit">Unit</label>
-                            <select id="cart-add-unit" class="form-control" data-field="unit">
-                                <option value="">Select unit</option>
-                                <option value="Strips">Strips</option>
-                                <option value="Pieces">Pieces</option>
-                                <option value="Boxes">Boxes</option>
-                            </select>
-                        </div>
-                        <div class="order-cell cart-add-remarks">
-                            <label class="order-cell-label" for="cart-add-remarks">Remarks (Optional)</label>
-                            <textarea id="cart-add-remarks" class="form-control"
-                                data-field="remarks" rows="2" maxlength="200" placeholder="Optional notes"></textarea>
-                        </div>
-                    </div>
-                    <div class="cart-add-actions">
-                        <button type="submit" class="btn btn-add-to-cart" id="cart-add-button" disabled>Add to Cart</button>
-                        <span id="cart-add-feedback" role="status" aria-live="polite"></span>
-                    </div>
-                </form>
-            </section>
             <section class="cart-panel" aria-label="Shopping cart">
 <div id="cart-empty-state" class="cart-empty-state" hidden>
                     <div class="cart-empty-icon" aria-hidden="true">
