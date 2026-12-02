@@ -4805,3 +4805,178 @@ html.fx .range-panel:not(.is-visible) .category-chip {
 }
 
 /* RAJ MENU + FOOTER BRAND COLOURS: END */
+
+/* RAJ MOBILE CONTENT ALIGNMENT: BEGIN */
+
+@media (max-width: 767px) {
+
+  /* Give every main section a consistent outer gutter */
+  body > main#main-content > section {
+    width: calc(100% - 24px) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Remove the nested container width reduction */
+  body > main#main-content > section > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Align section headings and content consistently */
+  body > main#main-content > section .section-header {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+  }
+
+  body > main#main-content > section :is(h1, h2, h3, h4, p) {
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Flatten panels whose backgrounds have already been removed */
+  body > main#main-content > section :is(
+    .range-panel,
+    .bridge-card,
+    .enquiry-card
+  ) {
+    padding: 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* Remove excessive invisible card indentation */
+  body > main#main-content > section :is(
+    .why-feature,
+    .why-item,
+    .process-step,
+    .how-step,
+    .faq-item
+  ) {
+    padding: 12px 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* Keep the process numbers and connecting line properly positioned */
+  body > main#main-content > section .process-track {
+    padding-left: 38px !important;
+    padding-right: 0 !important;
+  }
+
+  /* Align category labels while retaining their icons */
+  body > main#main-content > section .category-chip {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Consistent spacing in the mobile business diagram */
+  body > main#main-content > section .bridge-node {
+    padding: 12px 0 !important;
+    gap: 12px !important;
+  }
+
+  body > main#main-content > section .bridge-node > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Full-width hero actions */
+  .hero-actions {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+  }
+
+  .hero-actions .btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    justify-content: center !important;
+  }
+
+  /* Order form alignment */
+  .order-table-box {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .order-row-actions-bar,
+  .enquiry-submit-bar {
+    width: 100% !important;
+  }
+
+  /* Footer aligned with the main section content */
+  body > footer.site-footer {
+    width: calc(100% - 24px) !important;
+    max-width: 1500px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body > footer.site-footer > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  body > footer.site-footer .footer-card {
+    padding: 0 !important;
+  }
+
+  .footer-grid {
+    width: 100% !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 24px !important;
+  }
+
+  .footer-grid > *,
+  .footer-col {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .footer-desc,
+  .footer-action-note {
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-bottom {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 380px) {
+
+  body > main#main-content > section,
+  body > footer.site-footer {
+    width: calc(100% - 20px) !important;
+  }
+
+  body > main#main-content > section > .container,
+  body > footer.site-footer > .container {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}
+
+/* RAJ MOBILE CONTENT ALIGNMENT: END */
