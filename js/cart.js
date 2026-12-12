@@ -531,7 +531,7 @@
         return new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     }
 
-    function openWhatsApp(message) {
+    function openWhatsApp(message, delaySameTabFallback) {
         const url = 'https://wa.me/' +
             CONFIG.whatsappNumber +
             '?text=' +
@@ -541,6 +541,8 @@
 
         if (whatsappWindow) {
             whatsappWindow.opener = null;
+        } else if (delaySameTabFallback) {
+            window.setTimeout(function () { window.location.assign(url); }, 350);
         } else {
             window.location.assign(url);
         }
@@ -720,7 +722,7 @@
                         '\nKindly review and confirm availability and applicable pricing.\n\nThank you.'
                     ].filter(Boolean).join('');
                     showNotice('Downloaded Raj-Agencies-Order-Enquiry.xlsx for ' + items.length + ' items. Attach it in WhatsApp.', 'success');
-                    openWhatsApp(greeting);
+                    openWhatsApp(greeting, true);
                     return;
                 }
 

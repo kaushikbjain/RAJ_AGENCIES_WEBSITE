@@ -2,16 +2,43 @@
   'use strict';
 
   const CATALOGUE_URL = 'data/catalogue.json';
-  const MAX_SUGGESTIONS = 8;
+  const MAX_SUGGESTIONS = 40;
 
   let products = [];
   let isLoaded = false;
   let loadFailed = false;
   let loadPromise = null;
 
+  const PHARMA_SYNONYMS = [
+    [/\bpcm\b/g, 'paracetamol'],
+    [/\baceclofenec\b/g, 'aceclofenac'],
+    [/\bdiclofenec\b/g, 'diclofenac'],
+    [/\bamoxycillin\b/g, 'amoxicillin'],
+    [/\bcefixim\b/g, 'cefixime'],
+    [/\bpantaprazole\b/g, 'pantoprazole']
+  ];
+
   function normalizeText(value) {
     if (value === null || value === undefined) return '';
     return String(value).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function normalizeSearchText(value) {
+    let s = normalizeText(value);
+    if (!s) return '';
+    // Split dosage units from digits so "500mg" and "500 mg" match identically
+    s = s.replace(/(\d)(mg|mcg|ml|gm|g|iu|ug)\b/g, '$1 $2');
+    // Replace punctuation separators with spaces so 2nd/3rd words inside "100/325" or "a+b" tokenize cleanly
+    s = s.replace(/[\/+(),\-_:;'"]+/g, ' ');
+    for (let i = 0; i < PHARMA_SYNONYMS.length; i += 1) {
+      s = s.replace(PHARMA_SYNONYMS[i][0], PHARMA_SYNONYMS[i][1]);
+    }
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  function tokenizeSearch(value) {
+    const norm = normalizeSearchText(value);
+    return norm ? norm.split(' ').filter(Boolean) : [];
   }
 
   function cleanDisplay(value) {
@@ -40,7 +67,10 @@
     const brandNorm = normalizeText(brandName);
     const compNorm = normalizeText(composition);
     const companyNorm = normalizeText(company);
-    const combinedNorm = (brandNorm + ' ' + compNorm + ' ' + companyNorm).trim();
+    const brandSearch = normalizeSearchText(brandName);
+    const compSearch = normalizeSearchText(composition);
+    const companySearch = normalizeSearchText(company);
+    const combinedSearch = (brandSearch + ' ' + compSearch + ' ' + companySearch).trim();
 
     return {
       id: id,
@@ -54,9 +84,13 @@
       _brandNorm: brandNorm,
       _compNorm: compNorm,
       _companyNorm: companyNorm,
-      _combinedNorm: combinedNorm,
-      _brandWords: brandNorm ? brandNorm.split(/[\s/+(),.-]+/).filter(Boolean) : [],
-      _compWords: compNorm ? compNorm.split(/[\s/+(),.-]+/).filter(Boolean) : []
+      _brandSearch: brandSearch,
+      _compSearch: compSearch,
+      _companySearch: companySearch,
+      _combinedSearch: combinedSearch,
+      _brandWords: brandSearch ? brandSearch.split(' ').filter(Boolean) : [],
+      _compWords: compSearch ? compSearch.split(' ').filter(Boolean) : [],
+      _companyWords: companySearch ? companySearch.split(' ').filter(Boolean) : []
     };
   }
 
@@ -117,79 +151,83 @@
     return loadPromise;
   }
 
-  function scoreProduct(item, queryNorm, tokens) {
-    if (!queryNorm) return 0;
-
-    // 1. Exact matches (highest priority)
-    if (item._brandNorm === queryNorm) return 1000;
-    if (item._compNorm === queryNorm) return 950;
-
-    // 2. Prefix matches
-    if (item._brandNorm.indexOf(queryNorm) === 0) return 850;
-    if (item._compNorm.indexOf(queryNorm) === 0) return 780;
-
-    // 3. Word-start matches
-    let brandWordStart = false;
-    for (let i = 0; i < item._brandWords.length; i += 1) {
-      if (item._brandWords[i].indexOf(queryNorm) === 0) {
-        brandWordStart = true;
-        break;
+  function scoreTokenInWords(words, tok, exactWeight, startWeight, subWeight) {
+    let best = 0;
+    for (let i = 0; i < words.length; i += 1) {
+      const w = words[i];
+      if (w === tok) {
+        return exactWeight + (i === 0 ? 15 : 0);
+      }
+      if (w.indexOf(tok) === 0) {
+        const s = startWeight + (i === 0 ? 10 : 0);
+        if (s > best) best = s;
+      } else if (tok.length >= 2 && w.indexOf(tok) !== -1) {
+        if (subWeight > best) best = subWeight;
       }
     }
-    if (brandWordStart) return 700;
-
-    let compWordStart = false;
-    for (let i = 0; i < item._compWords.length; i += 1) {
-      if (item._compWords[i].indexOf(queryNorm) === 0) {
-        compWordStart = true;
-        break;
-      }
-    }
-    if (compWordStart) return 640;
-
-    // 4. Direct substring & company matches
-    if (item._brandNorm.indexOf(queryNorm) !== -1) return 560;
-    if (item._companyNorm === queryNorm) return 550;
-    if (item._companyNorm && item._companyNorm.indexOf(queryNorm) === 0) return 520;
-    if (item._compNorm.indexOf(queryNorm) !== -1) return 500;
-    if (item._companyNorm && item._companyNorm.indexOf(queryNorm) !== -1) return 460;
-
-    // 5. Multi-token match across brand + composition
-    if (tokens.length > 1) {
-      let allMatched = true;
-      let wordStarts = 0;
-      for (let t = 0; t < tokens.length; t += 1) {
-        const tok = tokens[t];
-        if (item._combinedNorm.indexOf(tok) === -1) {
-          allMatched = false;
-          break;
-        }
-        if (
-          item._brandNorm.indexOf(tok) === 0 ||
-          item._compNorm.indexOf(tok) === 0 ||
-          item._combinedNorm.indexOf(' ' + tok) !== -1
-        ) {
-          wordStarts += 1;
-        }
-      }
-      if (allMatched) {
-        return 400 + Math.min(80, wordStarts * 20);
-      }
-    }
-
-    return 0;
+    return best;
   }
 
-  function searchCatalogue(query) {
-    const queryNorm = normalizeText(query);
-    if (!queryNorm || !products.length) return [];
+  function scoreProduct(item, querySearch, tokens) {
+    if (!querySearch || !tokens.length) return 0;
 
-    const tokens = queryNorm.split(' ').filter(Boolean);
+    // Require every query token to appear in brand, composition, or company
+    let tokenScoreSum = 0;
+    let brandHits = 0;
+    let compHits = 0;
+
+    for (let t = 0; t < tokens.length; t += 1) {
+      const tok = tokens[t];
+      const bScore = scoreTokenInWords(item._brandWords, tok, 140, 115, 75);
+      const cScore = scoreTokenInWords(item._compWords, tok, 125, 100, 65);
+      const coScore = scoreTokenInWords(item._companyWords, tok, 95, 80, 50);
+
+      let bestTok = Math.max(bScore, cScore, coScore);
+
+      // Fallback substring across normalized combined text (handles split/merged fragments)
+      if (bestTok === 0) {
+        if (item._brandSearch.indexOf(tok) !== -1) {
+          bestTok = 60;
+        } else if (item._compSearch.indexOf(tok) !== -1) {
+          bestTok = 55;
+        } else if (item._companySearch.indexOf(tok) !== -1) {
+          bestTok = 45;
+        } else {
+          return 0;
+        }
+      }
+
+      if (bScore > 0) brandHits += 1;
+      if (cScore > 0) compHits += 1;
+      tokenScoreSum += bestTok;
+    }
+
+    let score = Math.round(tokenScoreSum / tokens.length);
+
+    // Boost exact / prefix / phrase matches across brand and composition
+    if (item._brandSearch === querySearch) score += 900;
+    else if (item._compSearch === querySearch) score += 820;
+    else if (item._brandSearch.indexOf(querySearch) === 0) score += 650;
+    else if (item._compSearch.indexOf(querySearch) === 0) score += 560;
+    else if (item._brandSearch.indexOf(querySearch) !== -1) score += 320;
+    else if (item._compSearch.indexOf(querySearch) !== -1) score += 260;
+
+    // Small bonus when query matches both brand and composition
+    if (brandHits > 0 && compHits > 0) score += 40;
+
+    return score;
+  }
+
+  function searchCatalogueWithMeta(query) {
+    const querySearch = normalizeSearchText(query);
+    if (!querySearch || !products.length) return { results: [], total: 0 };
+
+    const tokens = querySearch.split(' ').filter(Boolean);
     const scored = [];
 
     for (let i = 0; i < products.length; i += 1) {
       const item = products[i];
-      const score = scoreProduct(item, queryNorm, tokens);
+      const score = scoreProduct(item, querySearch, tokens);
       if (score > 0) {
         scored.push({ item: item, score: score });
       }
@@ -207,7 +245,11 @@
     for (let i = 0; i < limit; i += 1) {
       results.push(scored[i].item);
     }
-    return results;
+    return { results: results, total: scored.length };
+  }
+
+  function searchCatalogue(query) {
+    return searchCatalogueWithMeta(query).results;
   }
 
   function announce(text) {
@@ -352,7 +394,7 @@
       );
     }
 
-    function renderDropdown(matches) {
+    function renderDropdown(matches, totalCount) {
       dropdownEl.textContent = '';
       currentMatches = matches;
       activeIndex = -1;
@@ -429,7 +471,10 @@
 
       const hint = document.createElement('div');
       hint.className = 'catalogue-dropdown-hint';
-      hint.textContent = 'Catalogue MRP is for reference only. Keep typing for manual entry.';
+      const total = typeof totalCount === 'number' ? totalCount : matches.length;
+      hint.textContent = total > matches.length
+        ? ('Showing ' + matches.length + ' of ' + total + ' matches \u2014 type another word to narrow down. Catalogue MRP is for reference only.')
+        : (total + (total === 1 ? ' match' : ' matches') + ' \u2014 Catalogue MRP is for reference only. Keep typing for manual entry.');
       dropdownEl.appendChild(hint);
 
       dropdownEl.hidden = false;
@@ -460,13 +505,15 @@
       if (!isLoaded) {
         loadCatalogue().then(function () {
           if (document.activeElement === inputEl) {
-            renderDropdown(searchCatalogue(inputEl.value));
+            const found = searchCatalogueWithMeta(inputEl.value);
+            renderDropdown(found.results, found.total);
           }
         });
         return;
       }
 
-      renderDropdown(searchCatalogue(trimmed));
+      const found = searchCatalogueWithMeta(trimmed);
+      renderDropdown(found.results, found.total);
     }
 
     inputEl.addEventListener('input', function () {
@@ -505,8 +552,25 @@
       }
     });
 
+    let interactingWithDropdown = false;
+
+    dropdownEl.addEventListener('mousedown', function (event) {
+      event.preventDefault();
+    });
+    dropdownEl.addEventListener('touchstart', function () {
+      interactingWithDropdown = true;
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    }, { passive: true });
+    dropdownEl.addEventListener('touchend', function () {
+      setTimeout(function () { interactingWithDropdown = false; }, 250);
+    }, { passive: true });
+
     inputEl.addEventListener('blur', function () {
       closeTimer = setTimeout(function () {
+        if (interactingWithDropdown || dropdownEl.contains(document.activeElement)) return;
         closeDropdown();
       }, 150);
     });
