@@ -27,6 +27,7 @@ const OUTPUT_FILE = path.join(PROJECT_ROOT, 'data', 'catalogue.json');
 const TEMP_OUTPUT_FILE = path.join(PROJECT_ROOT, 'data', '.catalogue.json.tmp');
 
 const REQUIRED_HEADERS = ['BRAND NAME', 'COMPOSITION', 'BOX PACK', 'MRP'];
+const CONFIDENTIAL_HEADERS = ['PTS', 'BONUS PTS', 'PUR QTY', 'FREE QTY', 'NET RATE', 'PTR', 'SAP CODE'];
 const SUPPORTED_EXTENSIONS = new Set(['.xlsx', '.xlsm']);
 const DRY_RUN = process.argv.includes('--dry-run');
 
@@ -47,7 +48,7 @@ function cleanText(value) {
 function deriveCompanyName(filename) {
   const ext = path.extname(filename);
   const base = filename.slice(0, filename.length - ext.length);
-  return base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase();
 }
 
 function decodeXmlEntities(str) {
@@ -501,6 +502,17 @@ function buildCatalogue() {
 
       worksheetsProcessed += 1;
       const colMap = headerInfo.colMap;
+      const headerRow = rows[headerInfo.rowIndex];
+      const extraSensitive = [];
+      for (const val of headerRow.cells.values()) {
+        const hNorm = normalizeHeading(val);
+        if (CONFIDENTIAL_HEADERS.some(function (c) { return hNorm === c || hNorm.indexOf(c + ' ') === 0; })) {
+          extraSensitive.push(hNorm);
+        }
+      }
+      if (extraSensitive.length > 0) {
+        warnings.push('File "' + filename + '" contains non-public/pricing columns (' + extraSensitive.join(', ') + '). Keep only the 5 public columns (NO., BRAND NAME, COMPOSITION, BOX PACK, MRP).');
+      }
 
       for (let i = headerInfo.rowIndex + 1; i < rows.length; i += 1) {
         const row = rows[i];

@@ -457,6 +457,15 @@
   const footerDownloadFormatBtn = document.getElementById('footer-download-order-format-btn');
   const copyEnquiryBtn = document.getElementById('copy-enquiry-btn');
   const businessNameInput = document.getElementById('business-name');
+  if (businessNameInput && window.RajCart && typeof window.RajCart.getBusinessName === 'function') {
+    const savedBusinessName = window.RajCart.getBusinessName();
+    if (savedBusinessName && !businessNameInput.value) {
+      businessNameInput.value = savedBusinessName;
+    }
+    businessNameInput.addEventListener('input', function () {
+      window.RajCart.setBusinessName(businessNameInput.value);
+    });
+  }
   const orderBanner = document.getElementById('order-banner');
   const orderLiveRegion = document.getElementById('order-live-region');
 
@@ -686,6 +695,10 @@
       return;
     }
 
+    if (businessNameInput && typeof window.RajCart.setBusinessName === 'function') {
+      window.RajCart.setBusinessName(businessNameInput.value);
+    }
+
     const result = window.RajCart.addItem({
       composition: payload.composition,
       quantity: payload.quantity,
@@ -698,16 +711,7 @@
       showOrderBanner('error', result && result.error ? result.error : 'This medicine could not be added to the cart.');
       return;
     }
-rowEl.dataset.cartAddedSignature = payload.signature;
-    updateCartAddButton(rowEl);
     updateCartNavigation();
-
-    const feedback = rowEl.querySelector('[data-cart-feedback]');
-    if (feedback) {
-      feedback.textContent = result.persisted
-        ? 'Added to cart. Your cart is saved on this device.'
-        : 'Added for this visit, but browser storage is unavailable; it may not survive a refresh.';
-    }
 
     const itemName = payload.product && payload.product.brandName ? payload.product.brandName : payload.composition;
 
@@ -740,7 +744,7 @@ rowEl.dataset.cartAddedSignature = payload.signature;
       const indicator = countElement.closest('[data-raj-cart-indicator]');
       if (indicator) indicator.hidden = count === 0;
 
-      const link = countElement.closest('.nav-cart-link');
+      const link = countElement.closest('.nav-cart-link, .raj-mobile-cart-shortcut');
       if (link) {
         link.classList.toggle('has-items', count > 0);
         link.setAttribute(
@@ -1715,7 +1719,7 @@ rowEl.dataset.cartAddedSignature = payload.signature;
 
     orderForm.addEventListener('input', updateReadinessFlow);
     orderForm.addEventListener('click', function (event) {
-      if (event.target.closest('[data-remove-row]') || event.target.closest('#add-row-btn')) {
+      if (event.target.closest('[data-remove-row]') || event.target.closest('#add-row-btn') || event.target.closest('[data-add-to-cart]')) {
         setTimeout(updateReadinessFlow, 0);
       }
     });

@@ -1,0 +1,40 @@
+name: Rebuild Product Catalogue
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'catalogue/**/*.xlsx'
+      - 'catalogue/**/*.xlsm'
+      - 'scripts/build-catalogue.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build data/catalogue.json
+        run: node scripts/build-catalogue.js
+
+      - name: Commit updated catalogue.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/catalogue.json; then
+            git add data/catalogue.json
+            git commit -m "Auto-rebuild catalogue.json from Excel sheets"
+            git push
+          else
+            echo "No changes to data/catalogue.json"
+          fi

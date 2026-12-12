@@ -13,7 +13,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=20261212a">
 
     <style>
         /* Cart page styles — scoped to this page only */
@@ -112,6 +115,13 @@
             gap: 12px;
             padding-bottom: 18px;
             border-bottom: 1px solid #e3edf3;
+        }
+
+        .cart-business-badge {
+            margin: 4px 0 0;
+            color: #1464d6;
+            font-size: 0.92rem;
+            font-weight: 700;
         }
 
         .cart-item-count {
@@ -595,9 +605,12 @@
                 <div id="cart-content" hidden>
 
                     <div class="cart-toolbar">
-                        <p class="cart-item-count" id="cart-item-count" aria-live="polite">
-                            0 medicines added
-                        </p>
+                        <div>
+                            <p class="cart-item-count" id="cart-item-count" aria-live="polite">
+                                0 medicines added
+                            </p>
+                            <p class="cart-business-badge" id="cart-business-badge" hidden></p>
+                        </div>
 
                         <button type="button" class="cart-clear-button" id="cart-clear-button">
                             Clear Cart

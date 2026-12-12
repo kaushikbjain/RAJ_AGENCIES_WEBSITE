@@ -40,7 +40,7 @@
     const brandNorm = normalizeText(brandName);
     const compNorm = normalizeText(composition);
     const companyNorm = normalizeText(company);
-    const combinedNorm = (brandNorm + ' ' + compNorm).trim();
+    const combinedNorm = (brandNorm + ' ' + compNorm + ' ' + companyNorm).trim();
 
     return {
       id: id,
@@ -77,7 +77,7 @@
   function loadCatalogue() {
     if (loadPromise) return loadPromise;
 
-    loadPromise = fetch(CATALOGUE_URL, { cache: 'default' })
+    loadPromise = fetch(CATALOGUE_URL, { cache: 'no-cache' })
       .then(function (response) {
         if (!response.ok) {
           throw new Error('HTTP ' + response.status);
@@ -147,9 +147,12 @@
     }
     if (compWordStart) return 640;
 
-    // 4. Direct substring matches
+    // 4. Direct substring & company matches
     if (item._brandNorm.indexOf(queryNorm) !== -1) return 560;
+    if (item._companyNorm === queryNorm) return 550;
+    if (item._companyNorm && item._companyNorm.indexOf(queryNorm) === 0) return 520;
     if (item._compNorm.indexOf(queryNorm) !== -1) return 500;
+    if (item._companyNorm && item._companyNorm.indexOf(queryNorm) !== -1) return 460;
 
     // 5. Multi-token match across brand + composition
     if (tokens.length > 1) {

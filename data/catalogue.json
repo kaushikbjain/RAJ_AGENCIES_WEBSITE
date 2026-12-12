@@ -1,9 +1,3009 @@
 {
-  "generatedAt": "2026-12-01T11:27:19.717Z",
-  "sourceFilesCount": 1,
-  "companiesCount": 1,
-  "productsCount": 1196,
+  "generatedAt": "2026-12-12T12:44:56.151Z",
+  "sourceFilesCount": 2,
+  "companiesCount": 2,
+  "productsCount": 1496,
   "products": [
+    {
+      "id": "prod-1e474bb37d54",
+      "company": "AJANTA",
+      "brandName": "AB2 KIT,1",
+      "composition": "Combi-Pack Of Mifepristone 200 Mg (1 Tab) + Misoprostol 200 Mcg (4 Tabs)Uncoated Tablets",
+      "boxPack": "10X1X5",
+      "mrp": 458.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-54c4c4ba2db4",
+      "company": "AJANTA",
+      "brandName": "ACEFILE P TAB 100/325MG,10'S Alu-Alu",
+      "composition": "Aceclofenac 100 mg + Paracetamol 325 mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 105,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ab25aeedab00",
+      "company": "AJANTA",
+      "brandName": "ACEFILE P TAB 100/325MG,10'S(LOOK ALIKE)",
+      "composition": "Aceclofenac 100 mg + Paracetamol 325 mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 92.34,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6f9363987106",
+      "company": "AJANTA",
+      "brandName": "ACEFILE PLUS TAB 100/325MG,10'S (BL)",
+      "composition": "Aceclofenac 100 Mg & Paracetamol 325 Mg",
+      "boxPack": "20x10",
+      "mrp": 96.09,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c8b7a22ac974",
+      "company": "AJANTA",
+      "brandName": "ACEFILE SP FORTE TAB 100/325/15MG,10'S",
+      "composition": "Aceclofenac 100 mg +Paracetamol 325 mg + Serratiopeptidase 15mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 140,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e9f62901396d",
+      "company": "AJANTA",
+      "brandName": "ACEFILE SP TAB 100/325/10MG,10'S",
+      "composition": "Aceclofenac 100 mg +Paracetamol 325 mg + Serratiopeptidase 10mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 124.68,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5e19fed1c1ff",
+      "company": "AJANTA",
+      "brandName": "ACEFILE SR TAB 200MG,10'S",
+      "composition": "Aceclofenac 200 mg (SR) Tablet",
+      "boxPack": "10X10",
+      "mrp": 82.96,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-dd25f58fc110",
+      "company": "AJANTA",
+      "brandName": "ACEFILE TH FORTE TAB 100/4/325MG,10'S",
+      "composition": "Aceclofenac 100 mg +Thiocolchicoside 4 mg + Paracetamol 325 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 279.37,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7e86ddac611d",
+      "company": "AJANTA",
+      "brandName": "ACEFILE-MR TAB 100/325/250MG,10'S",
+      "composition": "Aceclofenac 100 mg+ Paracetamol 325 mg+ Chlorzoxazone 250mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 113.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-379f47f647c4",
+      "company": "AJANTA",
+      "brandName": "ACEFILE-P SUSP 50/125MG,60ML",
+      "composition": "Aceclofenac 50mg + Paracetamol 125mg Suspension (Pineapple Flavour)",
+      "boxPack": "1X60ml",
+      "mrp": 76,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e1faa7bc88e1",
+      "company": "AJANTA",
+      "brandName": "ACEFILE-TC TAB 100/4MG,10'S",
+      "composition": "Aceclofenac 100 mg + Thiocolchicoside 4 mg Tablets",
+      "boxPack": "10X10",
+      "mrp": 234.37,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-89052e0962ca",
+      "company": "AJANTA",
+      "brandName": "ACEFILE-TH FORTE 8 TAB 100/8/325MG,10'S",
+      "composition": "Aceclofenac IP 100 Mg +Thiocolchicoside 8 Mg + Paracetamol 325 Mg Film Coated Tablet",
+      "boxPack": "10X10",
+      "mrp": 310,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6ed3accb79fe",
+      "company": "AJANTA",
+      "brandName": "ACLIZAC TAB 75MG,10'S",
+      "composition": "Clopidogrel 75 mg Tablet",
+      "boxPack": "10x10",
+      "mrp": 70.36,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5f1b8e34454d",
+      "company": "AJANTA",
+      "brandName": "ACLIZAC-AS TAB 75/75MG,15'S",
+      "composition": "Clopidogrel 75mg + Asparin 75mg tablets",
+      "boxPack": "10X15",
+      "mrp": 71.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5f21100b806f",
+      "company": "AJANTA",
+      "brandName": "ACVAKETO SHAMPOO,100ML",
+      "composition": "Ketoconazole 2% + ZPTO Shampoo",
+      "boxPack": "100ml",
+      "mrp": 251.25,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-fa1561f05b1f",
+      "company": "AJANTA",
+      "brandName": "ACVAKETO SOAP,1'S",
+      "composition": "Ketoconazole 1% + Glycerin 1% (White Soap)",
+      "boxPack": "75gm",
+      "mrp": 121.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e9b2694d745c",
+      "company": "AJANTA",
+      "brandName": "ACVAKETO-CT SOAP,1'S",
+      "composition": "Ketoconazole Ip 2% + Cetrimide 0.5% + Glycerin Ip 1% (White Soap)",
+      "boxPack": "75gm",
+      "mrp": 143.26,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-99c6e3ed86ed",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA GM 1 TAB10/1/500MG,10'S",
+      "composition": "Dapagliflozin 10mg + Glimipiride 1mg + Metformin ER 500mg",
+      "boxPack": "10x10",
+      "mrp": 130,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9918042d6751",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA GM 2 TAB10/2/500MG,10'S",
+      "composition": "Dapagliflozin 10mg + Glimipiride 2 mg + Metformin ER 500mg",
+      "boxPack": "10x10",
+      "mrp": 131,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c7ba0295a0de",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA TAB 10MG,10'S",
+      "composition": "Dapagliflozin Tab 10mg",
+      "boxPack": "10X10",
+      "mrp": 194.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e9680e181fa6",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA TAB 5MG,10'S",
+      "composition": "Dapagliflozin Tab 5mg",
+      "boxPack": "10X10",
+      "mrp": 146.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-efb0adad41da",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA TRIO TAB,10'S",
+      "composition": "Dapagliflozin 10mg + Sitaglitpin 100mg + Metformin 500mg SR Tablet",
+      "boxPack": "10X10",
+      "mrp": 204.84,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ab11afba6bf9",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA-M TAB 10/1000MG,10'S",
+      "composition": "Dapagliflozin 10mg+ Metformin HCl 1000 mg ER Tablets",
+      "boxPack": "10X10",
+      "mrp": 141.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e20978775ae4",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA-M TAB 10/500MG,10'S",
+      "composition": "Dapagliflozin 10mg+ Metformin HCl 500 mg ER Tablets",
+      "boxPack": "10x10",
+      "mrp": 131.25,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1d22a12069df",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA-M TAB 5/500MG,10'S",
+      "composition": "Dapagliflozin 5 mg+ Metformine 500mg FC Tablet",
+      "boxPack": "10X10",
+      "mrp": 76.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a54229667f2a",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA-S TAB 10/100MG,10'S",
+      "composition": "Dapagliflozin 10mg + Sitagliptin 100mg",
+      "boxPack": "10X10",
+      "mrp": 225.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0ce3eba5936d",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DAPANTA-V TAB 10/100MG,10'S",
+      "composition": "Dapaglifozin 10mg + Vildagliptin 100 mg (SR) tablets",
+      "boxPack": "10X10",
+      "mrp": 235.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a17775b09d4d",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S DINOGYNO TAB 2MG,10'S",
+      "composition": "Dienogest IP 2mg Tab",
+      "boxPack": "10X10",
+      "mrp": 580,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-79edd8da7fa3",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S ORS GRANULES,21.8GM,LEM",
+      "composition": "Oral Rehydrating Salt (Lemon Flavour)",
+      "boxPack": "21.8g",
+      "mrp": 23.19,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b8cada7546c5",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S ORS GRANULES,21.8GM,ORG",
+      "composition": "Oral Rehydrating Salt (Orange Flavour)",
+      "boxPack": "21.8g",
+      "mrp": 23.19,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-014f50f0d951",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S ORS LIQUID,200ML(APPLE FLA)",
+      "composition": "Ready-To-Drink Liquid Oral Rehydrating Salts (Apple Flavour)",
+      "boxPack": "1X200ml",
+      "mrp": 31.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8e0cfd2a6422",
+      "company": "AJANTA",
+      "brandName": "AJANTA'S ORS,200ML,ORANGE FLAV",
+      "composition": "Ready-To-Drink Liquid Oral Rehydrating Salts (Orange Flavour)",
+      "boxPack": "1X200ml",
+      "mrp": 31.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ad76ca0e3546",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE M1 FORTE SR TAB 1/1000MG,15'S",
+      "composition": "Glimepiride 1 mg + Metformin 1000 mg SR Tablet",
+      "boxPack": "10X15",
+      "mrp": 132.18,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-20cdafd37c33",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE M1 TAB 1/500MG,15'S",
+      "composition": "Glimepiride 1 mg + Metformin 500 mg SR Tablet",
+      "boxPack": "10X15",
+      "mrp": 94.68,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-d8ce1750d744",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE M2 FORTE SR TAB 2/1000MG,15'S",
+      "composition": "Glimepiride 2 mg + Metformin 1000 mg SR Tablet",
+      "boxPack": "10X15",
+      "mrp": 196.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-12c0253d40f1",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE M2 TAB 2/500MG,15'S",
+      "composition": "Glimepiride 2 mg + Metformin 500 mg SR Tablet",
+      "boxPack": "10X15",
+      "mrp": 105.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a1fabf1feffe",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE TAB 1MG,10'S",
+      "composition": "Glimepiride 1 mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 39.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6b50a213521b",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE TAB 2MG,10'S",
+      "composition": "Glimepiride 2 mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 61.58,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-30b5bf6614da",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE-PM 1 TAB 1/15/500MG,10'S",
+      "composition": "Glimepiride 2 mg + Pioglitazone 15 mg + Metformin Hydrochloride 500 mg (In sustained release form)",
+      "boxPack": "10X10",
+      "mrp": 76.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9ca2b1a208d1",
+      "company": "AJANTA",
+      "brandName": "AJAPRIDE-PM 2 TAB 2/15/500MG,10'S",
+      "composition": "Glimepiride 2 mg + Pioglitazone 15 mg + Metformin Hydrochloride 500 mg (In sustained release form)",
+      "boxPack": "10X10",
+      "mrp": 90.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1cefdb7a2cf3",
+      "company": "AJANTA",
+      "brandName": "APCOLAM TAB 0.25MG,15",
+      "composition": "Alprazolam 0.25mg Tablet",
+      "boxPack": "10X5X15",
+      "mrp": 13.59,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-14a55caf355f",
+      "company": "AJANTA",
+      "brandName": "APCOLAM TAB 0.5MG,15",
+      "composition": "Alprazolam 0.5mg Tablet",
+      "boxPack": "10X5X15",
+      "mrp": 30.93,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4c9620d19a37",
+      "company": "AJANTA",
+      "brandName": "APDYL-CZ SYRUP 5/5/2.5MG,100ML",
+      "composition": "Each 5Ml Contains- Cetirizine Hydrochloride- 5Mg Dextromethorphan Hydrobromide- 5Mg Phenylephrine Hydrochloride- 2.5Mg",
+      "boxPack": "100ml",
+      "mrp": 120,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7bef6c08e600",
+      "company": "AJANTA",
+      "brandName": "APDYL-DX FORTE SYRUP 10/4MG,100ML",
+      "composition": "Each 5ml contains: Dextromethorphan HBR 10mg + Chlorphiniramine 4mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 134.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9b0b63e21403",
+      "company": "AJANTA",
+      "brandName": "APDYL-DX SYRUP10/2MG,100ML",
+      "composition": "Chlorpheniramine 2mg + Dextromethorphan 10mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 126.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c9fec1348c29",
+      "company": "AJANTA",
+      "brandName": "APDYL-JUNIOR SYRUP 2/10/5MG,60ML",
+      "composition": "Dextromethorphan 10mg + Phenylephrine 5mg + Chlorpheniramine 2mg syrup",
+      "boxPack": "60ml",
+      "mrp": 67.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-75fe6f2954a0",
+      "company": "AJANTA",
+      "brandName": "APDYL-T SYRUP 10MG/1.25MG,100ML",
+      "composition": "Codeine Phosphate 10mg + Triprolidine Hcl 1.25mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 163,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0f03c37079b8",
+      "company": "AJANTA",
+      "brandName": "APHEXINE DRY SYRUP,30ML",
+      "composition": "Cefixime Dry Syrup 50mg/ 5ml (Pineapple Flavour)",
+      "boxPack": "1X30ml",
+      "mrp": 52.09,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-eb395b9a2a48",
+      "company": "AJANTA",
+      "brandName": "APHEXINE-DT 200MG,10'S",
+      "composition": "Cefixime 200 mg Dispersible Tablet",
+      "boxPack": "10X10",
+      "mrp": 104.42,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ff8515da8ce3",
+      "company": "AJANTA",
+      "brandName": "APHEXINE-DT TAB 200MG,10'S(WO/M)",
+      "composition": "Cefixime 200 mg Dispersible Tablet",
+      "boxPack": "10X10",
+      "mrp": 105.09,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-cd7942023ff1",
+      "company": "AJANTA",
+      "brandName": "APHEXINE-O TAB 200/200MG,10'S",
+      "composition": "Cefixime 200 mg + Ofloxacin 200 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 161.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-2e9a692bad94",
+      "company": "AJANTA",
+      "brandName": "APKOLIN CAP 500MG,10'S (Y/Y)",
+      "composition": "Amoxicillin 500 HGC (Grey/ Yellow)",
+      "boxPack": "20X10",
+      "mrp": 77.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-79baa09598ec",
+      "company": "AJANTA",
+      "brandName": "APLEV TAB 5MG,10'S",
+      "composition": "Levocetirizine 5mg Tablet",
+      "boxPack": "10X5X10",
+      "mrp": 56.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-dc612f240f42",
+      "company": "AJANTA",
+      "brandName": "APLEV-M KID TAB 2.5/4MG,10'S",
+      "composition": "Levocetrizine 2.5mg + Montelukast 4mg uncoated dispersible tablet",
+      "boxPack": "10X10",
+      "mrp": 107.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-add6a1d348ca",
+      "company": "AJANTA",
+      "brandName": "APLEV-M SUSP 2.5/4MG,30ML",
+      "composition": "Levocetirizine 2.5mg + Montelukast 4mg Suspension",
+      "boxPack": "1X30ml",
+      "mrp": 66.09,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-19d709b747a3",
+      "company": "AJANTA",
+      "brandName": "APLEV-M SUSP 4/2.5MG,60ML",
+      "composition": "Levocetirizine 2.5mg + Montelukast 4mg Suspension",
+      "boxPack": "1X60ml",
+      "mrp": 141.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-46aa69ea4faa",
+      "company": "AJANTA",
+      "brandName": "APLEV-M TAB 5/10MG,10",
+      "composition": "Levocetirizine 5mg + Montelukast 10mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 138.75,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7c00a161bec6",
+      "company": "AJANTA",
+      "brandName": "APLINT TAB 5MG,10'S",
+      "composition": "Linagliptin 5mg TAB",
+      "boxPack": "10X10",
+      "mrp": 271.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3d85fe58d191",
+      "company": "AJANTA",
+      "brandName": "APLINT-M 2.5/500MG TAB,10'S",
+      "composition": "Linagliptin & Metformin Hcl Tab 2.5/500mg",
+      "boxPack": "10X10",
+      "mrp": 93.74,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-416e66fd5ccf",
+      "company": "AJANTA",
+      "brandName": "APNICID TAB 40MG,10'S",
+      "composition": "Pantoprazole 40 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 109.21,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a80a48f63e6b",
+      "company": "AJANTA",
+      "brandName": "APNICID-D TAB 40/10MG,10'S",
+      "composition": "Pantoprazole 40 mg (as enteric coated) + Domperidone 10 mg Tablets",
+      "boxPack": "10X10",
+      "mrp": 110.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4e17c66c14c6",
+      "company": "AJANTA",
+      "brandName": "APNICID-DSR CAP 40/30MG,10",
+      "composition": "Pantoprazole 40 mg (as enteric coated) + Domperidone 30 mg (as sustained release) Cap",
+      "boxPack": "10X10",
+      "mrp": 139.68,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7e9ac59c8969",
+      "company": "AJANTA",
+      "brandName": "APNICID-LSR CAP 40/75MG,10’S",
+      "composition": "Pantoprazole 40mg SR + Levosulpride 75mg SR Capsules",
+      "boxPack": "10X10",
+      "mrp": 235.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ab62cd6eeda4",
+      "company": "AJANTA",
+      "brandName": "APRAMOL INFUSION 1000MG,100ML",
+      "composition": "Paracetamol Ip 1000Mg",
+      "boxPack": "100ml",
+      "mrp": 405,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c8905711ed8e",
+      "company": "AJANTA",
+      "brandName": "APRAMOL SUSP 120MG/5ML,60ML",
+      "composition": "Paracetamol 120mg/5ml suspension (Strawberry Flavour)",
+      "boxPack": "60ML",
+      "mrp": 38.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a4b1b7601e4d",
+      "company": "AJANTA",
+      "brandName": "APRAMOL SUSP 240MG/5ML,60ML",
+      "composition": "Paracetamol 240mg/5ml Peadiatric Oral Suspension",
+      "boxPack": "60ML",
+      "mrp": 56.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-2408a07f4201",
+      "company": "AJANTA",
+      "brandName": "APRAMOL-500 TAB 500MG,10'S",
+      "composition": "Paracetamol 500mg tablets",
+      "boxPack": "12X5X10",
+      "mrp": 9.63,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6d3510306e35",
+      "company": "AJANTA",
+      "brandName": "APRAMOL-650 TAB 650MG,10'S",
+      "composition": "Paracetamol 650mg tablets",
+      "boxPack": "10X5X10",
+      "mrp": 21.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-d46bf2481d1a",
+      "company": "AJANTA",
+      "brandName": "APWELL SYRUP 2/275MG/2GM,200ML",
+      "composition": "Cyproheptadine 2mg + Tricholine Citrate 275mg + Sorbitol 2gm",
+      "boxPack": "1X200ml",
+      "mrp": 160.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ed871a0cda62",
+      "company": "AJANTA",
+      "brandName": "APWELL SYRUP2/275MG/2GM,200ML-STRWBR FLA",
+      "composition": "Cyproheptadine 2mg + Tricholine Citrate 275mg + Sorbitol 2gm",
+      "boxPack": "1X200ml",
+      "mrp": 146.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-25c8bd025267",
+      "company": "AJANTA",
+      "brandName": "ATORSTIN F TAB 10/160MG,10'S",
+      "composition": "Atorvastatin 10mg+ Fenofibrate 160 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 231.09,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-823c82a33009",
+      "company": "AJANTA",
+      "brandName": "ATORSTIN TAB 10MG,10'S",
+      "composition": "Atorvastatin 10 mg Tablet",
+      "boxPack": "10X3X10",
+      "mrp": 52.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a00b0eeacd9b",
+      "company": "AJANTA",
+      "brandName": "ATORSTIN TAB 20MG,10'S",
+      "composition": "Atorvastatin 20 mg Tablet",
+      "boxPack": "10X3X10",
+      "mrp": 132.7,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a93135c77f80",
+      "company": "AJANTA",
+      "brandName": "ATORSTIN TAB 40MG,10'S",
+      "composition": "Atorvastatin 40mg",
+      "boxPack": "10X3X10",
+      "mrp": 203.96,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9c48c5452730",
+      "company": "AJANTA",
+      "brandName": "ATORSTIN-AS 10 CAP 10/75MG,10'S",
+      "composition": "Atorvastin 10mg + Asprin 75",
+      "boxPack": "10X10",
+      "mrp": 75,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e1ec6c001129",
+      "company": "AJANTA",
+      "brandName": "ATORSTIN-CV CAP 10/75MG,10'S",
+      "composition": "Atorvastatin 10mg + Clopidogrel 75mg HGC",
+      "boxPack": "10x10",
+      "mrp": 220.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0c1329d9b039",
+      "company": "AJANTA",
+      "brandName": "ATORSTIN-CV CAP 20/75MG,10'S",
+      "composition": "Atorvastatin 20mg + Clopidogrel 75mg HGC",
+      "boxPack": "10x10",
+      "mrp": 275.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7da16cc6a27d",
+      "company": "AJANTA",
+      "brandName": "AXEGLIPTIN M TAB 20/1000MG,10'S",
+      "composition": "Teneligliptin 20 mg + Metformin 1000 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 163.12,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-168b990e1225",
+      "company": "AJANTA",
+      "brandName": "AXEGLIPTIN M TAB 20/500MG,20X1X10'S",
+      "composition": "Teneligliptin 20 mg + Metformin 500 mg Tablet",
+      "boxPack": "20X1X10",
+      "mrp": 152.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-cf57068d3423",
+      "company": "AJANTA",
+      "brandName": "AXEGLIPTIN TAB 20MG,10'S",
+      "composition": "Teneligliptin 20 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 119.17,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-43995e753bbe",
+      "company": "AJANTA",
+      "brandName": "BACTOLINK OINT 2%W/W,10GM",
+      "composition": "Mupirocin 2% w/w Ointment",
+      "boxPack": "10GM",
+      "mrp": 218.08,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-505c21e0c7aa",
+      "company": "AJANTA",
+      "brandName": "BACTOLINK OINT 2%W/W,5GM",
+      "composition": "Mupirocin 2% w/w Ointment",
+      "boxPack": "1X5gm",
+      "mrp": 108.35,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4f66cfb1071e",
+      "company": "AJANTA",
+      "brandName": "BILATOP DX SYP 10/3.3/5MG, 100ML",
+      "composition": "Dextromethorphan Hydrochloride (10mg+ Bilastine (3.3mg) + Phenylephrine (5mg)",
+      "boxPack": "100ml",
+      "mrp": 140,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-55f69a4a7d4a",
+      "company": "AJANTA",
+      "brandName": "BILATOP TAB 20MG,10'S",
+      "composition": "Bilastine 20mg",
+      "boxPack": "10x10",
+      "mrp": 143.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-25531e02a51c",
+      "company": "AJANTA",
+      "brandName": "BILATOP TAB 40MG,10'S",
+      "composition": "Bilastin 40mg",
+      "boxPack": "10'S",
+      "mrp": 202.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c2433cad4fa7",
+      "company": "AJANTA",
+      "brandName": "BILATOP-M SUSP 10/4MG,60ML",
+      "composition": "Bilastine 10 mg + Montelukast 4mg suspension",
+      "boxPack": "1x60 ml",
+      "mrp": 139.68,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9804f7e14f98",
+      "company": "AJANTA",
+      "brandName": "BILATOP-M TAB 20/10MG,10'S",
+      "composition": "Bilastine 20 Mg + Montelukast 10 Mg",
+      "boxPack": "10X10",
+      "mrp": 208.12,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-afdcd32f3e85",
+      "company": "AJANTA",
+      "brandName": "CEFTECH CV DS 50/31.25MG,30ML WITH WFI",
+      "composition": "Cefpodoxime 50mg + Clav 31.25mg Dry syrup",
+      "boxPack": "30ml",
+      "mrp": 145.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bc9d6719c17c",
+      "company": "AJANTA",
+      "brandName": "CEFTECH CV TAB 200/125MG,10'S",
+      "composition": "Cefpodoxime 200mg & Clavulanic Acid 125mg tablets",
+      "boxPack": "10'S",
+      "mrp": 404.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-94bc42e22d50",
+      "company": "AJANTA",
+      "brandName": "CEFTECH CV TAB 200/125MG,6",
+      "composition": "Cefpodoxime 200 mg + Clavulanic Acid 125 mg Tablet",
+      "boxPack": "10x1x6",
+      "mrp": 290.62,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ef29a18bf156",
+      "company": "AJANTA",
+      "brandName": "CEFTECH DRY SYP 50MG/5ML,30ML(GL/BT/WFI)",
+      "composition": "Cefpodoxime 50Mg/5 Ml (Dry Syp)",
+      "boxPack": "30ml",
+      "mrp": 111.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-133940fa2e03",
+      "company": "AJANTA",
+      "brandName": "CEFTECH DRY SYRUP 50MG/5ML,30ML",
+      "composition": "Cefpodoxime 50 mg/5ml (Dry Syp)",
+      "boxPack": "30ml",
+      "mrp": 105,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-57b41f0f32d7",
+      "company": "AJANTA",
+      "brandName": "CEFTECH TAB 200MG,10'S",
+      "composition": "Cefpodoxime 200 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 352.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-cb4c613e874d",
+      "company": "AJANTA",
+      "brandName": "CEFTECH-OF TAB 200/200MG,10'S",
+      "composition": "Cefpodoxime Proxetil (200mg) + Ofloxacin (200mg)",
+      "boxPack": "10X1X10",
+      "mrp": 365.62,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7777abd39af7",
+      "company": "AJANTA",
+      "brandName": "CINABET TAB 16MG,15'S",
+      "composition": "Betahistine Tab 16mg",
+      "boxPack": "10X15",
+      "mrp": 232.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b9960c8c9ba8",
+      "company": "AJANTA",
+      "brandName": "CINABET TAB 8MG,15'S",
+      "composition": "Betahistine Tab 8mg",
+      "boxPack": "10X15",
+      "mrp": 127.96,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-dae00edc7c1e",
+      "company": "AJANTA",
+      "brandName": "CINABET-24 MD TAB 24MG,10's",
+      "composition": "Betahistine Dihydrochloride Tablet Ip 24Mg",
+      "boxPack": "10X10",
+      "mrp": 235.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-dc582c47ce87",
+      "company": "AJANTA",
+      "brandName": "CINAFREE INJ 12.5MG,1'S",
+      "composition": "Prochlorperazine 12.5mg",
+      "boxPack": "10X1's",
+      "mrp": 25,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bbf3a64151a0",
+      "company": "AJANTA",
+      "brandName": "CINAFREE MD TAB 5MG,15'S",
+      "composition": "Prochlorperazine 5Mg MD Tab",
+      "boxPack": "10X15",
+      "mrp": 134.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-966eaec6cd5f",
+      "company": "AJANTA",
+      "brandName": "CINAFREE-PLUS TAB 20/40MG,10'S",
+      "composition": "Cinnarizine 20mg + Dimenhydrinate 40mg",
+      "boxPack": "10X10",
+      "mrp": 120.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c575b1bf3b20",
+      "company": "AJANTA",
+      "brandName": "CINALOC T TAB 10/40MG,10'S",
+      "composition": "Cilnidipine 10 mg + Telmisartan 40 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 161.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b3286294337d",
+      "company": "AJANTA",
+      "brandName": "CINALOC TAB 10MG,10'S",
+      "composition": "Cilnidipine 10 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 132.18,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f58d03700f7c",
+      "company": "AJANTA",
+      "brandName": "CINALOC TAB 20MG,10'S",
+      "composition": "Cilnidipine 20 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 167.34,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-fbcc98912ce2",
+      "company": "AJANTA",
+      "brandName": "CINALOC TAB 5MG,10'S",
+      "composition": "Clilnidipine 5mg tablets",
+      "boxPack": "10X10",
+      "mrp": 77.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a38cad98095e",
+      "company": "AJANTA",
+      "brandName": "CINALOC-M TAB 10/25MG,10'S",
+      "composition": "Cilnidipine 10mg & Metoprolol Succinate 25mg",
+      "boxPack": "10X10",
+      "mrp": 90.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-cd6dfc7098ce",
+      "company": "AJANTA",
+      "brandName": "CINALOC-M TAB 10/50MG,10'S",
+      "composition": "Cilnidipine 10mg & Metoprolol Succinate 50mg",
+      "boxPack": "10X10",
+      "mrp": 105.93,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-fc199fc8a6f3",
+      "company": "AJANTA",
+      "brandName": "CLODOSPIN CREAM,15GM",
+      "composition": "Clotrimazole 1% Cream",
+      "boxPack": "1X15gm",
+      "mrp": 48.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bb77fa5d89c7",
+      "company": "AJANTA",
+      "brandName": "CLODOSPIN POWDER,100GM",
+      "composition": "Clotrimazole 1% Powder",
+      "boxPack": "100gm",
+      "mrp": 160.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ae5204ad147e",
+      "company": "AJANTA",
+      "brandName": "CLODOSPIN-B CREAM,15GM",
+      "composition": "Beclometasone 0.025%w/w + Clotrimazole 1%w/w Cream",
+      "boxPack": "1X15gm",
+      "mrp": 100.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b9d064b5970b",
+      "company": "AJANTA",
+      "brandName": "CLODOSPIN-B LOTION 0.025/1%,30ML",
+      "composition": "Beclometasone 0.025%w/w + Clotrimazole 1%w/w lotion",
+      "boxPack": "1X30ml",
+      "mrp": 190.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b3f07d9e1711",
+      "company": "AJANTA",
+      "brandName": "CODICLO GEL,30GM",
+      "composition": "Diclofenac Diethylamine + Menthol + Linseed Oil Gel",
+      "boxPack": "1X30gm",
+      "mrp": 121.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-66cf6106cbe3",
+      "company": "AJANTA",
+      "brandName": "CODICLO HOT GEL 1.16/3/10/0.025/5%,30GM",
+      "composition": "Diclofenac Diethylamine IP 1.16% w/w (Equivalent to Diclofenac Sodium 1%w/w) Virgin Linseed Oil BP 3.0%w/w, Methyl Salicylate IP 10.00%w/w Capsacin USP 0.025%w/w, Menthol IP 5.00% w/w",
+      "boxPack": "30gm",
+      "mrp": 146.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-11649591e019",
+      "company": "AJANTA",
+      "brandName": "CODICLO MAX SPRAY 55GM",
+      "composition": "Diclofenac Diethylamine 2.32 %W/W Eq To Diclofenac Sodium 2 % W/W + Methyl Salicylate 10 % W/W + Menthol 5 % W/W Excipients & Propellant Q.S. To 100% W/W",
+      "boxPack": "1X55gm",
+      "mrp": 201.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0b07a44865b2",
+      "company": "AJANTA",
+      "brandName": "CODICLO MR TAB 50/250/325MG,10's",
+      "composition": "Diclofenac Sodium 50 Mg + Chlorzoxazone 250 Mg + Paracetamol 325 Mg Tablet",
+      "boxPack": "10'S",
+      "mrp": 105.93,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6caffd5df62f",
+      "company": "AJANTA",
+      "brandName": "CODICLO SPRAY,55GM",
+      "composition": "Diclofenac Diethylamine 1.16% w/w + Linseed Oil 3% w/w + Menthol 5% w/w + Methyl Salicylate 10% w/w",
+      "boxPack": "1X55gm",
+      "mrp": 197,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f1777023820f",
+      "company": "AJANTA",
+      "brandName": "CODICLO-M TAB 50/400MG,10'S",
+      "composition": "Diclofenac 50mg + Metaxalone 400mg",
+      "boxPack": "10X10",
+      "mrp": 140.62,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bd31dd01ed5c",
+      "company": "AJANTA",
+      "brandName": "CODICLO-S TAB 50/10MG,10",
+      "composition": "Diclofenac sodium 50 mg + Serratiopeptidase 10 mg enteric coated Tablet",
+      "boxPack": "30X10",
+      "mrp": 83.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4aee4d87e559",
+      "company": "AJANTA",
+      "brandName": "COFORM COFGEL SG CAP 2/10/5MG,10'S",
+      "composition": "Dextromethorphan HBR 10mg Phenylephrine 5mg + CPM 2mg Soft gel capsules",
+      "boxPack": "10X2X10",
+      "mrp": 50.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bcb65b9b7d50",
+      "company": "AJANTA",
+      "brandName": "COFORM-AC SYRUP,100ML",
+      "composition": "Diphenhydramine 15mg + Ammonium Chloride 150mg + Sodium Citrate 85mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 113,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4dd916936566",
+      "company": "AJANTA",
+      "brandName": "COFORM-D SYRUP,100ML",
+      "composition": "Chlorpheniramine 2mg + Phenylephrine 5mg + Dextromethorphan 10mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 99.84,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-49767327d38e",
+      "company": "AJANTA",
+      "brandName": "CORDES-KT CREAM 2/0.1/1/1/0.05%W/W,15GM",
+      "composition": "Ketoconazole 2%W/W + Neomycin 0.1% W/W + Lodohydroxyquinoline 1%W/W + Tolnaftate 1% W/W + Clobetasol Propionate 0.05% W/W + Chlorocresol (As Preservative) Cream",
+      "boxPack": "1X15gm",
+      "mrp": 97.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f050578cb88c",
+      "company": "AJANTA",
+      "brandName": "DEXLURON HG CAP 1500MCG/100/3/1.5MG,10'S",
+      "composition": "Methylcobalamine 1500Mcg +Alpha Lipoic Acid Usp 100Mg + Pyridoxine Hcl I.P. 3Mg + Folic Acid I.P. 1.5Mg Excipients . Q.S.",
+      "boxPack": "10X3X10",
+      "mrp": 153.75,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-239013ff0729",
+      "company": "AJANTA",
+      "brandName": "DEXLURON-LC TAB 1500MCG/500/1.5MG,10'S",
+      "composition": "Methylcobalamin 1500 mcg, L-Carnitine 500 mg & Folic Acid 1.5 mg tablets",
+      "boxPack": "10X1X10",
+      "mrp": 162.65,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e54218725cef",
+      "company": "AJANTA",
+      "brandName": "DOLIEF SUSPENSION, 30ML",
+      "composition": "Deflazacort 6mg/5ml",
+      "boxPack": "1X30ml",
+      "mrp": 87.18,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6889610c6c1e",
+      "company": "AJANTA",
+      "brandName": "DOLIEF TAB 12MG,10'S",
+      "composition": "Deflazacort 12 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 164.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b90ea0eb07ca",
+      "company": "AJANTA",
+      "brandName": "DOLIEF TAB 6MG,10'S",
+      "composition": "Deflazacort 6 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 140.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9eac8905c33a",
+      "company": "AJANTA",
+      "brandName": "DUOBES 625 TAB 500/125MG,10's",
+      "composition": "Amoxycillin 500 mg+ Clavulanic Acid 125 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 196.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4b9e049c2be1",
+      "company": "AJANTA",
+      "brandName": "DUOBES 625 TAB 500/125MG,10'S (DUAL BL)",
+      "composition": "Amoxycillin 500 mg+ Clavulanic Acid 125 mg Tablet",
+      "boxPack": "5x2x10",
+      "mrp": 196.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c53f50d19647",
+      "company": "AJANTA",
+      "brandName": "DUOBES 625 TAB 500/125MG,6",
+      "composition": "Amoxycillin 500 mg+ Clavulanic Acid 125 mg Tablet",
+      "boxPack": "10X1X6",
+      "mrp": 118.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9db0c82bf4a6",
+      "company": "AJANTA",
+      "brandName": "DUOBES DRY SYRUP,30ML",
+      "composition": "Amoxycillin 200 mg + Clavulanic 28.5 mg Dry Syrup",
+      "boxPack": "30ml",
+      "mrp": 64.88,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-47e57a52a90d",
+      "company": "AJANTA",
+      "brandName": "DUOBES DS DRY SYP 200/28.5MG,30ML,WFI",
+      "composition": "Amoxycillin 200 mg + Clavulanic 28.5 mg Dry Syrup with WFI",
+      "boxPack": "30ml + WFI",
+      "mrp": 64.88,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-caa35b8f6c84",
+      "company": "AJANTA",
+      "brandName": "EDOCAR TAB 3.125MG,10'S",
+      "composition": "Carvedilol 3.125mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 50.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3ae2f5241176",
+      "company": "AJANTA",
+      "brandName": "EDOCAR TAB 6.25MG,10'S",
+      "composition": "Carvedilol 6.25mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 62.34,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bc8e33cc0073",
+      "company": "AJANTA",
+      "brandName": "EFONOX-90 TAB 90MG,10'S",
+      "composition": "Etoricoxib 90 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 127.96,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-207bad02c894",
+      "company": "AJANTA",
+      "brandName": "EFONOX-P TAB 60/325MG,10'S",
+      "composition": "Etoricoxib 60 mg + Paracetamol 325 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 113.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-067d65a701ba",
+      "company": "AJANTA",
+      "brandName": "EFONOX-TH TAB 60/4MG,10'S",
+      "composition": "Etoricoxib 60 mg + Thiocolchicoside 4 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 289.21,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5ad3bd24eeb9",
+      "company": "AJANTA",
+      "brandName": "ESOMIFOR DSR CAP 40/30MG,10'S",
+      "composition": "Esomeprazole 40 mg + Domperidone 30 mg HGC",
+      "boxPack": "10X10",
+      "mrp": 175.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-2aa3a862b82d",
+      "company": "AJANTA",
+      "brandName": "ESOMIFOR TAB 20MG,15'S",
+      "composition": "Esomeprazole 20 mg Tablet",
+      "boxPack": "10X15",
+      "mrp": 83.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b33943eeea04",
+      "company": "AJANTA",
+      "brandName": "ESOMIFOR TAB 40MG,15'S",
+      "composition": "Esomeprazole 40 mg Tablet",
+      "boxPack": "10X15",
+      "mrp": 175.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-05f37e5f2054",
+      "company": "AJANTA",
+      "brandName": "ESOMIFOR-L CAP 40/75MG,10'S",
+      "composition": "Levosulpiride 75mg + Esomeprazole 40mg Capsules",
+      "boxPack": "10X1X10",
+      "mrp": 310,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-505c7584c24e",
+      "company": "AJANTA",
+      "brandName": "ESTACION TAB,2MG 28'S",
+      "composition": "Estradiol 2mg tablets",
+      "boxPack": "10X1X28",
+      "mrp": 496.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-d49f26fef996",
+      "company": "AJANTA",
+      "brandName": "ETILANTA 0.5MG TAB,15'S",
+      "composition": "Etizolam 0.5mg Tab",
+      "boxPack": "10 X 15",
+      "mrp": 110,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0f2c9135e02e",
+      "company": "AJANTA",
+      "brandName": "ETILANTA PLUS TAB 0.5/10MG,10'S",
+      "composition": "Etizolam 0.5mg + Escitalopram Oxalate 10mg",
+      "boxPack": "10X10",
+      "mrp": 150,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ec663fd8abff",
+      "company": "AJANTA",
+      "brandName": "EVIDIA TAB 10MG,10'S",
+      "composition": "Empagliflozin 10Mg",
+      "boxPack": "10X10",
+      "mrp": 112.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8c5b88d7a3a6",
+      "company": "AJANTA",
+      "brandName": "EVIDIA TAB 25MG,10'S",
+      "composition": "Empagliflozin 25Mg",
+      "boxPack": "10X10",
+      "mrp": 168.75,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1b9f8d16accb",
+      "company": "AJANTA",
+      "brandName": "EVIDIA-M TAB 12.5/1000MG",
+      "composition": "Empagliflozin & Metformin Hcl Tab 12.5/1000Mg",
+      "boxPack": "10X10",
+      "mrp": 220,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ec0a024e392a",
+      "company": "AJANTA",
+      "brandName": "EVIDIA-M TAB 12.5/500MG",
+      "composition": "Empagliflozin & Metformin Hcl Tab 12.5/500Mg",
+      "boxPack": "10X10",
+      "mrp": 168.75,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e30aac4cff59",
+      "company": "AJANTA",
+      "brandName": "FEBUZEX TAB 40MG,10X1X10'S",
+      "composition": "Febuxostat 40 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 173.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-69738c2e0969",
+      "company": "AJANTA",
+      "brandName": "FERDUO MD GRANULES, 1GM",
+      "composition": "Each sachet contains: Iron 29 mg + Folic Acid 129.41 mcg + Vitamin B12 2 mcg + Zinc 13.2 mg (Mouth melt micro iron granules) (Orange Flavour)",
+      "boxPack": "20X1gm",
+      "mrp": 45,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b8c16baec834",
+      "company": "AJANTA",
+      "brandName": "FERDUO XT TAB 100/1.5MG,10'S",
+      "composition": "Ferrous Ascorbate eq. to elemental Iron 100 mg + Folic Acid IP 1.5 mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 146.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ca8b31b5443b",
+      "company": "AJANTA",
+      "brandName": "FERDUO-XT SUSPENSION 200 ML",
+      "composition": "ferrous ascorbate IP-30mg + folic acid 550mcg",
+      "boxPack": "BOTTLE",
+      "mrp": 250,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-77add9287b56",
+      "company": "AJANTA",
+      "brandName": "FIBAFEX TAB 120MG,10",
+      "composition": "Fexofenadine 120mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 146.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-00d365324b24",
+      "company": "AJANTA",
+      "brandName": "FIBAFEX TAB 180MG,10'S",
+      "composition": "Fexofenadine 180mg Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 196.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bc19b3e140ea",
+      "company": "AJANTA",
+      "brandName": "FIBAFEX-M TAB 10/120MG,10'S",
+      "composition": "Montelukast 10mg + Fexofenadine 120mg",
+      "boxPack": "10X1X10",
+      "mrp": 245.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-92c4c128df74",
+      "company": "AJANTA",
+      "brandName": "FMKLYN WASH,100ML",
+      "composition": "Lactic Acid + Sea buckthorn oil + Tea tree oil (Feminine Hygiene Wash)",
+      "boxPack": "100ml",
+      "mrp": 242,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e55f61a93e99",
+      "company": "AJANTA",
+      "brandName": "FREESPAS TAB 250/10MG,10'S",
+      "composition": "Mefenamic Acid 250mg + Dicyclomine 10mg tablets",
+      "boxPack": "10X3X10",
+      "mrp": 48.28,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6a66219efcc8",
+      "company": "AJANTA",
+      "brandName": "GENIBONE K27 PLUS SG CAP,10'S(WITH MONO)",
+      "composition": "Calcium Carbonate 250mg + Calcitriol 0.25mcg + Magnesium 50mg + Mecobalamin (Methylcobalamin) 750mcg + Vitamin K2 7 45mcg + Zinc 7.5mg + Boron (Sodium metaborate) 50mg softgel capsule",
+      "boxPack": "10X1X10",
+      "mrp": 256.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0b6225b44e99",
+      "company": "AJANTA",
+      "brandName": "GENIBONE SYRUP,200ML",
+      "composition": "Calcium + Vitamin D3 Syrup",
+      "boxPack": "1X200ml",
+      "mrp": 121.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4310b8eec966",
+      "company": "AJANTA",
+      "brandName": "GENIBONE TAB 500MG,15'S",
+      "composition": "Calcium 500 mg + Vitamin D3 250 IU Tablet",
+      "boxPack": "20X15",
+      "mrp": 113.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-45bc3b5984b1",
+      "company": "AJANTA",
+      "brandName": "GENIBONE-CT SOFT GEL CAP,10'S",
+      "composition": "Calcitriol BP 0.25mcg + Elemental Calcium 200mg + Zinc 7.5mg SoftGel Capsules",
+      "boxPack": "10X10",
+      "mrp": 194.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-eeea9203d766",
+      "company": "AJANTA",
+      "brandName": "GENIBONE-D3 SOFT GEL CAP,4'S",
+      "composition": "Cholecalciferol 60,000 IU Softgel Capsules",
+      "boxPack": "10X1X4",
+      "mrp": 131.51,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6ee25799cfbc",
+      "company": "AJANTA",
+      "brandName": "GENIBONE-P SUSPENSION,150ML",
+      "composition": "Each 10 ml contains: Calcium Phosphate eq. To elemental Calcium 300 mg + Eq. To elemental Phosphorus 150 mg + Magnesium Hydroxide Eq. To elemental Magnesium 75 mg + Zinc Gluconate Eq. To elemental Zinc 4 mg + Vitamin D3 400 IU",
+      "boxPack": "150ML",
+      "mrp": 200,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a848870f6110",
+      "company": "AJANTA",
+      "brandName": "GENIBONE-XT TAB,15'S",
+      "composition": "Calcium Carbonate 1250 + Vitamin D3 + 2000IU Methylcobalamin 1500 mcg + L-Methyl Folate Calcium 1mg + Pyridoxal-5-phosphate 20mg Uses",
+      "boxPack": "20X15",
+      "mrp": 415.53,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4c3fe4adb9dc",
+      "company": "AJANTA",
+      "brandName": "GLYMOUR M 80 TAB 80/500MG,10'S",
+      "composition": "Gliclazide 80 Mg + Metformin 500Mg Uncoated Bilayered Tablet",
+      "boxPack": "10X10",
+      "mrp": 98.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-cd479662aaff",
+      "company": "AJANTA",
+      "brandName": "ILASTAR CAP 100MG,10'S",
+      "composition": "Itraconazole 100 mg (HGC)",
+      "boxPack": "10X10",
+      "mrp": 179.21,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b080a3dfff44",
+      "company": "AJANTA",
+      "brandName": "ILASTAR CAP 200MG,10'S",
+      "composition": "Itraconazole 200 mg (HGC)",
+      "boxPack": "10X10",
+      "mrp": 237.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-12ab40816f10",
+      "company": "AJANTA",
+      "brandName": "ILASTAR OC OINTMENT,15GM",
+      "composition": "Itraconazole 1.00 % W/W+ Ofloxacin 0.75 % W/W + Ornidazole 2. % W/W+ Clobetasol Propionate 0.05 % Creram",
+      "boxPack": "15gm",
+      "mrp": 104.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9f69819df412",
+      "company": "AJANTA",
+      "brandName": "IRRIPLUS SYRUP,200ML",
+      "composition": "Iron + Folic Acid + Vitamin B12",
+      "boxPack": "200ml",
+      "mrp": 166.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-54f7943242a0",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA CONDOMS,3'S (BUTTERSCOTCH)",
+      "composition": "Latex Rubber siliconized condoms, Butterscotch + Extra dotted",
+      "boxPack": "3's",
+      "mrp": 34.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1494e2e6d47c",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA CONDOMS,3'S CHOCO FLAVOUR",
+      "composition": "Latex Rubber siliconized condoms",
+      "boxPack": "48 X 1 X 3’s",
+      "mrp": 34.67,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-05812bf6d2d7",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA CONDOMS,3'S STRWABERRY FLAVOUR",
+      "composition": "Latex Rubber siliconized condoms, Strawberry",
+      "boxPack": "48X1X3’s",
+      "mrp": 34.7,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a5ac143c1eea",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA CONDOMS,3'S ULTRATHIN",
+      "composition": "Latex Rubber siliconized condoms, Ultrathin + Extra dotted",
+      "boxPack": "3's",
+      "mrp": 34.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-2ab37310f9b0",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA JELLY 100MG/5GM,7,CAF MOCHA",
+      "composition": "Sildenafil 100mg/5ml Oral Jelly Caffe Mocha Flavor",
+      "boxPack": "7X5G",
+      "mrp": 56.24,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-faa5f2afcf0b",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA-FX JELLY 100MG/5GM,7,RSB",
+      "composition": "Sildenafil 100mg/5ml Oral Jelly Raspberry Flavor",
+      "boxPack": "7X5G",
+      "mrp": 61.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-d353d75f25ec",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA-FX JELLY 100MG/5GM,7,STW",
+      "composition": "Sildenafil 100mg/5ml Oral Jelly Strawberry Flavor",
+      "boxPack": "7X5G",
+      "mrp": 61.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3cd24289929a",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA-FX JELY 100MG/5GM,7,PAAN",
+      "composition": "Sildenafil 100mg Oral Jelly (Paan)",
+      "boxPack": "1X7's",
+      "mrp": 51.55,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5d2631abc4b4",
+      "company": "AJANTA",
+      "brandName": "KAMAGRA-FX ORAL JELY 100MG/5GM,7,PMNT",
+      "composition": "Sildenafil 100mg Oral Jelly (Peppermint)",
+      "boxPack": "1X7's",
+      "mrp": 51.55,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f1dddd8d936a",
+      "company": "AJANTA",
+      "brandName": "KLEANCOL LIQUID,100ML",
+      "composition": "Chlorhexidine Gluconate solution 0.3% v/v + Cetrimide 0.6% w/v Anti-Septic Liquid",
+      "boxPack": "100ml",
+      "mrp": 67.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f529b2c14c94",
+      "company": "AJANTA",
+      "brandName": "KLEANCOL LIQUID,1LTR",
+      "composition": "Chlorhexidine Gluconate solution 0.3% v/v + Cetrimide 0.6% w/v Anti-Septic Liquid",
+      "boxPack": "1 Litre",
+      "mrp": 389.06,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-267c06172ff1",
+      "company": "AJANTA",
+      "brandName": "KOFSYREX-AM SYRUP,100ML",
+      "composition": "Terbutaline 1.5mg + Guaiphensin 50mg + Ambroxol 15mg + Menthol 0.5mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 113.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f7b383654425",
+      "company": "AJANTA",
+      "brandName": "KOFSYREX-BR SYRUP,100ML",
+      "composition": "Terbutaline 1.25mg + Guaiphensin 50mg + Bromhexin 2mg + Menthol 0.5mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 109.21,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8d5c6a2c0d02",
+      "company": "AJANTA",
+      "brandName": "KOFSYREX-LS JUNIOR SYP 15/0.5/50MG,100ML",
+      "composition": "Ambroxol 15mg + Levosalbutamol 0.5mg + Guaifenesin 50mg Syrup",
+      "boxPack": "100ml",
+      "mrp": 110.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-45f8afec5d40",
+      "company": "AJANTA",
+      "brandName": "LASTAVIN-S TAB 100MG,14'S",
+      "composition": "Sacubitril 49mg + valsartan 51mg (FDC combination)",
+      "boxPack": "2X14",
+      "mrp": 763.12,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9c17a6d1e3be",
+      "company": "AJANTA",
+      "brandName": "LASTAVIN-S TAB 200MG,7'S",
+      "composition": "Sacubitril 97mg + valsartan 103mg (FDC combination)",
+      "boxPack": "4X7",
+      "mrp": 634.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-cd8d848344ae",
+      "company": "AJANTA",
+      "brandName": "LASTAVIN-S TAB 50MG,14'S",
+      "composition": "Sacubitril 24mg + Valsartan 26mg (FDC combination)",
+      "boxPack": "2X14",
+      "mrp": 538.59,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-acfdefb01914",
+      "company": "AJANTA",
+      "brandName": "LICERID LOTION 5%W/V,50ML",
+      "composition": "Permethrin 5% w/v Lotion",
+      "boxPack": "1X50ml",
+      "mrp": 53.74,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-571226fd5a05",
+      "company": "AJANTA",
+      "brandName": "LICERID SOAP,1'S",
+      "composition": "Permethrin Soap",
+      "boxPack": "75 gm",
+      "mrp": 108.11,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-130bcda7f07c",
+      "company": "AJANTA",
+      "brandName": "LUTIGOLD CREAM,10GM",
+      "composition": "Luliconazole (1% w/w) Cream",
+      "boxPack": "10gm",
+      "mrp": 228.28,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ce07b80f171e",
+      "company": "AJANTA",
+      "brandName": "LUTIGOLD CREAM,30GM",
+      "composition": "Luliconazole (1% w/w) Cream",
+      "boxPack": "30gm",
+      "mrp": 331.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0af775f5c164",
+      "company": "AJANTA",
+      "brandName": "MEDLIP TAB 145MG,10'S",
+      "composition": "Fenofibrate 145mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 130,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-06c05571f616",
+      "company": "AJANTA",
+      "brandName": "MEDLIP TAB 160MG,10'S",
+      "composition": "Fenofibrate 160mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 150,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a9af6c828379",
+      "company": "AJANTA",
+      "brandName": "MELACARE ACNE GEL,15G",
+      "composition": "Clindamycin 1% w/w + Adaplene 0.1%w/w Gel",
+      "boxPack": "1X15gm",
+      "mrp": 257.34,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f1454190a30b",
+      "company": "AJANTA",
+      "brandName": "MELACARE ACNE-N GEL 1%/4%W/W,15GM",
+      "composition": "Clindamycin 1% w/w + Nicotinamide 4%w/w gel",
+      "boxPack": "1X15gm",
+      "mrp": 100.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6a376fc066d1",
+      "company": "AJANTA",
+      "brandName": "MELACARE EMOLLIENT SOAP,1'S",
+      "composition": "Allantoin Extract+ Vitamin E + Glycerin Soap (White Soap)",
+      "boxPack": "1X75gm",
+      "mrp": 111.22,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-fcb097b86614",
+      "company": "AJANTA",
+      "brandName": "MELACARE FACE WASH,100ML (CHARCOAL)",
+      "composition": "Purified water + Myristic acid + Glycerine + Acrylate Copolymer + Steric Acid + Pott Hydroxi8de + Propylene Glycol + di stearate + Kaolin + Activated charcoal powder + Fragrance + Phenoxy ethanol + Salicylic acid + Menthol +_ Di sodium EDTA + Lavender Oil + Lemon extract + Tea tree hydrosol + Green tea extract + Niacin amide",
+      "boxPack": "100ml",
+      "mrp": 310,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-61df6ec141b0",
+      "company": "AJANTA",
+      "brandName": "MELACARE FACE WASH,60ML (NEEM)",
+      "composition": "Lemon Peel extract, Aloevera extrace, Neem extract, Orange Peel extract and Vit E Face Wash",
+      "boxPack": "60gm",
+      "mrp": 119,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5b420c6fd6fe",
+      "company": "AJANTA",
+      "brandName": "MELACARE GLOW FC WASH,100ML",
+      "composition": "Aqua, Sodium Laureth Sulphate, Cocamide MEA, Cocamidopropyl betaine, Sodium Chloride, Aloe Vera extract, Salicylic Acid, Glycholic Acid, sodium hydroxide face wash (with Micro beads)",
+      "boxPack": "100gm",
+      "mrp": 314,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-d591bdb59a7a",
+      "company": "AJANTA",
+      "brandName": "MELACARE NEEM SOAP,1'S",
+      "composition": "Neem Oil+Tulsi+Aloevera+Fragrance Soap (Green Soap)",
+      "boxPack": "1X75gm",
+      "mrp": 94.76,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-97d33465404e",
+      "company": "AJANTA",
+      "brandName": "MELACARE SOFT 24 LOTION,100ML",
+      "composition": "Moisturizing Lotion with 24 hours Hydration",
+      "boxPack": "100ml",
+      "mrp": 401.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7d91487b9c9a",
+      "company": "AJANTA",
+      "brandName": "MIFETONE-D TAB 80/250MG,10'S",
+      "composition": "Drotaverin HCL IP 80mg + Mefenamic Acid IP 250mg",
+      "boxPack": "10X10",
+      "mrp": 133.12,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-97ae5666d8de",
+      "company": "AJANTA",
+      "brandName": "NEW GENIBONE-CM TAB250MG/100IU/50MCG,30S",
+      "composition": "Calcium Citrate Malate 250 mg Vitamin D3 IP 100 IU Folic Acid IP 50 mcg tab",
+      "boxPack": "1X30's",
+      "mrp": 246.09,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-47744797d627",
+      "company": "AJANTA",
+      "brandName": "NEW GENIBONE-D3 NANO SHOT SYP,5ML-MNG/BS",
+      "composition": "Each 5ml contains: Cholecalciferol IP 60,000 IU (In Nano Droplets Form)",
+      "boxPack": "1X4X5ML",
+      "mrp": 123.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bbba42fbf4ab",
+      "company": "AJANTA",
+      "brandName": "NEW GENIBONE-D3 NANO SHOTS SYP,5ML,GL BT",
+      "composition": "Each 5ml contains Cholecalciferol Concentrate (AS Stabilized) eq to Cholecalciferol 60,000IU",
+      "boxPack": "4X5ml",
+      "mrp": 112.96,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8e8cf1c7e348",
+      "company": "AJANTA",
+      "brandName": "NEW NIMATEX COLD&FLU TAB100/10/5/30MG,10",
+      "composition": "Nimesulide 100mg + Phenylephrine 10mg + Cetirizine 5mg + Caffeine 30mg (Anhydrous) Tablets",
+      "boxPack": "20X10",
+      "mrp": 73.12,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5cd529fc62c6",
+      "company": "AJANTA",
+      "brandName": "NEW OMEFOR-G GRANULES,5GM,JEERA FLAVOUR",
+      "composition": "Each 5 g contains: Svarjiksara (Shudh)# 2.7764 g Nimbukamlam (Shushkam)## 2.0286 g Jeera (Cuminumcyminum) 0.1 g Excipients- qs.",
+      "boxPack": "40X5gm",
+      "mrp": 11,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1e6574d01422",
+      "company": "AJANTA",
+      "brandName": "NIMATEX–P GOLD TAB 100/325MG,10'S",
+      "composition": "Nimesulide 100mg + Paracetamol 325mg",
+      "boxPack": "20X10",
+      "mrp": 74.53,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ba03823b39eb",
+      "company": "AJANTA",
+      "brandName": "NIMATEX-P TAB 100/325MG,10'S (Amber Blister)",
+      "composition": "Nimesulide + Paracetamol 325mg",
+      "boxPack": "20X10",
+      "mrp": 66.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-06e48eb3e75c",
+      "company": "AJANTA",
+      "brandName": "NORMAZOLE SUSP 200MG,10ML",
+      "composition": "Each 5 ml contains :Albendazole IP 200 mg In a flavoured Syrup base",
+      "boxPack": "1X10ml",
+      "mrp": 19.21,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-786348c2cbbf",
+      "company": "AJANTA",
+      "brandName": "O3STAR CAP 30/10/100MG,10'S",
+      "composition": "Omega 3 Fatty Acid, Vitamin-E & Wheat Germ Oil SoftGel Capsules",
+      "boxPack": "10X10",
+      "mrp": 235.35,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-57cef0797bbf",
+      "company": "AJANTA",
+      "brandName": "OMEFOR CAP 20MG,20'S",
+      "composition": "Omeprazole 20mg HGC",
+      "boxPack": "20X20",
+      "mrp": 56.91,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-db1ed9c83ba1",
+      "company": "AJANTA",
+      "brandName": "OMEFOR- MPS SUSP 200/200/25MG,170ML",
+      "composition": "Each 5ml contains: Dried Aluminium Hydroxide IP 200mg + Magnesium Hydroxide IP 200mg + Activated Dimethicone IP 25mg (Mint Flavour)",
+      "boxPack": "100ml",
+      "mrp": 109.21,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e6b130290f72",
+      "company": "AJANTA",
+      "brandName": "OMEFOR RAFT SUSP 250/133.5/80MG,150ML (Plastic B/T)",
+      "composition": "Sodium Alginate 250 mg + Sodium Bicarbonate 133.5 mg + Calcium Carbonate 80 mg per 5ml",
+      "boxPack": "150mlX1",
+      "mrp": 168.75,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ded0f496c3b7",
+      "company": "AJANTA",
+      "brandName": "OMEFOR-D CAP 20/10MG,15'S",
+      "composition": "Omeprazole 20mg + Domperidone 10mg HGC",
+      "boxPack": "20X15",
+      "mrp": 183.75,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-df61c1bd3c84",
+      "company": "AJANTA",
+      "brandName": "OMOFIL TAB 200MG,10'S (ALU/ALU)",
+      "composition": "Ofloxacin 200mg Alu/Alu",
+      "boxPack": "20X10",
+      "mrp": 98.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3ff5e748cfab",
+      "company": "AJANTA",
+      "brandName": "ORNIFLOX TAB 200/500MG,10'S",
+      "composition": "Ofloxacin200 mg + Ornidazole 500 mg film coated Tablet",
+      "boxPack": "20X10",
+      "mrp": 107.34,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-80b66be141a0",
+      "company": "AJANTA",
+      "brandName": "PEPTIRAN SYRUP,100ML",
+      "composition": "Ranitidine 75mg/ 5ml Syrup",
+      "boxPack": "100ml",
+      "mrp": 150,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-2ef89c48230c",
+      "company": "AJANTA",
+      "brandName": "PINKOO GRIPE WATER,135ML",
+      "composition": "Gripe Water with Dill oil, Sodium bicarbonate, Sugar, and Water",
+      "boxPack": "135ml",
+      "mrp": 55.92,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-2b56d59a3c81",
+      "company": "AJANTA",
+      "brandName": "PLAROS EZ TAB 10/10MG,10'S",
+      "composition": "Rosuvastatin 10mg + Ezetimibe 10mg",
+      "boxPack": "10x10",
+      "mrp": 190,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-65183eac561f",
+      "company": "AJANTA",
+      "brandName": "PLAROS F TAB 160/10MG,10'S",
+      "composition": "Rosuvastatin 10 mg +Fenofibrate160 film coated Tablet",
+      "boxPack": "10x1x10",
+      "mrp": 322.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-fb94e025862c",
+      "company": "AJANTA",
+      "brandName": "PLAROS TAB 10MG,15'S",
+      "composition": "Rosuvastatin 10 mg film coated Tablet",
+      "boxPack": "10X15",
+      "mrp": 279.37,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5e8c8a0b9f5b",
+      "company": "AJANTA",
+      "brandName": "PLAROS TAB 20MG,10'S",
+      "composition": "Rosuvastatin 20 mg film coated Tablet",
+      "boxPack": "10X1X10",
+      "mrp": 355.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b2cd89f57e21",
+      "company": "AJANTA",
+      "brandName": "PLAROS-CV CAP 10/75MG,10'S",
+      "composition": "Rosuvastatin 10mg + Clopidogrel 75mg HGC",
+      "boxPack": "10X10",
+      "mrp": 192.65,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-bdd3ee35c0eb",
+      "company": "AJANTA",
+      "brandName": "PLAROS-CV CAP 20/75MG,10'S",
+      "composition": "Rosuvastatin 20mg + Clopidogrel 75mg HGC",
+      "boxPack": "10X10",
+      "mrp": 256.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-fdaa3db814da",
+      "company": "AJANTA",
+      "brandName": "PLAROS-GOLD CAP 10/75/75MG,10'S",
+      "composition": "Rosuvastatin 10mg + Aspirin 75m + Clopidogrel 75mg HGC",
+      "boxPack": "10X10",
+      "mrp": 163.12,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-00f8276d6d1b",
+      "company": "AJANTA",
+      "brandName": "PRIUX CAP 75MG,10'S",
+      "composition": "Pregabalin 75mg HGC",
+      "boxPack": "20X10",
+      "mrp": 182.34,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ef42e0ef9926",
+      "company": "AJANTA",
+      "brandName": "PRIUX M CAP 75MG/750MCG,10",
+      "composition": "Pregabalin 75 mg + Mecobalamin 750mcg HGC",
+      "boxPack": "10X1X10",
+      "mrp": 208.12,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3bbf3f47e8f6",
+      "company": "AJANTA",
+      "brandName": "PRIUX MNT TAB 75/10MG/1500MCG,10'S",
+      "composition": "Pregabline 75mg + Nortriptyline 10mg + Methylcobalamine 1500mcg Tabs",
+      "boxPack": "10X10",
+      "mrp": 246.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4a1b82027fc5",
+      "company": "AJANTA",
+      "brandName": "PRIUX-NT TAB 75/10MG,10'S",
+      "composition": "Pregabalin 75Mg + Nortriptyline 10Mg Film Coated Tablets",
+      "boxPack": "10X10",
+      "mrp": 196.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e6d1568ca7be",
+      "company": "AJANTA",
+      "brandName": "PROLIDON OINTMENT 5%W/W,25GM",
+      "composition": "Povidone Ointment IP 5% w/w (Available Iodine 0.5%w/w)",
+      "boxPack": "1X25gm",
+      "mrp": 72.66,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4133c22352b6",
+      "company": "AJANTA",
+      "brandName": "PROLIDON OINTMENT,15G",
+      "composition": "Povidone Iodine 5% W/W Ointment",
+      "boxPack": "1X15gm",
+      "mrp": 39.37,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-032e36554e36",
+      "company": "AJANTA",
+      "brandName": "PROLIDON POWDER,10GM",
+      "composition": "Povidone Iodine 5% W/W Powder",
+      "boxPack": "10gm",
+      "mrp": 72.65,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a89cc637352c",
+      "company": "AJANTA",
+      "brandName": "PROLIDON SOLUTION 5%,100ML",
+      "composition": "Contains : Povidon-Iodine IP 5% w/v (available Iodine 0.5% w/v) Purified Water IP qs",
+      "boxPack": "100ml",
+      "mrp": 47,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-64adabafeb82",
+      "company": "AJANTA",
+      "brandName": "PROLIDON SOLUTION 5%W/V,500ML",
+      "composition": "Contains : Povidon-Iodine IP 5% w/v (available Iodine 0.5% w/v) Purified Water IP qs",
+      "boxPack": "500ml",
+      "mrp": 233.56,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-86b0da0e3084",
+      "company": "AJANTA",
+      "brandName": "PROLIDON-M OINTMENT,15G",
+      "composition": "Metronidazole 2%W/W+Povidone Iodine 10%W/W Ointment",
+      "boxPack": "15gm",
+      "mrp": 92.34,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c97cd880fbcb",
+      "company": "AJANTA",
+      "brandName": "PRUPRIDE-2 TAB 2MG,10'S",
+      "composition": "Prucalopride 2mg tablets",
+      "boxPack": "10X10",
+      "mrp": 285.93,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5fe71031c1a7",
+      "company": "AJANTA",
+      "brandName": "RABEPROT TAB 20MG,10",
+      "composition": "Rabeprazole 20 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 105,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3c4d5a552244",
+      "company": "AJANTA",
+      "brandName": "RABEPROT TAB 40MG,10'S",
+      "composition": "Rabeprazole Sodium Ip Tab 40Mg",
+      "boxPack": "10X10",
+      "mrp": 196.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-94e5efa2cbc3",
+      "company": "AJANTA",
+      "brandName": "RABEPROT-DSR CAP 40/30MG,10'S",
+      "composition": "Rabeprazole 40 + Domperidone 30mg",
+      "boxPack": "10X1X10",
+      "mrp": 180,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-4af9ba0ead38",
+      "company": "AJANTA",
+      "brandName": "RABEPROT-DSR CAP20/30MG,10",
+      "composition": "Rabeprazole 20 mg (as enteric coated) + Domperidone 30 mg (as sustained release) HGC",
+      "boxPack": "10X10",
+      "mrp": 175.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-88d8f42dd236",
+      "company": "AJANTA",
+      "brandName": "RABEPROT-IT CAPS, 20MG,150MG 10'S w/m",
+      "composition": "Rabeprazole + Itopride Cap 20/150Mg",
+      "boxPack": "10X1X10",
+      "mrp": 266.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7f8868afd0b6",
+      "company": "AJANTA",
+      "brandName": "RABEPROT-LSR CAP 20/75MG,10'S",
+      "composition": "Rabeprazole Sodium 20 mg (As enteric Coated Pellets) + Levosulpiride 75 mg (As Sustained Release Pellets) Capsules",
+      "boxPack": "10X10",
+      "mrp": 226.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-23a078dcd60a",
+      "company": "AJANTA",
+      "brandName": "RAMSPIN TAB 2.5MG,10'S",
+      "composition": "Ramipril 2.5 mg Tablet",
+      "boxPack": "40x10",
+      "mrp": 55.05,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-40ebab10a43b",
+      "company": "AJANTA",
+      "brandName": "RAMSPIN TAB 5MG,10'S",
+      "composition": "Ramipril 5 mg Tablet",
+      "boxPack": "40x10",
+      "mrp": 86.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-208350de24af",
+      "company": "AJANTA",
+      "brandName": "RASPAR TAB 150MG,10'S",
+      "composition": "Ranitidine 150mg Tablets",
+      "boxPack": "20x3x10",
+      "mrp": 13.59,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f28ccf62cd2e",
+      "company": "AJANTA",
+      "brandName": "RASPAR-D TAB 150/10MG,20'S",
+      "composition": "Ranitidine 150mg + Domperidone 10mg tabs",
+      "boxPack": "20X20",
+      "mrp": 55.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c1438976be57",
+      "company": "AJANTA",
+      "brandName": "REGENICA-N TAB 5MG,10'S",
+      "composition": "Norethisterone Tab 5Mg",
+      "boxPack": "10X10",
+      "mrp": 57.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-dedefb060d68",
+      "company": "AJANTA",
+      "brandName": "RESPOFREE INHALANT CAPS,10'S",
+      "composition": "Camphor 25mg + Chlorothymol 5mg+ Eucalyptus 125mg + Menthol 55mg + Terpineol 120mg",
+      "boxPack": "10X10",
+      "mrp": 85.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-35485e7b4376",
+      "company": "AJANTA",
+      "brandName": "RESPOFREE TAB,10'S",
+      "composition": "Paracetamol 500mg + Phenylephrine 5mg + Caffeine 30mg + Diphenhydramine 25mg",
+      "boxPack": "25X2X10",
+      "mrp": 55.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6af25111e51d",
+      "company": "AJANTA",
+      "brandName": "SENTUM CV TAB 500/125MG,10'S",
+      "composition": "Cefuroxime 500mg + Clavulanic acid 125mg tablets",
+      "boxPack": "10X1X10",
+      "mrp": 796.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1f160c93cf66",
+      "company": "AJANTA",
+      "brandName": "SENTUM CV TAB 500/125MG,6'S",
+      "composition": "Cefuroxime 500mg + Clavulanic acid 125mg tablets",
+      "boxPack": "10x1x6",
+      "mrp": 617.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8d0dca00d788",
+      "company": "AJANTA",
+      "brandName": "SENTUM TAB 250MG,10'S",
+      "composition": "Cefuroxime Axetil Tab 250mg",
+      "boxPack": "10x1x10",
+      "mrp": 540.46,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-30dbad9393a5",
+      "company": "AJANTA",
+      "brandName": "SENTUM TAB 500MG,10'S",
+      "composition": "Cefuroxime Axetil Tab 500mg",
+      "boxPack": "10x1x10",
+      "mrp": 471.49,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-e13386fef7a1",
+      "company": "AJANTA",
+      "brandName": "SENTUM TAB 500MG,4'S",
+      "composition": "Cefuroxime- 500Mg",
+      "boxPack": "10X1x4",
+      "mrp": 196.44,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7aa6381c060c",
+      "company": "AJANTA",
+      "brandName": "SERSTAR CREAM,30GM",
+      "composition": "Sertaconazole (2% w/w) Cream",
+      "boxPack": "1x30gm",
+      "mrp": 331.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0c6e56eb6e6a",
+      "company": "AJANTA",
+      "brandName": "SITAPRIL M TAB 50/500MG,15'S",
+      "composition": "Sitagliptin 50mg + Metformin 500mg Tablets",
+      "boxPack": "10X15",
+      "mrp": 302.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-0f0dff721be6",
+      "company": "AJANTA",
+      "brandName": "SITAPRIL TAB 100MG,10'S",
+      "composition": "Sitagliptin 100mg Tablets",
+      "boxPack": "10X10",
+      "mrp": 202.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-45026f8a7ca8",
+      "company": "AJANTA",
+      "brandName": "SITAPRIL TAB 50MG,10'S",
+      "composition": "Sitagliptin 50mg Tablets",
+      "boxPack": "10X10",
+      "mrp": 105.93,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-76c5406dd346",
+      "company": "AJANTA",
+      "brandName": "SPIFER TAB 50MG,15'S",
+      "composition": "Setraline Tab 50Mg",
+      "boxPack": "10X15",
+      "mrp": 140,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-135bacad3740",
+      "company": "AJANTA",
+      "brandName": "SULOXID-O SUSP 1000/20MG,100ML",
+      "composition": "Sucralfate 1gm + Oxetacaine 20mg",
+      "boxPack": "1X100ml",
+      "mrp": 160.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c5f6613ee039",
+      "company": "AJANTA",
+      "brandName": "SULOXID-O SUSP 1000/20MG,200ML",
+      "composition": "Sucralfate 1gm + Oxetacaine 20mg",
+      "boxPack": "1X200ml",
+      "mrp": 308.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b59a4d9f9b14",
+      "company": "AJANTA",
+      "brandName": "TAPEZAC ER TAB 50MG,10'S",
+      "composition": "Tapentadol 50mg ER Tab",
+      "boxPack": "10X10",
+      "mrp": 198.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-c482ebd1b43e",
+      "company": "AJANTA",
+      "brandName": "TELTAN AM TAB 40/5MG,10'S",
+      "composition": "Telmisartan 40 mg + Amlodipine 5mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 115.31,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-716054f7c5d5",
+      "company": "AJANTA",
+      "brandName": "TELTAN AM TAB 40/5MG,15'S",
+      "composition": "Telmisartan 40 Mg + Amlodipine 5mg Uncoated Bilayered Tablet",
+      "boxPack": "20X15",
+      "mrp": 158.43,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-f8e574105be7",
+      "company": "AJANTA",
+      "brandName": "TELTAN AM TAB 80/5MG,10'S",
+      "composition": "Telmisartan 80 mg + Amlodipine 5mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 151.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5c03ad5a52a0",
+      "company": "AJANTA",
+      "brandName": "TELTAN H TAB 40MG/12.5MG,10'S (ALU-ALU)",
+      "composition": "Telmisartan 40mg + Hydrochlorothazide 12.5 Uncoated Bilayered Tablets",
+      "boxPack": "10X10",
+      "mrp": 110.15,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-befbeba36e45",
+      "company": "AJANTA",
+      "brandName": "TELTAN MT TRIO 50 TAB",
+      "composition": "Cilnidipine 10mg + Metoprolol Succinate 50mg + Telmisartan 40mg",
+      "boxPack": "10X10",
+      "mrp": 182.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8426c7b736b7",
+      "company": "AJANTA",
+      "brandName": "TELTAN TAB 20MG,10'S",
+      "composition": "Telmisartan 20 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 41.44,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3800a7c76a0e",
+      "company": "AJANTA",
+      "brandName": "TELTAN TAB 40MG,10'S",
+      "composition": "Telmisartan 40 mg Tablet",
+      "boxPack": "20X10",
+      "mrp": 72.66,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9c330afdf14e",
+      "company": "AJANTA",
+      "brandName": "TELTAN TAB 40MG,15'S",
+      "composition": "Telmisartan 40 Mg Uncoated Tablet",
+      "boxPack": "20X15",
+      "mrp": 108.99,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-11c09cb08306",
+      "company": "AJANTA",
+      "brandName": "TELTAN TAB 80MG,10'S",
+      "composition": "Telmisartan 80 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 110.65,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-908db79852dc",
+      "company": "AJANTA",
+      "brandName": "TELTAN TRIO TAB 40/10/12.5MG,10'S",
+      "composition": "Telmisartan 40 mg + Cilnidipine 10mg + Chlorthalidone 12.5mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 204.37,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3dfe06942d93",
+      "company": "AJANTA",
+      "brandName": "TELTAN-AMH TAB 40/5/12.5MG,10'S",
+      "composition": "Telmisartan 40 mg + Amlodipine 5 mg + Hydrochlorothiazide 12.5 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 112.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-7f9a3b17a983",
+      "company": "AJANTA",
+      "brandName": "TELTAN-CT TAB 40/12.5MG,10'S",
+      "composition": "Telmisartan 40 mg + Chlorthalidone 12.5mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 109.68,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1702bbccd07f",
+      "company": "AJANTA",
+      "brandName": "TELTAN-MT TAB 25/40MG,10'S",
+      "composition": "Metoprolol Succinate 25 + Telmisartan 40 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 135,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-9a94996bf503",
+      "company": "AJANTA",
+      "brandName": "TELTAN-MT TAB 50/40MG,10'S",
+      "composition": "Metoprolol Succinate 50 + Telmisartan 40 mg Tablet",
+      "boxPack": "10X10",
+      "mrp": 173.9,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-da1d87874597",
+      "company": "AJANTA",
+      "brandName": "TENEMET SR TAB 1000MG,10'S",
+      "composition": "Metformin Hydrochloride 1000 mg Sustained release Tablet",
+      "boxPack": "20X10",
+      "mrp": 42.41,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-89109f9bb315",
+      "company": "AJANTA",
+      "brandName": "TENEMET SR TAB 500MG,10'S",
+      "composition": "Metformin Hydrochloride 500 mg Sustained release Tablet",
+      "boxPack": "20X10",
+      "mrp": 21.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-5da3ba9655a3",
+      "company": "AJANTA",
+      "brandName": "THIOREST TAB 100MCG,120'S",
+      "composition": "Thyroxine Sodium IP Eq. to Anhydrous Thyroxine Sodium 50 mcg",
+      "boxPack": "120's",
+      "mrp": 180.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-96aa1a371861",
+      "company": "AJANTA",
+      "brandName": "THIOREST TAB 50MCG,120'S",
+      "composition": "Each uncoated tablet contains:",
+      "boxPack": "120's",
+      "mrp": 140.5,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-455604cdf22c",
+      "company": "AJANTA",
+      "brandName": "TICALIA TAB 90MG,14'S",
+      "composition": "Each uncoated tablet contains:",
+      "boxPack": "10X14",
+      "mrp": 347.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a586fcf555f1",
+      "company": "AJANTA",
+      "brandName": "TRANQUILAM TAB 0.5MG,15'S",
+      "composition": "Thyroxine Sodium IP Eq. to Anhydrous Thyroxine Sodium 100 mcg",
+      "boxPack": "10 X 15",
+      "mrp": 57.96,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-2c97751d7f74",
+      "company": "AJANTA",
+      "brandName": "TRAPIMAX INJECTION 1GM,1'S",
+      "composition": "Ceftriaxone 1gm Injections",
+      "boxPack": "1's",
+      "mrp": 60.61,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-73c568395e1d",
+      "company": "AJANTA",
+      "brandName": "TRIMOL TAB,50X10",
+      "composition": "Paracetamol+Propyphenazone+Caffeine",
+      "boxPack": "50X10",
+      "mrp": 27.7,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-dbd332cb7621",
+      "company": "AJANTA",
+      "brandName": "VALIF TAB 20MG,1X4'S",
+      "composition": "Vardenafil 20mg",
+      "boxPack": "10X1X4",
+      "mrp": 367.96,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-beefeff6e393",
+      "company": "AJANTA",
+      "brandName": "VILNOX TAB 50MG,15'S",
+      "composition": "Vildagliptin 50mg",
+      "boxPack": "10X15",
+      "mrp": 187.03,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-3baaca90e66b",
+      "company": "AJANTA",
+      "brandName": "VILNOX-M FORTE TAB 50/1000MG,15'S",
+      "composition": "Vildagliptitn 50mg + Metformin 1000mg",
+      "boxPack": "10X15",
+      "mrp": 220.78,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6bc3403ac01d",
+      "company": "AJANTA",
+      "brandName": "VILNOX-M TAB 50/500MG,15'S",
+      "composition": "Vildagliptitn 50mg + Metformin 500mg",
+      "boxPack": "10X15",
+      "mrp": 196.4,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8624ac79e555",
+      "company": "AJANTA",
+      "brandName": "VOLTEND M 0.3 TAB,10'S",
+      "composition": "Metformin 500mg + Voglibose 0.3 mg",
+      "boxPack": "10X10",
+      "mrp": 185,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-32705ccfb70a",
+      "company": "AJANTA",
+      "brandName": "VOLTEND R 0.3 TAB 1/0.3MG,10'S",
+      "composition": "Repaglinide 1mg + Voglibose 0.3mg Tablets",
+      "boxPack": "10X10",
+      "mrp": 240,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-a56cb53544c2",
+      "company": "AJANTA",
+      "brandName": "VOLTEND TAB 0.2MG,10'S",
+      "composition": "Voglibose 0.2 Mg mouth dissolving Tablet",
+      "boxPack": "20X10",
+      "mrp": 116.71,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6fe92aff4df1",
+      "company": "AJANTA",
+      "brandName": "VOLTEND TAB 0.3MG,10'S",
+      "composition": "Voglibose 0.3 Mg mouth dissolving Tablet",
+      "boxPack": "20X10",
+      "mrp": 152.81,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-68d35b012bc5",
+      "company": "AJANTA",
+      "brandName": "VOLTEND TRIO TAB 0.2/2/500MG,10'S",
+      "composition": "Voglibose 0.2mg + Glimepiride 2mg + Metformin SR 500mg tablets",
+      "boxPack": "10X10",
+      "mrp": 150.93,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-8d71ef8108c4",
+      "company": "AJANTA",
+      "brandName": "VOLTEND TRIO TAB 0.3/2/500MG,10'S",
+      "composition": "Voglibose 0.3mg + Glimepiride 2mg + Metformin SR 500mg tablets",
+      "boxPack": "10X10",
+      "mrp": 164,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-84cb45c083a1",
+      "company": "AJANTA",
+      "brandName": "VONOVIA TAB 10MG,15'S",
+      "composition": "Vonoprazan 10mg Tab",
+      "boxPack": "10X15",
+      "mrp": 140,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-ee354a2d3115",
+      "company": "AJANTA",
+      "brandName": "VONOVIA TAB 20MG,15'S",
+      "composition": "Vonoprazan 20mg Tablets",
+      "boxPack": "10X15",
+      "mrp": 243,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-1fc4a6f4b436",
+      "company": "AJANTA",
+      "brandName": "ZATURA SUSP 200MG/5ML,15ML",
+      "composition": "Azithromycin 200 mg/5 ml Suspension",
+      "boxPack": "15ml",
+      "mrp": 47.87,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-018cb291fc24",
+      "company": "AJANTA",
+      "brandName": "ZATURA TAB 250MG,6'S",
+      "composition": "Azithromycin 250 mg Tablet",
+      "boxPack": "20X1X6",
+      "mrp": 75.14,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b37a492af65c",
+      "company": "AJANTA",
+      "brandName": "ZATURA TAB 500MG,3",
+      "composition": "Azithromycin 500 mg Tablet",
+      "boxPack": "20X1X3",
+      "mrp": 76,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-b3c2e78c2d4c",
+      "company": "AJANTA",
+      "brandName": "ZEZINCO SYRUP,200ML",
+      "composition": "Zinc with Multivitamins & Multi minerals Syrup",
+      "boxPack": "1X200ml",
+      "mrp": 156.6,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
+    {
+      "id": "prod-6b86136202c5",
+      "company": "AJANTA",
+      "brandName": "ZEZINCO TAB,15'S",
+      "composition": "Multivitamin, Multiminerals with Grape Seed Extract & Antixodant Tablets",
+      "boxPack": "5X2X15",
+      "mrp": 127.24,
+      "sourceFile": "ajanta.xlsx",
+      "sourceSheet": "Sheet1"
+    },
     {
       "id": "prod-8acd2d62f0f2",
       "company": "TESLA",
